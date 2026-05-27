@@ -33,12 +33,6 @@ const AT = {
     mobAs:'Conectat ca', mobOrders:'Comenzile Mele', mobOut:'Deconectare',
     rules:'Regulament', rulesTitle:'Regulament & Condiții',
     rulesSubtitle:'Te rugăm să citești cu atenție înainte de a plasa o comandă',
-    editProfile:'Editează Profilul',
-    editProfileTitle:'Editează Profilul',
-    editProfileSub:'Actualizează informațiile tale de contact',
-    epName:'Numele tău', epPhone:'Număr de telefon', epSave:'Salvează',
-    epSaving:'Se salvează…', epSaved:'Profil actualizat ✓',
-    epPhoneMissing:'📞 Adaugă numărul tău de telefon pentru a fi contactat mai ușor.',
   },
   en: {
     btnGuest:'Account', logout:'Sign Out',
@@ -58,12 +52,6 @@ const AT = {
     mobAs:'Signed in as', mobOrders:'My Orders', mobOut:'Sign Out',
     rules:'Rules', rulesTitle:'Terms & Rules',
     rulesSubtitle:'Please read carefully before placing an order',
-    editProfile:'Edit Profile',
-    editProfileTitle:'Edit Profile',
-    editProfileSub:'Update your contact information',
-    epName:'Your name', epPhone:'Phone number', epSave:'Save',
-    epSaving:'Saving…', epSaved:'Profile updated ✓',
-    epPhoneMissing:'📞 Add your phone number so we can reach you easier.',
   },
   ru: {
     btnGuest:'Войти', logout:'Выйти',
@@ -83,12 +71,6 @@ const AT = {
     mobAs:'Вошли как', mobOrders:'Мои заказы', mobOut:'Выйти',
     rules:'Правила', rulesTitle:'Условия и правила',
     rulesSubtitle:'Пожалуйста, прочитайте внимательно перед оформлением заказа',
-    editProfile:'Редактировать профиль',
-    editProfileTitle:'Редактировать профиль',
-    editProfileSub:'Обновите контактную информацию',
-    epName:'Ваше имя', epPhone:'Номер телефона', epSave:'Сохранить',
-    epSaving:'Сохранение…', epSaved:'Профиль обновлён ✓',
-    epPhoneMissing:'📞 Добавьте номер телефона, чтобы с вами было проще связаться.',
   }
 };
 function t(k) {
@@ -107,15 +89,11 @@ let isRegMode = false, modalOpen = false;
 // FIREBASE
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function initAuth() {
-  // If Firebase SDK not loaded yet, retry in 200ms
-  if (typeof firebase === 'undefined' || !firebase.auth) {
-    setTimeout(initAuth, 200); return;
-  }
   try {
     if (typeof FIREBASE_CONFIG === 'undefined' || FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY') return;
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     _auth = firebase.auth();
-    _db   = firebase.firestore();
+    _db = firebase.firestore();
     _auth.onAuthStateChanged(user => {
       currentUser = user;
       if (user) loadUserProfile(user);
@@ -161,10 +139,10 @@ function injectStyles() {
   .auth-btn-guest {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 7px 14px; border-radius: 22px;
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #6366f1, #a855f7);
     color: white; font-weight: 700; border: none; cursor: pointer;
     font-family: inherit; white-space: nowrap; transition: all .2s;
-    box-shadow: 0 2px 10px rgba(59,130,246,.35);
+    box-shadow: 0 2px 10px rgba(99,102,241,.4);
     font-size: clamp(0.68rem, 1.1vw, 0.85rem);
     max-width: 130px; overflow: hidden; text-overflow: ellipsis;
   }
@@ -174,48 +152,48 @@ function injectStyles() {
   .auth-pill {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px 4px 4px; border-radius: 22px;
-    background: rgba(59,130,246,.08); border: 1.5px solid rgba(59,130,246,.25);
+    background: rgba(99,102,241,.15); border: 1.5px solid rgba(165,180,252,.35);
     cursor: pointer; transition: background .18s; position: relative;
     max-width: 200px; min-width: 0;
   }
-  .auth-pill:hover { background: rgba(59,130,246,.16); }
+  .auth-pill:hover { background: rgba(99,102,241,.25); }
   .auth-pill-av {
     width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#6366f1,#a855f7);
     display: flex; align-items: center; justify-content: center;
     color: white; font-size: .72rem; font-weight: 800;
-    box-shadow: 0 0 0 2px rgba(59,130,246,.25);
+    box-shadow: 0 0 0 2px rgba(165,180,252,.3);
   }
   .auth-pill-name {
     font-size: clamp(0.65rem, 1.05vw, 0.82rem);
-    font-weight: 700; color: #1e293b;
+    font-weight: 700; color: #e2e8f0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     min-width: 0; flex: 1; max-width: 100px;
   }
-  .auth-pill-chev { font-size: .58rem; color: #3b82f6; flex-shrink: 0; }
+  .auth-pill-chev { font-size: .58rem; color: #a5b4fc; flex-shrink: 0; }
 
   /* ── Dropdown ── */
   .auth-dropdown {
     position: absolute; top: calc(100% + 8px); right: 0;
     background: rgba(15,23,42,.97); border-radius: 14px; min-width: 200px;
-    box-shadow: 0 16px 48px rgba(0,0,0,.45), 0 0 0 1px rgba(59,130,246,.2);
-    border: 1px solid rgba(59,130,246,.2); overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,.5), 0 0 0 1px rgba(99,102,241,.25);
+    border: 1px solid rgba(99,102,241,.25); overflow: hidden;
     display: none; z-index: 2001; backdrop-filter: blur(12px);
   }
   .auth-dropdown.open { display: block; animation: authDrop .16s ease; }
   @keyframes authDrop { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
   .auth-dd-item {
     display: flex; align-items: center; gap: 10px;
-    padding: 11px 16px; font-size: .84rem; font-weight: 600; color: #bfdbfe;
+    padding: 11px 16px; font-size: .84rem; font-weight: 600; color: #c7d2fe;
     cursor: pointer; transition: all .15s;
     border: none; background: none; width: 100%; text-align: left;
     font-family: inherit; text-decoration: none;
   }
-  .auth-dd-item:hover { background: rgba(59,130,246,.15); color: #e0f2fe; }
+  .auth-dd-item:hover { background: rgba(99,102,241,.15); color: #e2e8f0; }
   .auth-dd-item.danger { color: #fca5a5; }
   .auth-dd-item.danger:hover { background: rgba(239,68,68,.12); color: #fca5a5; }
-  .auth-dd-item i { width: 16px; text-align: center; color: #93c5fd; opacity: .85; }
-  .auth-dd-sep { height: 1px; background: rgba(59,130,246,.15); margin: 3px 0; }
+  .auth-dd-item i { width: 16px; text-align: center; color: #a5b4fc; opacity: .85; }
+  .auth-dd-sep { height: 1px; background: rgba(99,102,241,.2); margin: 3px 0; }
 
   /* ── Modal ── */
   #auth-modal-bg {
@@ -232,7 +210,7 @@ function injectStyles() {
   }
   #auth-modal-bg.open .auth-modal { transform: scale(1) translateY(0); }
   .auth-modal-head {
-    background: linear-gradient(135deg,#1d4ed8,#3b82f6);
+    background: linear-gradient(135deg,#3b82f6,#8b5cf6);
     padding: 24px 24px 18px; color: white; text-align: center; position: relative;
   }
   .auth-modal-head h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 3px; }
@@ -258,7 +236,7 @@ function injectStyles() {
   .auth-field input:focus { border-color: #3b82f6; }
   .auth-submit-btn {
     width: 100%; padding: 12px;
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#3b82f6,#8b5cf6);
     color: white; border: none; border-radius: 10px;
     font-family: inherit; font-size: .92rem; font-weight: 700;
     cursor: pointer; transition: all .18s; margin-top: 4px;
@@ -283,167 +261,6 @@ function injectStyles() {
   }
   .auth-form-notice.show { display: flex; }
 
-  /* ══ Edit Profile Modal — SIMPLE CLEAN DESIGN ══ */
-  #ep-modal-bg {
-    position: fixed; inset: 0;
-    background: rgba(15,23,42,.5);
-    backdrop-filter: blur(4px);
-    z-index: 9996;
-    display: flex; align-items: center; justify-content: center; padding: 16px;
-    opacity: 0; pointer-events: none; transition: opacity .2s;
-  }
-  #ep-modal-bg.open { opacity: 1; pointer-events: all; }
-
-  .ep-modal {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px; width: 100%; max-width: 420px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.12);
-    overflow: hidden;
-    transform: scale(.96) translateY(8px);
-    transition: transform .2s cubic-bezier(.4,0,.2,1);
-    position: relative;
-  }
-  #ep-modal-bg.open .ep-modal { transform: scale(1) translateY(0); }
-
-  /* Stars canvas — hidden in simple mode */
-  #ep-stars-canvas { display: none; }
-  .ep-modal > *:not(#ep-stars-canvas) { position: relative; z-index: 1; }
-
-  /* Header */
-  .ep-modal-head {
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 0 20px 18px;
-    display: flex; flex-direction: column; align-items: center;
-    position: relative;
-  }
-  .ep-modal-close {
-    position: absolute; top: 12px; right: 12px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    color: #64748b; width: 30px; height: 30px;
-    border-radius: 50%; cursor: pointer; font-size: .76rem;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .15s;
-  }
-  .ep-modal-close:hover { background: #e2e8f0; color: #1e293b; }
-
-  /* Avatar */
-  .ep-av-big {
-    width: 60px; height: 60px; border-radius: 50%;
-    background: linear-gradient(135deg,#3b82f6,#8b5cf6);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; font-weight: 800; color: #fff;
-    margin: 20px auto 10px;
-  }
-  .ep-modal-head h3 {
-    font-size: 1rem; font-weight: 700;
-    color: #1e293b; margin-bottom: 2px;
-  }
-  .ep-modal-head p {
-    font-size: .78rem; color: #64748b; margin: 0;
-  }
-
-  /* Body */
-  .ep-modal-body {
-    padding: 18px 20px 22px;
-    max-height: 65vh; overflow-y: auto;
-    scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent;
-  }
-  .ep-modal-body::-webkit-scrollbar { width: 3px; }
-  .ep-modal-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-
-  /* Section */
-  .ep-section { margin-bottom: 18px; }
-  .ep-section:last-child { margin-bottom: 0; }
-  .ep-section-title {
-    font-size: .65rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .6px; color: #94a3b8;
-    margin-bottom: 10px; padding-bottom: 7px;
-    border-bottom: 1px solid #f1f5f9;
-    display: flex; align-items: center; gap: 5px;
-  }
-  .ep-section-title i { color: #3b82f6; }
-
-  /* Fields */
-  .ep-field { margin-bottom: 10px; }
-  .ep-field label {
-    display: block; font-size: .7rem; font-weight: 600;
-    color: #475569; margin-bottom: 4px;
-  }
-  .ep-field input {
-    width: 100%; padding: 9px 12px;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 8px;
-    font-family: inherit; font-size: .875rem;
-    color: #1e293b; background: #fff;
-    outline: none; transition: border-color .15s, box-shadow .15s;
-  }
-  .ep-field input::placeholder { color: #94a3b8; }
-  .ep-field input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59,130,246,.1);
-  }
-  .ep-field input[readonly] {
-    background: #f8fafc; color: #94a3b8;
-    cursor: default; border-color: #e2e8f0;
-  }
-
-  /* Save button */
-  .ep-save-btn {
-    width: 100%; padding: 10px;
-    background: linear-gradient(135deg,#3b82f6,#6366f1);
-    color: white; border: none; border-radius: 8px;
-    font-family: inherit; font-size: .9rem; font-weight: 700;
-    cursor: pointer; transition: all .15s; margin-top: 4px;
-    box-shadow: 0 2px 8px rgba(59,130,246,.3);
-  }
-  .ep-save-btn:hover { opacity: .9; transform: translateY(-1px); }
-  .ep-save-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
-
-  /* Password reset button */
-  .ep-reset-btn {
-    width: 100%; padding: 9px;
-    background: #f8fafc;
-    color: #475569;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 8px;
-    font-family: inherit; font-size: .875rem; font-weight: 600;
-    cursor: pointer; transition: all .15s;
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-  }
-  .ep-reset-btn:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #1e293b;
-  }
-  .ep-reset-btn:disabled { opacity: .4; cursor: not-allowed; }
-
-  /* Status messages */
-  .ep-msg {
-    padding: 8px 12px; border-radius: 7px; font-size: .8rem;
-    font-weight: 500; margin-top: 8px; display: none;
-  }
-  .ep-msg.ok  {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #166534;
-  }
-  .ep-msg.err {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-  }
-
-  /* Phone-missing banner */
-  .ep-phone-banner {
-    background: #fffbeb;
-    border: 1.5px solid #fde68a;
-    border-radius: 8px; padding: 9px 12px; font-size: .8rem;
-    color: #92400e; margin-bottom: 12px; font-weight: 600; display: none;
-  }
-
   /* ── Rules Modal ── */
   #rules-modal-bg {
     position: fixed; inset: 0; background: rgba(15,23,42,.52);
@@ -455,13 +272,13 @@ function injectStyles() {
   .rules-modal {
     background: rgba(15,23,42,.98); border-radius: 22px; width: 100%; max-width: 560px;
     max-height: 90vh; display: flex; flex-direction: column;
-    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(59,130,246,.2); overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(99,102,241,.25); overflow: hidden;
     transform: scale(.95) translateY(8px); transition: transform .22s ease;
-    border: 1px solid rgba(59,130,246,.15);
+    border: 1px solid rgba(99,102,241,.2);
   }
   #rules-modal-bg.open .rules-modal { transform: scale(1) translateY(0); }
   .rules-modal-head {
-    background: linear-gradient(135deg,#1d4ed8,#3b82f6);
+    background: linear-gradient(135deg,#6366f1,#a855f7);
     padding: 22px 24px 16px; color: white; text-align: center; position: relative; flex-shrink:0;
   }
   .rules-modal-head h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 3px; color: white; }
@@ -475,27 +292,27 @@ function injectStyles() {
   .rules-modal-close:hover { background: rgba(255,255,255,.32); }
   .rules-modal-body { padding: 22px 24px; overflow-y: auto; flex:1; scrollbar-width: thin; scrollbar-color: rgba(99,102,241,.3) transparent; }
   .rules-modal-body::-webkit-scrollbar { width: 4px; }
-  .rules-modal-body::-webkit-scrollbar-thumb { background: rgba(59,130,246,.3); border-radius: 4px; }
+  .rules-modal-body::-webkit-scrollbar-thumb { background: rgba(99,102,241,.3); border-radius: 4px; }
   .rules-section { margin-bottom: 20px; }
   .rules-section:last-child { margin-bottom: 0; }
   .rules-section h4 {
     font-size: .78rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: .6px; color: #93c5fd; margin-bottom: 8px;
+    letter-spacing: .6px; color: #a5b4fc; margin-bottom: 8px;
     display: flex; align-items: center; gap: 7px;
   }
-  .rules-section h4 i { font-size: .8rem; color: #93c5fd; }
+  .rules-section h4 i { font-size: .8rem; color: #a5b4fc; }
   .rules-section p, .rules-section li {
     font-size: .84rem; color: #94a3b8; line-height: 1.6; margin-bottom: 5px;
   }
   .rules-section li strong { color: #e2e8f0; }
   .rules-section ul { padding-left: 18px; margin: 0; }
   .rules-highlight {
-    background: rgba(59,130,246,.1);
-    border: 1.5px solid rgba(59,130,246,.3);
+    background: rgba(99,102,241,.1);
+    border: 1.5px solid rgba(99,102,241,.3);
     border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
-    font-size: .85rem; color: #bfdbfe; line-height: 1.65;
+    font-size: .85rem; color: #c7d2fe; line-height: 1.65;
   }
-  .rules-highlight strong { color: #93c5fd; }
+  .rules-highlight strong { color: #a5b4fc; }
   .rules-badge-green {
     display: inline-block; background: rgba(16,185,129,.2); color: #6ee7b7;
     font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px;
@@ -507,16 +324,16 @@ function injectStyles() {
     margin-left: 6px; vertical-align: middle; border: 1px solid rgba(245,158,11,.25);
   }
   .rules-modal-footer {
-    padding: 14px 24px; border-top: 1px solid rgba(59,130,246,.15); flex-shrink:0;
+    padding: 14px 24px; border-top: 1px solid rgba(99,102,241,.2); flex-shrink:0;
     display: flex; justify-content: center; background: rgba(15,23,42,.6);
   }
   .rules-ok-btn {
     padding: 10px 32px;
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#6366f1,#a855f7);
     color: white; border: none; border-radius: 10px;
     font-family: inherit; font-size: .9rem; font-weight: 700;
     cursor: pointer; transition: all .18s;
-    box-shadow: 0 4px 14px rgba(59,130,246,.35);
+    box-shadow: 0 4px 14px rgba(99,102,241,.4);
   }
   .rules-ok-btn:hover { opacity:.9; transform:translateY(-1px); }
 
@@ -524,58 +341,58 @@ function injectStyles() {
      MOBILE MENU AUTH SECTION
   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   .mob-auth-section {
-    border-bottom: 1px solid rgba(59,130,246,.2);
+    border-bottom: 1px solid rgba(99,102,241,.2);
     padding: 14px 0 14px; margin-bottom: 4px;
   }
   .mob-auth-label {
     font-size: .63rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 1px; color: #94a3b8; padding: 0 20px 8px; display: block;
+    letter-spacing: 1px; color: #64748b; padding: 0 20px 8px; display: block;
   }
   .mob-auth-cta {
     display: flex; align-items: center; gap: 13px;
     padding: 12px 20px; background: none; border: none;
-    color: #1e293b; font-size: .95rem; font-weight: 800;
+    color: #e2e8f0; font-size: .95rem; font-weight: 800;
     cursor: pointer; font-family: inherit; width: 100%; text-align: left;
     transition: background .14s; border-radius: 10px;
   }
-  .mob-auth-cta:hover { background: rgba(59,130,246,.08); }
+  .mob-auth-cta:hover { background: rgba(99,102,241,.15); }
   .mob-auth-cta-icon {
     width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#6366f1,#a855f7);
     display: flex; align-items: center; justify-content: center;
     font-size: .9rem; color: white;
   }
   .mob-auth-user { padding: 0 16px 6px; }
   .mob-auth-chip {
     display: flex; align-items: center; gap: 10px;
-    background: #f0f7ff; border: 1px solid rgba(59,130,246,.2); border-radius: 12px;
+    background: rgba(99,102,241,.12); border: 1px solid rgba(99,102,241,.25); border-radius: 12px;
     padding: 10px 14px; margin-bottom: 6px;
   }
   .mob-auth-av {
     width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#6366f1,#a855f7);
     display: flex; align-items: center; justify-content: center;
     color: white; font-size: .8rem; font-weight: 800;
-    box-shadow: 0 0 0 2px rgba(59,130,246,.2);
+    box-shadow: 0 0 0 2px rgba(165,180,252,.3);
   }
   .mob-auth-info { flex: 1; min-width: 0; }
-  .mob-auth-info span:first-child { display: block; font-size: .62rem; color: #94a3b8; }
+  .mob-auth-info span:first-child { display: block; font-size: .62rem; color: #64748b; }
   .mob-auth-info span:last-child {
-    display: block; font-size: .84rem; font-weight: 700; color: #1e293b;
+    display: block; font-size: .84rem; font-weight: 700; color: #e2e8f0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .mob-auth-link {
     display: flex; align-items: center; gap: 11px;
     padding: 10px 20px; background: none; border: none;
-    color: #374151; font-size: .84rem; font-weight: 600;
+    color: rgba(255,255,255,.75); font-size: .84rem; font-weight: 600;
     cursor: pointer; font-family: inherit; width: 100%;
     text-align: left; transition: all .14s; text-decoration: none;
     border-radius: 10px; border-left: 3px solid transparent;
   }
-  .mob-auth-link:hover { color: #1e293b; background: rgba(59,130,246,.08); border-left-color: #3b82f6; }
-  .mob-auth-link.red { color: #ef4444; }
-  .mob-auth-link.red:hover { color: #dc2626; background: rgba(239,68,68,.07); border-left-color: #ef4444; }
-  .mob-auth-link i { width: 16px; text-align: center; font-size: .84rem; color: #3b82f6; }
+  .mob-auth-link:hover { color: #fff; background: rgba(99,102,241,.15); border-left-color: #6366f1; }
+  .mob-auth-link.red { color: #fca5a5; }
+  .mob-auth-link.red:hover { color: #fca5a5; background: rgba(239,68,68,.12); border-left-color: #ef4444; }
+  .mob-auth-link i { width: 16px; text-align: center; font-size: .84rem; color: #a5b4fc; }
   `;
   document.head.appendChild(s);
 }
@@ -589,7 +406,7 @@ function buildModal() {
   bg.innerHTML = `
   <div class="auth-modal">
     <div class="auth-modal-head">
-      <button class="auth-modal-close" onclick="authCloseModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <button class="auth-modal-close" onclick="authCloseModal()"><i class="fas fa-times"></i></button>
       <h3 id="auth-m-title"></h3>
       <p id="auth-m-sub"></p>
     </div>
@@ -604,7 +421,7 @@ function buildModal() {
       </div>
       <div class="auth-field">
         <label id="auth-lbl-email"></label>
-        <input type="email" id="auth-email-input" autocomplete="email" aria-label="Email address">
+        <input type="email" id="auth-email-input" autocomplete="email">
       </div>
       <div class="auth-field">
         <label id="auth-lbl-pass"></label>
@@ -614,11 +431,11 @@ function buildModal() {
         <label id="auth-lbl-phone"></label>
         <input type="tel" id="auth-phone-input" autocomplete="tel">
       </div>
-      <button class="auth-submit-btn" id="auth-submit-btn" onclick="authSubmit()" aria-label="Submit form"></button>
+      <button class="auth-submit-btn" id="auth-submit-btn" onclick="authSubmit()"></button>
       <div class="auth-error" id="auth-error"></div>
       <div class="auth-switch">
         <span id="auth-switch-text"></span>
-        <button onclick="authToggleMode()" id="auth-switch-link" aria-label="Toggle between sign in and create account" style="background:none;border:none;color:#3b82f6;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:inherit;padding:0;"></button>
+        <a onclick="authToggleMode()" id="auth-switch-link"></a>
       </div>
     </div>
   </div>`;
@@ -643,23 +460,22 @@ const RULES = {
         🔒 <strong>20% avans</strong> — La plasarea comenzii, clientul plătește <strong>20%</strong> din prețul total al site-ului. Această sumă confirmă comanda și acoperă munca inițială de design și dezvoltare.
       </div>
       <ul>
-        <li>După achitarea avansului de 20%, echipa noastră începe lucrul la site-ul tău în termen de 24 de ore.</li>
+        <li>După achitarea avansului de 20%, echipa noastră începe imediat lucrul la site.</li>
         <li>Când site-ul este gata, îl prezentăm clientului pentru aprobare.</li>
         <li>Dacă site-ul <strong>ÎȚI PLACE</strong><span class="rules-badge-green">✓ Aprobat</span>: plătești restul de <strong>80%</strong>, iar site-ul este publicat online.</li>
         <li>Dacă site-ul <strong>NU ÎȚI PLACE</strong><span class="rules-badge-orange">✗ Respins</span>: avansul de 20% nu se returnează — acesta acoperă munca depusă (design, cod, timp).</li>
       </ul>`,
     delivery: 'Timp de livrare',
     deliveryText: `<ul>
-        <li><strong>Basic</strong>: 1 zi lucrătoare</li>
-        <li><strong>Standard</strong>: 3–4 zile lucrătoare</li>
-        <li><strong>Premium</strong>: 5–7 zile lucrătoare</li>
+        <li><strong>Basic</strong>: 1–2 zile lucrătoare</li>
+        <li><strong>Standard</strong>: 3–5 zile lucrătoare</li>
+        <li><strong>Premium</strong>: 7–14 zile lucrătoare</li>
         <li>Termenele pot varia în funcție de complexitatea proiectului și disponibilitatea informațiilor furnizate de client.</li>
       </ul>`,
     revisions: 'Revizii & Modificări',
     revisionsText: `<ul>
-        <li><strong>Basic</strong>: modificări gratuite.</li>
-        <li><strong>Standard</strong>: €3 per modificare.</li>
-        <li><strong>Premium</strong>: €7 per modificare.</li>
+        <li>Fiecare pachet include revizii gratuite în primele 30 de zile.</li>
+        <li>Modificările ulterioare sunt disponibile prin planul de mentenanță: 1 modificare (€8), 5 modificări (€25), 12 modificări (€50).</li>
         <li>O „modificare" înseamnă o schimbare de conținut (text, imagine, culoare). Schimbările structurale majore pot conta ca modificări multiple.</li>
       </ul>`,
     content: 'Conținut & Materiale',
@@ -690,23 +506,22 @@ const RULES = {
         🔒 <strong>20% upfront deposit</strong> — When placing an order, the client pays <strong>20%</strong> of the total website price. This confirms the order and covers the initial design and development work.
       </div>
       <ul>
-        <li>After the 20% deposit is paid, our team begins working on your website within 24 hours.</li>
+        <li>After the 20% deposit is paid, our team begins work immediately.</li>
         <li>Once the website is ready, we present it to the client for review.</li>
         <li>If you <strong>LIKE the site</strong><span class="rules-badge-green">✓ Approved</span>: you pay the remaining <strong>80%</strong> and the site goes live.</li>
         <li>If you <strong>DON'T LIKE the site</strong><span class="rules-badge-orange">✗ Declined</span>: the 20% deposit is non-refundable — it covers the work done (design, code, time).</li>
       </ul>`,
     delivery: 'Delivery Time',
     deliveryText: `<ul>
-        <li><strong>Basic</strong>: 1 working day</li>
-        <li><strong>Standard</strong>: 3–4 working days</li>
-        <li><strong>Premium</strong>: 5–7 working days</li>
+        <li><strong>Basic</strong>: 1–2 working days</li>
+        <li><strong>Standard</strong>: 3–5 working days</li>
+        <li><strong>Premium</strong>: 7–14 working days</li>
         <li>Timelines may vary depending on project complexity and how quickly the client provides content.</li>
       </ul>`,
     revisions: 'Revisions & Changes',
     revisionsText: `<ul>
-        <li><strong>Basic</strong>: free changes.</li>
-        <li><strong>Standard</strong>: €3 per change.</li>
-        <li><strong>Premium</strong>: €7 per change.</li>
+        <li>Each package includes free revisions within the first 30 days.</li>
+        <li>Further changes are available via the maintenance plan: 1 change (€8), 5 changes (€25), 12 changes (€50).</li>
         <li>A "change" means one content update (text, image, color). Major structural changes may count as multiple changes.</li>
       </ul>`,
     content: 'Content & Materials',
@@ -737,23 +552,22 @@ const RULES = {
         🔒 <strong>Предоплата 20%</strong> — При размещении заказа клиент оплачивает <strong>20%</strong> от общей стоимости сайта. Это подтверждает заказ и покрывает начальные работы по дизайну и разработке.
       </div>
       <ul>
-        <li>После оплаты 20% наша команда приступает к работе над вашим сайтом в течение 24 часов.</li>
+        <li>После оплаты 20% наша команда немедленно приступает к работе.</li>
         <li>Когда сайт готов, мы показываем его клиенту для утверждения.</li>
         <li>Если сайт <strong>ПОНРАВИЛСЯ</strong><span class="rules-badge-green">✓ Принято</span>: вы оплачиваете оставшиеся <strong>80%</strong>, и сайт публикуется.</li>
         <li>Если сайт <strong>НЕ ПОНРАВИЛСЯ</strong><span class="rules-badge-orange">✗ Отклонено</span>: предоплата 20% не возвращается — она покрывает выполненную работу (дизайн, код, время).</li>
       </ul>`,
     delivery: 'Сроки доставки',
     deliveryText: `<ul>
-        <li><strong>Basic</strong>: 1 рабочий день</li>
-        <li><strong>Standard</strong>: 3–4 рабочих дня</li>
-        <li><strong>Premium</strong>: 5–7 рабочих дней</li>
+        <li><strong>Basic</strong>: 1–2 рабочих дня</li>
+        <li><strong>Standard</strong>: 3–5 рабочих дней</li>
+        <li><strong>Premium</strong>: 7–14 рабочих дней</li>
         <li>Сроки могут варьироваться в зависимости от сложности проекта и скорости предоставления материалов клиентом.</li>
       </ul>`,
     revisions: 'Правки и изменения',
     revisionsText: `<ul>
-        <li><strong>Basic</strong>: бесплатные изменения.</li>
-        <li><strong>Standard</strong>: €3 за изменение.</li>
-        <li><strong>Premium</strong>: €7 за изменение.</li>
+        <li>Каждый пакет включает бесплатные правки в течение первых 30 дней.</li>
+        <li>Дальнейшие изменения доступны через план обслуживания: 1 изменение (€8), 5 изменений (€25), 12 изменений (€50).</li>
         <li>«Изменение» — это одно обновление контента (текст, изображение, цвет). Крупные структурные изменения могут считаться несколькими.</li>
       </ul>`,
     content: 'Контент и материалы',
@@ -791,7 +605,7 @@ function buildRulesModal() {
   bg.innerHTML = `
   <div class="rules-modal">
     <div class="rules-modal-head">
-      <button class="rules-modal-close" onclick="authCloseRules()" aria-label="Close rules"><i class="fas fa-times"></i></button>
+      <button class="rules-modal-close" onclick="authCloseRules()"><i class="fas fa-times"></i></button>
       <h3 id="rules-title"></h3>
       <p id="rules-subtitle"></p>
     </div>
@@ -895,15 +709,12 @@ function renderNav() {
     wrap.innerHTML = `
     <div class="auth-pill" id="auth-user-pill" onclick="authToggleDropdown()">
       <div class="auth-pill-av">${initial}</div>
-      <span class="auth-pill-name">${name}</span>
+      <span class="auth-pill-name">${t('hello')}, ${name}</span>
       <i class="fas fa-chevron-down auth-pill-chev"></i>
       <div class="auth-dropdown" id="auth-dropdown">
         <a class="auth-dd-item" href="orders.html">
           <i class="fas fa-boxes"></i> ${t('myOrders')}
         </a>
-        <button class="auth-dd-item" onclick="authOpenEditProfile(event)">
-          <i class="fas fa-user-edit"></i> ${t('editProfile')}${!userProfile.phone ? ' <span style="display:inline-block;width:7px;height:7px;background:#f59e0b;border-radius:50%;margin-left:4px;vertical-align:middle;"></span>' : ''}
-        </button>
         <button class="auth-dd-item" onclick="authOpenRules(event)">
           <i class="fas fa-file-alt"></i> ${t('rules')}
         </button>
@@ -935,16 +746,13 @@ function renderMobile() {
       <div class="mob-auth-chip">
         <div class="mob-auth-av">${initial}</div>
         <div class="mob-auth-info">
-          <span>${t('mobAs')}</span>
+          <span>${t('hello')}</span>
           <span>${name}</span>
         </div>
       </div>
       <a class="mob-auth-link" href="orders.html">
         <i class="fas fa-boxes"></i> ${t('mobOrders')}
       </a>
-      <button class="mob-auth-link" onclick="authOpenEditProfile()">
-        <i class="fas fa-user-edit"></i> ${t('editProfile')}${!userProfile.phone ? ' <span style="display:inline-block;width:7px;height:7px;background:#f59e0b;border-radius:50%;margin-left:4px;vertical-align:middle;"></span>' : ''}
-      </button>
       <button class="mob-auth-link" onclick="authOpenRules()">
         <i class="fas fa-file-alt"></i> ${t('rules')}
       </button>
@@ -1004,17 +812,7 @@ document.addEventListener('click', e => {
 // AUTH ACTIONS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 async function authSubmit() {
-  // Firebase not ready yet — init and retry once
-  if (!_auth) {
-    initAuth();
-    const btn = document.getElementById('auth-submit-btn');
-    if (btn) { btn.disabled = true; btn.textContent = 'Connecting…'; }
-    setTimeout(() => {
-      if (btn) { btn.disabled = false; btn.textContent = t(isRegMode ? 'regBtn' : 'loginBtn'); }
-      authSubmit();
-    }, 600);
-    return;
-  }
+  if (!_auth) return;
   const email = document.getElementById('auth-email-input').value.trim();
   const pass  = document.getElementById('auth-pass-input').value;
   const name  = document.getElementById('auth-name-input').value.trim();
@@ -1104,230 +902,32 @@ function watchLangChange() {
 }
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// EDIT PROFILE MODAL  (full card: name, phone, email, password reset)
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function buildEditProfileModal() {
-  if (document.getElementById('ep-modal-bg')) return;
-  const bg = document.createElement('div');
-  bg.id = 'ep-modal-bg';
-  bg.innerHTML = `
-  <div class="ep-modal">
-    <canvas id="ep-stars-canvas"></canvas>
-    <div class="ep-modal-head">
-      <button class="ep-modal-close" onclick="authCloseEditProfile()"><i class="fas fa-times"></i></button>
-      <div class="ep-av-big" id="ep-av-big">?</div>
-      <h3 id="ep-head-name"></h3>
-      <p  id="ep-head-email"></p>
-    </div>
-    <div class="ep-modal-body">
-
-      <!-- Phone-missing banner -->
-      <div class="ep-phone-banner" id="ep-phone-banner"></div>
-
-      <!-- Personal info section -->
-      <div class="ep-section">
-        <div class="ep-section-title"><i class="fas fa-user"></i> Personal Information</div>
-        <div class="ep-field">
-          <label id="ep-lbl-name"></label>
-          <input type="text" id="ep-name-input" autocomplete="name">
-        </div>
-        <div class="ep-field">
-          <label id="ep-lbl-phone"></label>
-          <input type="tel" id="ep-phone-input" autocomplete="tel" placeholder="+40 7xx xxx xxx">
-        </div>
-        <div class="ep-field">
-          <label>Email</label>
-          <input type="email" id="ep-email-ro" readonly>
-        </div>
-        <button class="ep-save-btn" id="ep-save-btn" onclick="authSaveProfile()"></button>
-        <div class="ep-msg" id="ep-save-msg"></div>
-      </div>
-
-      <!-- Password reset section -->
-      <div class="ep-section">
-        <div class="ep-section-title"><i class="fas fa-lock"></i> Password</div>
-        <p style="font-size:.82rem;color:#64748b;margin-bottom:12px;line-height:1.55;">Send a password reset link to your email address.</p>
-        <button class="ep-reset-btn" id="ep-reset-btn" onclick="authSendPasswordReset()">
-          <i class="fas fa-envelope"></i> Send Password Reset Email
-        </button>
-        <div class="ep-msg" id="ep-reset-msg"></div>
-      </div>
-
-    </div>
-  </div>`;
-  document.body.appendChild(bg);
-  bg.addEventListener('click', e => { if (e.target === bg) authCloseEditProfile(); });
-  ['ep-name-input','ep-phone-input'].forEach(id => {
-    document.getElementById(id)?.addEventListener('keydown', e => { if (e.key === 'Enter') authSaveProfile(); });
-  });
-  // Init cosmic stars
-  _initEpStars();
-}
-
-function _initEpStars() {
-  const canvas = document.getElementById('ep-stars-canvas');
-  if (!canvas) return;
-  const modal = canvas.parentElement;
-  const ctx = canvas.getContext('2d');
-  const stars = Array.from({length: 60}, () => ({
-    x: Math.random(), y: Math.random(),
-    r: Math.random() * 1.3 + 0.35,
-    op: Math.random(),
-    d: (Math.random() - 0.5) * 0.013
-  }));
-  let raf;
-  function resize() {
-    canvas.width  = modal.offsetWidth;
-    canvas.height = modal.offsetHeight;
-  }
-  resize();
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    stars.forEach(s => {
-      s.op += s.d;
-      if (s.op <= 0 || s.op >= 1) s.d *= -1;
-      ctx.beginPath();
-      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(180,210,255,${Math.max(0.04, Math.min(1, s.op))})`;
-      ctx.fill();
-    });
-    raf = requestAnimationFrame(draw);
-  }
-  draw();
-  new ResizeObserver(resize).observe(modal);
-}
-
-function authOpenEditProfile(e) {
-  e?.stopPropagation();
-  document.getElementById('auth-dropdown')?.classList.remove('open');
-  buildEditProfileModal();
-
-  const name  = userProfile.displayName || currentUser?.displayName || currentUser?.email?.split('@')[0] || '';
-  const phone = userProfile.phone || '';
-  const email = currentUser?.email || '';
-  const initial = (name || '?').charAt(0).toUpperCase();
-
-  document.getElementById('ep-av-big').textContent     = initial;
-  document.getElementById('ep-head-name').textContent  = name || email;
-  document.getElementById('ep-head-email').textContent = email;
-  document.getElementById('ep-name-input').value       = name;
-  document.getElementById('ep-phone-input').value      = phone;
-  document.getElementById('ep-email-ro').value         = email;
-  document.getElementById('ep-lbl-name').textContent   = t('epName');
-  document.getElementById('ep-lbl-phone').textContent  = t('epPhone');
-  document.getElementById('ep-save-btn').textContent   = t('epSave');
-  document.getElementById('ep-save-btn').disabled      = false;
-  document.getElementById('ep-save-btn').style.background = 'linear-gradient(135deg,#3b4eff,#8b3aff)';
-  epShowMsg('ep-save-msg',  '', '');
-  epShowMsg('ep-reset-msg', '', '');
-
-  // Phone-missing banner
-  const banner = document.getElementById('ep-phone-banner');
-  if (!phone) { banner.textContent = t('epPhoneMissing'); banner.style.display = 'block'; }
-  else          { banner.style.display = 'none'; }
-
-  document.getElementById('ep-modal-bg').classList.add('open');
-  setTimeout(() => document.getElementById('ep-name-input')?.focus(), 230);
-}
-
-function authCloseEditProfile() {
-  document.getElementById('ep-modal-bg')?.classList.remove('open');
-}
-
-async function authSaveProfile() {
-  if (!currentUser) return;
-  const name  = document.getElementById('ep-name-input').value.trim();
-  const phone = document.getElementById('ep-phone-input').value.trim();
-  const btn   = document.getElementById('ep-save-btn');
-  btn.disabled = true;
-  btn.textContent = t('epSaving');
-  epShowMsg('ep-save-msg', '', '');
-  try {
-    if (name && _auth?.currentUser) await _auth.currentUser.updateProfile({ displayName: name });
-    if (_db) await _db.collection('users').doc(currentUser.uid).set({ displayName: name, phone }, { merge: true });
-    userProfile.displayName = name; userProfile.phone = phone;
-    const cached = JSON.parse(localStorage.getItem('wbp_user') || '{}');
-    cached.displayName = name; cached.phone = phone;
-    localStorage.setItem('wbp_user', JSON.stringify(cached));
-    renderAll();
-    // Update modal header
-    const display = name || currentUser.email.split('@')[0];
-    document.getElementById('ep-av-big').textContent    = display.charAt(0).toUpperCase();
-    document.getElementById('ep-head-name').textContent = display;
-    if (phone) { const b = document.getElementById('ep-phone-banner'); if (b) b.style.display = 'none'; }
-    epShowMsg('ep-save-msg', t('epSaved'), 'ok');
-    btn.textContent = t('epSave');
-    btn.disabled = false;
-  } catch(err) {
-    epShowMsg('ep-save-msg', t('errGen'), 'err');
-    btn.disabled = false;
-    btn.textContent = t('epSave');
-  }
-}
-
-async function authSendPasswordReset() {
-  if (!_auth || !currentUser) return;
-  const btn = document.getElementById('ep-reset-btn');
-  btn.disabled = true;
-  epShowMsg('ep-reset-msg', '', '');
-  try {
-    await _auth.sendPasswordResetEmail(currentUser.email);
-    epShowMsg('ep-reset-msg', '\u2705 Reset email sent to ' + currentUser.email + '! Check your inbox.', 'ok');
-  } catch(err) {
-    epShowMsg('ep-reset-msg', '\u274c ' + (err.message || t('errGen')), 'err');
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-function epShowMsg(id, text, type) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = text;
-  el.className = 'ep-msg' + (type ? ' ' + type : '');
-  el.style.display = text ? 'block' : 'none';
-}
-
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // GLOBALS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-window._authRenderAll     = renderAll;   // used by dm-chat.js to sync mobile menu after chat login
 window.authOpenModal      = authOpenModal;
 window.authCloseModal     = authCloseModal;
 window.authToggleMode     = authToggleMode;
 window.authSubmit         = authSubmit;
 window.authLogout         = authLogout;
 window.authToggleDropdown = authToggleDropdown;
-window.authOpenRules         = authOpenRules;
-window.authCloseRules        = authCloseRules;
-window.authOpenEditProfile   = authOpenEditProfile;
-window.authCloseEditProfile  = authCloseEditProfile;
-window.authSaveProfile       = authSaveProfile;
-window.authSendPasswordReset = authSendPasswordReset;
+window.authOpenRules      = authOpenRules;
+window.authCloseRules     = authCloseRules;
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // BOOT
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function boot() {
+document.addEventListener('DOMContentLoaded', () => {
   injectStyles();
   buildModal();
   buildNavWrap();
   buildMobileSection();
   buildRulesModal();
-  renderAll(); // Show guest button immediately — don't wait for Firebase
   initAuth();
   watchOrderForm();
   watchLangChange();
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && modalOpen) authCloseModal();
   });
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot);
-} else {
-  // DOM already ready (script loaded late or deferred)
-  boot();
-}
+});
 
 })();

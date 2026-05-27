@@ -1,8 +1,7 @@
 /**
- * WebBuilder Pro — Floating Chat Widget
- * Uses the SAME Firestore collection as payment.html: 'orders'
- * Chat doc keyed by email under collection 'chats' is GONE.
- * Now writes to chats/{email_key} with NO auth requirement.
+ * WebBuilder Pro — Floating Chat + User Login + Order Tracker
+ * Include this script at the bottom of index.html before </body>
+ * Requires: firebase-config.js, firebase SDKs already loaded
  */
 
 (function() {
@@ -135,8 +134,6 @@ let _db = null, _auth = null;
 let currentUser = null;
 let userOrder = null;
 let orderUnsubscribe = null;
-let chatUnsubscribe = null;
-let chatMessages = [];
 let isOpen = false;
 let activeTab = 'chat';
 let isRegisterMode = false;
@@ -146,15 +143,9 @@ let isRegisterMode = false;
 // ═══════════════════════════════════════════
 function initFirebase() {
     try {
-        let app;
-        // Reuse already-initialized Firebase app (e.g. from firebase-config.js on the page)
-        if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
-            app = firebase.app();
-        } else if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY') {
-            app = firebase.initializeApp(FIREBASE_CONFIG);
-        } else {
-            return; // Firebase not configured yet
-        }
+        if (typeof FIREBASE_CONFIG === 'undefined' || FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY') return;
+        // App may already be initialized by index.html
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
         _db = firebase.firestore();
         _auth = firebase.auth();
 
@@ -193,32 +184,17 @@ async function doLogin() {
 }
 
 async function doRegister() {
-    const name = document.getElementById('wbp-name')?.value.trim();
     const email = document.getElementById('wbp-email').value.trim();
     const pass = document.getElementById('wbp-pass').value;
     const btn = document.getElementById('wbp-login-btn');
     const err = document.getElementById('wbp-auth-err');
-    if (!name) { showAuthError('Please enter your name.'); return; }
     if (!email || !pass) { showAuthError(t('error')); return; }
     if (pass.length < 6) { showAuthError(t('weakPass')); return; }
     btn.disabled = true;
     btn.textContent = t('registering');
     err.style.display = 'none';
     try {
-        const cred = await _auth.createUserWithEmailAndPassword(email, pass);
-        // Save display name on the Firebase user profile
-        await cred.user.updateProfile({ displayName: name });
-        // Also save name in the chat doc immediately so admin sees it
-        if (_db) {
-            // Save using UID so it matches the Firestore rule
-            const chatId = cred.user.uid;
-            await _db.collection('chats').doc(chatId).set({
-                email: email,
-                displayName: name,
-                uid: chatId,
-                lastUpdated: new Date().toISOString()
-            }, { merge: true });
-        }
+        await _auth.createUserWithEmailAndPassword(email, pass);
     } catch(e) {
         const msgs = { 'auth/email-already-in-use': t('emailInUse'), 'auth/weak-password': t('weakPass'), 'auth/invalid-email': t('invalidEmail') };
         showAuthError(msgs[e.code] || t('error'));
@@ -229,22 +205,6 @@ async function doRegister() {
 
 async function doLogout() {
     if (_auth) await _auth.signOut();
-}
-
-async function doResetPassword() {
-    const email = document.getElementById('wbp-email').value.trim();
-    const err = document.getElementById('wbp-auth-err');
-    const ok = document.getElementById('wbp-reset-ok');
-    if (!email) { showAuthError(t('invalidEmail')); return; }
-    if (!_auth) { showAuthError(t('error')); return; }
-    err.style.display = 'none';
-    if (ok) ok.style.display = 'none';
-    try {
-        await _auth.sendPasswordResetEmail(email);
-        if (ok) ok.style.display = 'block';
-    } catch(e) {
-        showAuthError(t('error'));
-    }
 }
 
 function showAuthError(msg) {
@@ -258,14 +218,11 @@ function showAuthError(msg) {
 function onUserLoggedIn(user) {
     renderChatPanel();
     listenForUserOrder(user.email);
-    listenForChat();
 }
 
 function onUserLoggedOut() {
     if (orderUnsubscribe) { orderUnsubscribe(); orderUnsubscribe = null; }
-    if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
     userOrder = null;
-    chatMessages = [];
     renderChatPanel();
 }
 
@@ -282,21 +239,6 @@ function listenForUserOrder(email) {
         });
 }
 
-function listenForChat() {
-    if (!_db || !currentUser) return;
-    if (chatUnsubscribe) chatUnsubscribe();
-    // Key by UID — matches Firestore rule: request.auth.uid == chatId
-    const chatId = currentUser.uid;
-    chatUnsubscribe = _db.collection('chats').doc(chatId)
-        .onSnapshot(doc => {
-            const allMessages = doc.exists ? (doc.data().messages || []) : [];
-            // Only show messages from the index.html chat, not from payment.html
-            chatMessages = allMessages.filter(m => m.source !== 'payment');
-            renderMessages();
-            if (isOpen && activeTab === 'chat') scrollMessages();
-        }, err => console.warn('Chat listen error:', err));
-}
-
 // ═══════════════════════════════════════════
 // BUILD UI
 // ═══════════════════════════════════════════
@@ -310,7 +252,7 @@ function buildUI() {
             background: linear-gradient(135deg, #3b82f6, #8b5cf6);
             border: none; cursor: pointer; box-shadow: 0 8px 32px rgba(59,130,246,0.45);
             display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 1.4rem; transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white; font-size: 1.4rem; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             animation: wbp-float 3s ease-in-out infinite;
         }
         #wbp-bubble:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(59,130,246,0.55); }
@@ -325,13 +267,13 @@ function buildUI() {
         #wbp-notif.show { display: flex; }
         #wbp-panel {
             position: fixed; bottom: 100px; right: 28px; z-index: 9989;
-            width: 370px; height: 600px; max-height: calc(100vh - 130px);
+            width: 370px; max-height: 600px;
             background: white; border-radius: 22px;
             box-shadow: 0 24px 80px rgba(0,0,0,0.22);
             display: flex; flex-direction: column; overflow: hidden;
             transform: scale(0.85) translateY(20px); opacity: 0;
             pointer-events: none; transform-origin: bottom right;
-            transition: transform 0.3s ease, opacity 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
         }
         #wbp-panel.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
         .wbp-head {
@@ -350,11 +292,11 @@ function buildUI() {
         .wbp-logout-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
         .wbp-logout-btn:hover { background: rgba(255,255,255,0.35); }
         .wbp-tabs { display: flex; background: white; border-bottom: 2px solid #f1f5f9; flex-shrink: 0; }
-        .wbp-tab { flex: 1; padding: 12px; text-align: center; font-size: 0.82rem; font-weight: 600; color: #64748b; cursor: pointer; border: none; background: none; transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; font-family: inherit; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+        .wbp-tab { flex: 1; padding: 12px; text-align: center; font-size: 0.82rem; font-weight: 600; color: #64748b; cursor: pointer; border: none; background: none; transition: all 0.2s; font-family: inherit; border-bottom: 2px solid transparent; margin-bottom: -2px; }
         .wbp-tab.active { color: #3b82f6; border-bottom-color: #3b82f6; }
         .wbp-tab:hover { color: #1e293b; background: #f8fafc; }
         .wbp-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
-        .wbp-screen { display: none; flex-direction: column; flex: 1; min-height: 0; }
+        .wbp-screen { display: none; flex-direction: column; height: 100%; }
         .wbp-screen.active { display: flex; }
 
         /* AUTH SCREEN */
@@ -364,16 +306,13 @@ function buildUI() {
         .wbp-field { margin-bottom: 12px; }
         .wbp-field input { width: 100%; padding: 11px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 0.875rem; color: #1e293b; outline: none; transition: border-color 0.2s; }
         .wbp-field input:focus { border-color: #3b82f6; }
-        .wbp-auth-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: none; border-radius: 10px; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; margin-top: 4px; transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+        .wbp-auth-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: none; border-radius: 10px; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; margin-top: 4px; transition: all 0.2s; }
         .wbp-auth-btn:hover { opacity: 0.9; transform: translateY(-1px); }
         .wbp-auth-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
         .wbp-auth-err { background: #fee2e2; color: #7f1d1d; padding: 9px 12px; border-radius: 8px; font-size: 0.8rem; margin-top: 10px; display: none; }
         .wbp-switch { text-align: center; margin-top: 14px; font-size: 0.8rem; color: #64748b; }
         .wbp-switch a { color: #3b82f6; font-weight: 600; cursor: pointer; text-decoration: none; }
         .wbp-switch a:hover { text-decoration: underline; }
-        .wbp-reset-link { text-align: center; margin-top: 8px; font-size: 0.76rem; color: #94a3b8; }
-        .wbp-reset-link a { color: #3b82f6; cursor: pointer; text-decoration: underline; }
-        .wbp-reset-ok { background: #ecfdf5; color: #065f46; padding: 8px 12px; border-radius: 8px; font-size: 0.78rem; margin-top: 8px; display: none; text-align: center; }
 
         /* CHAT SCREEN */
         .wbp-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; scrollbar-color: #e2e8f0 transparent; }
@@ -389,13 +328,13 @@ function buildUI() {
         .wbp-msg.mine .wbp-msg-av { background: linear-gradient(135deg, #10b981, #059669); }
         .wbp-msg-bub { max-width: 78%; padding: 9px 13px; border-radius: 14px; font-size: 0.84rem; line-height: 1.5; }
         .wbp-msg.theirs .wbp-msg-bub { background: #f1f5f9; color: #1e293b; border-bottom-left-radius: 4px; }
-        .wbp-msg.mine .wbp-msg-bub { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white !important; border-bottom-right-radius: 4px; }
+        .wbp-msg.mine .wbp-msg-bub { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border-bottom-right-radius: 4px; }
         .wbp-msg-time { font-size: 0.68rem; opacity: 0.55; margin-top: 3px; display: block; }
         .wbp-msg.mine .wbp-msg-time { text-align: right; }
         .wbp-input-row { display: flex; gap: 9px; padding: 12px 14px; border-top: 2px solid #f1f5f9; flex-shrink: 0; }
-        .wbp-input { flex: 1; min-width: 0; box-sizing: border-box; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 0.875rem; color: #1e293b; outline: none; transition: border-color 0.2s; }
+        .wbp-input { flex: 1; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 0.875rem; color: #1e293b; outline: none; transition: border-color 0.2s; }
         .wbp-input:focus { border-color: #3b82f6; }
-        .wbp-send { width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border: none; border-radius: 10px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+        .wbp-send { width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border: none; border-radius: 10px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; transition: all 0.2s; }
         .wbp-send:hover { opacity: 0.9; transform: scale(1.05); }
         .wbp-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -421,7 +360,7 @@ function buildUI() {
         .wbp-step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
         .wbp-step:not(:last-child)::after { content: ''; position: absolute; top: 13px; left: 50%; width: 100%; height: 2px; background: #e2e8f0; z-index: 0; }
         .wbp-step.done:not(:last-child)::after { background: #10b981; }
-        .wbp-step-dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; z-index: 1; flex-shrink: 0; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .wbp-step-dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; z-index: 1; flex-shrink: 0; transition: all 0.3s; }
         .wbp-step.done .wbp-step-dot { background: #10b981; color: white; }
         .wbp-step.active .wbp-step-dot { background: linear-gradient(135deg,#3b82f6,#8b5cf6); color: white; box-shadow: 0 0 0 4px rgba(59,130,246,0.2); animation: wbp-pulse 2s infinite; }
         .wbp-step.waiting .wbp-step-dot { background: #f1f5f9; color: #cbd5e1; border: 2px solid #e2e8f0; }
@@ -432,20 +371,9 @@ function buildUI() {
         .wbp-done-banner h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 4px; }
         .wbp-done-banner p { font-size: 0.78rem; opacity: 0.9; margin: 0; }
 
-        @media (max-width: 768px) {
-            #wbp-bubble { width: 72px; height: 72px; font-size: 1.65rem; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-            #wbp-panel { width: calc(100vw - 24px); right: 12px; left: 12px; bottom: 90px; height: calc(100vh - 110px); max-height: calc(100vh - 110px); }
-            .wbp-screen { flex: 1; min-height: 0; }
-            .wbp-messages { flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-            .wbp-input-row { flex-shrink: 0; }
-            .wbp-input { font-size: 16px !important; } /* Prevents Android zoom on focus */
-            .wbp-send { min-width: 44px; min-height: 44px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-            .wbp-close { min-width: 44px; min-height: 44px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-            .wbp-auth-btn { min-height: 48px; }
-        }
         @media (max-width: 420px) {
-            #wbp-bubble { right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 72px; height: 72px; font-size: 1.65rem; }
-            #wbp-panel { bottom: calc(90px + env(safe-area-inset-bottom)); height: calc(100vh - 110px - env(safe-area-inset-bottom)); max-height: calc(100vh - 110px - env(safe-area-inset-bottom)); }
+            #wbp-panel { width: calc(100vw - 24px); right: 12px; bottom: 90px; }
+            #wbp-bubble { right: 16px; bottom: 20px; }
         }
     `;
     document.head.appendChild(style);
@@ -494,9 +422,6 @@ function buildUI() {
                     <div class="wbp-auth">
                         <h4 id="wbp-auth-title">My Account</h4>
                         <p id="wbp-auth-sub">Sign in to track your order and chat with us</p>
-                        <div class="wbp-field" id="wbp-name-field" style="display:none">
-                            <input type="text" id="wbp-name" placeholder="Your Name">
-                        </div>
                         <div class="wbp-field">
                             <input type="email" id="wbp-email" placeholder="Email">
                         </div>
@@ -505,8 +430,6 @@ function buildUI() {
                         </div>
                         <button class="wbp-auth-btn" id="wbp-login-btn" onclick="wbpAuthAction()">Sign In</button>
                         <div class="wbp-auth-err" id="wbp-auth-err"></div>
-                        <div class="wbp-reset-link"><a onclick="wbpResetPassword()">Forgot password?</a></div>
-                        <div class="wbp-reset-ok" id="wbp-reset-ok">✅ Reset email sent! Check your inbox.</div>
                         <div class="wbp-switch">
                             <span id="wbp-switch-text">Don't have an account?</span>
                             <a onclick="wbpToggleRegister()" id="wbp-switch-link">Create Account</a>
@@ -550,9 +473,6 @@ function buildUI() {
     document.getElementById('wbp-msg-input').addEventListener('keydown', e => {
         if (e.key === 'Enter') wbpSendMessage();
     });
-    document.getElementById('wbp-name').addEventListener('keydown', e => {
-        if (e.key === 'Enter') document.getElementById('wbp-email').focus();
-    });
     document.getElementById('wbp-email').addEventListener('keydown', e => {
         if (e.key === 'Enter') document.getElementById('wbp-pass').focus();
     });
@@ -572,9 +492,9 @@ function wbpToggle() {
     if (isOpen) {
         clearNotif();
         if (currentUser) {
-            setTimeout(() => document.getElementById('wbp-msg-input')?.focus(), 150);
+            setTimeout(() => document.getElementById('wbp-msg-input')?.focus(), 300);
         } else {
-            setTimeout(() => document.getElementById('wbp-email')?.focus(), 150);
+            setTimeout(() => document.getElementById('wbp-email')?.focus(), 300);
         }
     }
 }
@@ -603,11 +523,6 @@ function updateAuthUI() {
     document.getElementById('wbp-switch-link').textContent = isRegisterMode ? l.loginBtn : l.registerBtn;
     document.getElementById('wbp-auth-err').style.display = 'none';
     document.getElementById('wbp-login-btn').disabled = false;
-    // Show name field only in register mode
-    const nameField = document.getElementById('wbp-name-field');
-    if (nameField) nameField.style.display = isRegisterMode ? 'block' : 'none';
-    const nameInput = document.getElementById('wbp-name');
-    if (nameInput) nameInput.value = '';
 }
 
 function wbpAuthAction() {
@@ -638,8 +553,7 @@ function renderChatPanel() {
         showScreen(activeTab === 'order' ? 'order' : 'chat');
         document.getElementById('wbp-tabs').style.display = 'flex';
         document.getElementById('wbp-user-bar').style.display = 'flex';
-        const displayName = currentUser.displayName || currentUser.email.split('@')[0];
-        document.getElementById('wbp-user-name-display').textContent = l.hello + ', ' + displayName;
+        document.getElementById('wbp-user-name-display').textContent = l.hello + ', ' + (currentUser.email.split('@')[0]);
         document.getElementById('wbp-logout-btn') && (document.getElementById('wbp-logout-btn').textContent = l.logout || 'Sign Out');
         document.querySelector('.wbp-logout-btn').textContent = l.logout;
         document.getElementById('wbp-tab-chat-label').textContent = l.tabs.chat;
@@ -667,11 +581,13 @@ function refreshPanelContent() {
 // MESSAGES
 // ═══════════════════════════════════════════
 function renderMessages() {
-    const messages = chatMessages;
+    if (!userOrder) return;
+    const messages = userOrder.messages || [];
     const container = document.getElementById('wbp-messages');
     const noMsg = document.getElementById('wbp-no-msg');
     const prevCount = container.querySelectorAll('.wbp-msg').length;
 
+    // Remove old
     container.querySelectorAll('.wbp-msg').forEach(m => m.remove());
 
     if (messages.length === 0) {
@@ -681,7 +597,7 @@ function renderMessages() {
     noMsg.style.display = 'none';
 
     messages.forEach(m => {
-        const mine = m.from === 'user' || m.from === 'client';
+        const mine = m.from === 'client';
         const time = m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
         const initial = mine ? (currentUser.email.charAt(0).toUpperCase()) : 'W';
         const div = document.createElement('div');
@@ -694,6 +610,7 @@ function renderMessages() {
         container.appendChild(div);
     });
 
+    // Auto scroll & notify if new messages while panel closed
     if (messages.length > prevCount && !isOpen) {
         updateNotif(messages.length - prevCount);
     }
@@ -702,11 +619,11 @@ function renderMessages() {
 
 function scrollMessages() {
     const c = document.getElementById('wbp-messages');
-    if (c) requestAnimationFrame(() => { c.scrollTop = c.scrollHeight; });
+    if (c) setTimeout(() => { c.scrollTop = c.scrollHeight; }, 50);
 }
 
 async function wbpSendMessage() {
-    if (!currentUser) return;
+    if (!currentUser || !userOrder) return;
     const input = document.getElementById('wbp-msg-input');
     const text = input.value.trim();
     if (!text) return;
@@ -715,29 +632,17 @@ async function wbpSendMessage() {
     btn.disabled = true;
     input.value = '';
 
-    const authorName = currentUser.displayName || currentUser.email.split('@')[0];
     const message = {
-        from: 'user',
-        source: 'index',
+        from: 'client',
         text,
         timestamp: new Date().toISOString(),
-        author: authorName
+        author: currentUser.email.split('@')[0]
     };
 
     try {
-        if (_db) {
-            // UID as doc key — matches Firestore rule, no prior .get() needed
-            const chatId = currentUser.uid;
-            const chatRef = _db.collection('chats').doc(chatId);
-            await chatRef.set({
-                email: currentUser.email,
-                displayName: currentUser.displayName || authorName,
-                uid: currentUser.uid,
-                messages: firebase.firestore.FieldValue.arrayUnion(message),
-                lastMessage: text,
-                lastUpdated: new Date().toISOString(),
-                hasUnreadAdmin: true
-            }, { merge: true });
+        if (_db && userOrder._id) {
+            const msgs = [...(userOrder.messages || []), message];
+            await _db.collection('orders').doc(userOrder._id).update({ messages: msgs });
         }
     } catch(e) { console.error('Send message error:', e); }
     finally { btn.disabled = false; input.focus(); }
@@ -815,6 +720,8 @@ function renderOrderTab() {
 // ═══════════════════════════════════════════
 let notifCount = 0;
 function updateNotif(add = 0) {
+    if (!userOrder) return;
+    const adminMsgs = (userOrder.messages || []).filter(m => m.from === 'admin').length;
     const el = document.getElementById('wbp-notif');
     if (add > 0 && !isOpen) {
         notifCount += add;
@@ -845,30 +752,6 @@ window.wbpToggleRegister = wbpToggleRegister;
 window.wbpAuthAction = wbpAuthAction;
 window.wbpLogout = wbpLogout;
 window.wbpSendMessage = wbpSendMessage;
-window.wbpResetPassword = doResetPassword;
-
-// ═══════════════════════════════════════════
-// ANDROID KEYBOARD FIX
-// ═══════════════════════════════════════════
-// Resize the chat panel when Android virtual keyboard opens/closes
-if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-        const panel = document.getElementById('wbp-panel');
-        if (!panel || !isOpen) return;
-        const vh = window.visualViewport.height;
-        const offset = window.innerHeight - vh;
-        if (offset > 100) {
-            // Keyboard is open — shrink panel to fit visible area
-            panel.style.height = Math.min(vh - 110, window.innerHeight - 110) + 'px';
-            panel.style.maxHeight = panel.style.height;
-            requestAnimationFrame(scrollMessages);
-        } else {
-            // Keyboard closed — restore
-            panel.style.height = '';
-            panel.style.maxHeight = '';
-        }
-    });
-}
 
 // ═══════════════════════════════════════════
 // BOOT
