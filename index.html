@@ -200,6 +200,38 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
 .fab-menu a span svg{width:19px;height:19px}
 .fab.open .fab-menu{pointer-events:auto}
 .fab.open .fab-menu a{opacity:1;transform:none}
+.fab-menu .dot{font-style:normal;font-size:.72rem;font-weight:700;color:#16a34a;background:#dcfce7;border-radius:99px;padding:2px 8px}
+.fab-badge{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:#ef4444;color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;padding:0 6px;z-index:2;border:2px solid #fff}
+/* built-in chat */
+.chat{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;width:min(380px,calc(100vw - 36px));height:min(560px,calc(100dvh - 120px));background:#fff;border-radius:24px;box-shadow:0 30px 70px -20px rgba(30,27,75,.45);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
+.chat.open{opacity:1;transform:none;pointer-events:auto}
+.chat [hidden]{display:none!important}
+section.chat{padding:0}.chat-err:empty{display:none}
+.chat-h{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:var(--grad);color:#fff}
+.chat-h .av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;position:relative}
+.chat-h .av img{width:26px;height:26px}
+.chat-h .av:after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #7c5cf5}
+.chat-h b{display:block;font-size:1rem}.chat-h small{opacity:.85;font-size:.8rem}
+.chat-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat-m{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fafaff;overscroll-behavior:contain}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.4;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #ece9fb;align-self:flex-start;border-bottom-left-radius:6px;animation:bubin .3s var(--ease)}
+.bub.me{align-self:flex-end;background:var(--grad);color:#fff;border:0;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.bub small{display:block;font-size:.7rem;opacity:.65;margin-top:3px}
+@keyframes bubin{from{opacity:0;transform:translateY(8px)}}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:#fafaff}
+.chat-quick button{border:1px solid #e0e7ff;background:#fff;color:var(--p1);border-radius:99px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
+.chat-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ece9fb;background:#fff;align-items:flex-end}
+.chat-f textarea{flex:1;resize:none;border:1.5px solid #ece9fb;border-radius:20px;padding:11px 14px;font:inherit;font-size:16px;max-height:120px;min-height:44px;line-height:1.35}
+.chat-f textarea:focus{outline:0;border-color:var(--p1)}
+.chat-f button{width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center}
+.chat-f button:disabled{opacity:.5}
+.chat-auth{display:grid;gap:8px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ece9fb;background:#fff}
+.chat-auth .muted{font-size:.85rem;margin-top:-4px}
+.chat-auth input{width:100%;border:1.5px solid #ece9fb;border-radius:14px;padding:11px 14px;font:inherit;font-size:16px}
+.chat-auth input:focus{outline:0;border-color:var(--p1)}
+.chat-auth .link{border:0;background:none;color:var(--p1);font-weight:650;padding:4px}
+.chat-err{color:#dc2626;font-size:.82rem;padding:0 16px 8px;background:#fafaff}
+@media(max-width:600px){.chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;transform-origin:bottom}}
 .fab.open .fab-menu a:nth-child(3){transition-delay:.04s}.fab.open .fab-menu a:nth-child(2){transition-delay:.08s}.fab.open .fab-menu a:nth-child(1){transition-delay:.12s}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -299,8 +331,26 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
 </footer>
 
 <!-- floating contact button -->
+<section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title">
+  <div class="chat-h"><div class="av"><img src="rocket.svg" alt=""></div><div><b id="chat-title">WebBuilder</b><small data-t="ch.sub"></small></div>
+    <button class="chat-x" id="chat-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="chat-m" id="chat-m" aria-live="polite"></div>
+  <div class="chat-quick" id="chat-quick"></div>
+  <p class="chat-err" id="chat-err" role="alert"></p>
+  <form class="chat-auth" id="chat-auth" hidden novalidate>
+    <b id="ca-title"></b><span class="muted" id="ca-sub"></span>
+    <input id="ca-name" autocomplete="name" maxlength="100" hidden>
+    <input id="ca-email" type="email" autocomplete="email" maxlength="120">
+    <input id="ca-pass" type="password" autocomplete="current-password" maxlength="64">
+    <button class="btn btn-main" id="ca-go"></button>
+    <button type="button" class="link" id="ca-switch"></button>
+  </form>
+  <form class="chat-f" id="chat-f"><textarea id="chat-t" rows="1" maxlength="1500"></textarea>
+    <button id="chat-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
+</section>
 <div class="fab" id="fab">
   <div class="fab-menu" id="fab-menu">
+    <a href="#chat" id="chat-open" class="fab-chat"><span style="background:var(--grad)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span><b data-t="ch.menu"></b><i class="dot" data-t="ch.online"></i></a>
     <a href="https://wa.me/40729552767" target="_blank" rel="noopener"><span style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></span>WhatsApp</a>
     <a href="https://t.me/+380755855057" target="_blank" rel="noopener"><span style="background:#29a9eb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 13 2 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.3 1.1z"/></svg></span>Telegram</a>
     <a href="viber://chat?number=%2B40729552767"><span style="background:#7360f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>Viber</a>
@@ -427,7 +477,7 @@ en:{
       ['Can I change things on my site?','Yes. Just send us a message and we make the change for you.'],
       ['How do I pay?','By bank transfer or PayPal.']],
  'ft.about':'Websites for small businesses — built, hosted and looked after by us.','ft.city':'Bucharest, Romania','ft.chat':'Write to us',
- 'fab.label':'Contact us',
+ 'fab.label':'Contact us','ch.menu':'Chat with us','ch.online':'online','ch.sub':'We usually reply within minutes','ch.hello':'Hi! 👋 Ask us anything about your website. We reply here, and you can close this window: your chat stays saved.','ch.ph':'Write a message…','ch.inT':'Sign in to chat','ch.inS':'Use the account from your order, or create one in a few seconds.','ch.inB':'Sign in','ch.toUp':'No account? Create one','ch.upT':'Create an account','ch.upS':'So we can reply to you and keep your chat safe.','ch.upB':'Create account and chat','ch.toIn':'I already have an account','ch.nm':'Your name','ch.pw':'Password (6+ characters)','ch.bad':'Wrong email or password.','ch.used':'This email already has an account. Sign in instead.','ch.need':'Please fill in a valid email and a password of 6+ characters.','ch.q':['How much does it cost?','How long does it take?','Can I see examples?'],'ch.err':'Could not send. Please try again or write on WhatsApp.','ch.you':'You',
  'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','ac.btn':'My account','ac.pass':'Create a password','ac.hint':'We create your account with this email, so you can follow your order and chat with us.','ac.signed':'Signed in as {e}. This order goes to your account.','ac.track':'Track my order','ac.new':'Your account is ready: sign in with your email and the password you chose.','ac.exists':'This email already has an account. Sign in with its password to see this order.','ac.passreq':'Please choose a password (at least 6 characters).','tk.title':'Prefer to talk it through?','tk.sub':'Tell us your ideas in a chat. It is free and you are not committing to anything.','tk.msg':'Hi! I would like a website.','or.send':'Send','or.sending':'Sending…',
  'or.req':'Please fill in your name, a valid email and phone.','or.fail':'Could not send. Please try again or write to us on WhatsApp.',
  'dm.title':'Your domain (website address)','dm.new':'I need a new one','dm.have':'I already have one','dm.ph':'mybusiness.ro','dm.add':'+ Add another domain',
@@ -463,7 +513,7 @@ ro:{
       ['Pot schimba ceva pe site?','Da. Ne scrii un mesaj și facem noi modificarea.'],
       ['Cum plătesc?','Prin transfer bancar sau PayPal.']],
  'ft.about':'Site-uri pentru afaceri mici — create, găzduite și îngrijite de noi.','ft.city':'București, România','ft.chat':'Scrie-ne',
- 'fab.label':'Contactează-ne',
+ 'fab.label':'Contactează-ne','ch.menu':'Scrie-ne aici','ch.online':'online','ch.sub':'De obicei răspundem în câteva minute','ch.hello':'Bună! 👋 Întreabă-ne orice despre site-ul tău. Răspundem aici și poți închide fereastra: conversația rămâne salvată.','ch.ph':'Scrie un mesaj…','ch.inT':'Intră în cont ca să scrii','ch.inS':'Folosește contul de la comandă sau creează unul în câteva secunde.','ch.inB':'Intră','ch.toUp':'Nu ai cont? Creează unul','ch.upT':'Creează cont','ch.upS':'Ca să-ți putem răspunde și conversația să fie în siguranță.','ch.upB':'Creează cont și scrie','ch.toIn':'Am deja cont','ch.nm':'Numele tău','ch.pw':'Parolă (minim 6 caractere)','ch.bad':'Email sau parolă greșite.','ch.used':'Acest email are deja cont. Intră în cont.','ch.need':'Completează un email valid și o parolă de minim 6 caractere.','ch.q':['Cât costă?','Cât durează?','Pot vedea exemple?'],'ch.err':'Nu s-a trimis. Încearcă din nou sau scrie pe WhatsApp.','ch.you':'Tu',
  'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','ac.btn':'Contul meu','ac.pass':'Alege o parolă','ac.hint':'Îți creăm contul cu acest email, ca să urmărești comanda și să vorbești cu noi.','ac.signed':'Conectat ca {e}. Comanda intră în contul tău.','ac.track':'Urmărește comanda','ac.new':'Contul tău e gata: intră cu emailul și parola aleasă.','ac.exists':'Acest email are deja un cont. Intră cu parola lui ca să vezi comanda.','ac.passreq':'Alege o parolă (minim 6 caractere).','tk.title':'Preferi să discutăm?','tk.sub':'Spune-ne ideile tale pe chat. E gratuit și nu te obligă la nimic.','tk.msg':'Bună! Aș vrea un site.','or.send':'Trimite','or.sending':'Se trimite…',
  'or.req':'Completează numele, un email valid și telefonul.','or.fail':'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe WhatsApp.',
  'dm.title':'Domeniul tău (adresa site-ului)','dm.new':'Am nevoie de unul nou','dm.have':'Am deja unul','dm.ph':'afacereamea.ro','dm.add':'+ Adaugă încă un domeniu',
@@ -499,7 +549,7 @@ uk:{
       ['Чи можна щось змінити на сайті?','Так. Просто напишіть нам, і ми все змінимо.'],
       ['Як оплатити?','Банківським переказом або PayPal.']],
  'ft.about':'Сайти для малого бізнесу — створюємо, розміщуємо й доглядаємо.','ft.city':'Бухарест, Румунія','ft.chat':'Написати нам',
- 'fab.label':'Зв’язатися з нами',
+ 'fab.label':'Зв’язатися з нами','ch.menu':'Написати тут','ch.online':'онлайн','ch.sub':'Зазвичай відповідаємо за кілька хвилин','ch.hello':'Вітаємо! 👋 Запитайте що завгодно про ваш сайт. Ми відповімо тут, а вікно можна закрити: розмова збережеться.','ch.ph':'Напишіть повідомлення…','ch.inT':'Увійдіть, щоб написати','ch.inS':'Використайте кабінет із замовлення або створіть новий за кілька секунд.','ch.inB':'Увійти','ch.toUp':'Немає кабінету? Створити','ch.upT':'Створити кабінет','ch.upS':'Щоб ми могли відповісти, а розмова була захищена.','ch.upB':'Створити і написати','ch.toIn':'У мене вже є кабінет','ch.nm':'Ваше ім’я','ch.pw':'Пароль (мінімум 6 символів)','ch.bad':'Неправильний email або пароль.','ch.used':'На цей email вже є кабінет. Увійдіть.','ch.need':'Вкажіть правильний email і пароль від 6 символів.','ch.q':['Скільки коштує?','Скільки часу займе?','Можна побачити приклади?'],'ch.err':'Не вдалося надіслати. Спробуйте ще раз або напишіть у WhatsApp.','ch.you':'Ви',
  'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','ac.btn':'Мій кабінет','ac.pass':'Придумайте пароль','ac.hint':'Ми створимо кабінет на цей email, щоб ви бачили статус замовлення і могли писати нам.','ac.signed':'Ви увійшли як {e}. Замовлення збережеться у вашому кабінеті.','ac.track':'Стежити за замовленням','ac.new':'Кабінет готовий: входьте з email і паролем, який ви обрали.','ac.exists':'На цей email вже є кабінет. Увійдіть з його паролем, щоб побачити замовлення.','ac.passreq':'Придумайте пароль (мінімум 6 символів).','tk.title':'Хочете спочатку обговорити?','tk.sub':'Розкажіть про свої ідеї в чаті. Це безкоштовно і ні до чого не зобов’язує.','tk.msg':'Вітаю! Хочу сайт.','or.send':'Надіслати','or.sending':'Надсилаємо…',
  'or.req':'Вкажіть ім’я, правильний email і телефон.','or.fail':'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у WhatsApp.',
  'dm.title':'Ваш домен (адреса сайту)','dm.new':'Потрібен новий','dm.have':'У мене вже є','dm.ph':'mybusiness.com','dm.add':'+ Додати ще домен',
@@ -572,6 +622,7 @@ function render(lang){
   document.querySelectorAll('.dom input').forEach(i=>i.placeholder=t['dm.ph']);
   update();
   try{localStorage.setItem('preferred-language',L)}catch(e){}
+  if(chatEl.classList.contains('open'))chatRender();
 }
 
 const pkgOf=()=>PKGS.find(p=>p.id===$('#f-pkg').value)||PKGS[0];
@@ -711,6 +762,66 @@ $('#orderForm').addEventListener('submit',async e=>{
   $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn();
   f.hidden=true; $('#done').hidden=false;
 });
+
+// --- built-in chat: one Firestore doc per visitor in chats/{uid} (same shape the old site used) ---
+// Visitors are signed in anonymously (or with their account), so only they and the admin can read their chat.
+const chatEl=$('#chat'); let chatUnsub=null, chatMsgs=[], chatUser=null, chatName='', caMode='in';
+const chatEsc=v=>String(v??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const chatTime=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString(L==='en'?'en-GB':L==='ro'?'ro-RO':'uk-UA',{hour:'2-digit',minute:'2-digit'})};
+function chatRender(){const t=T[L],m=$('#chat-m');
+  m.innerHTML=`<div class="bub">${chatEsc(t['ch.hello'])}</div>`+chatMsgs.map(x=>`<div class="bub ${x.from==='admin'?'':'me'}">${chatEsc(x.text)}<small>${x.from==='admin'?'WebBuilder':t['ch.you']} · ${chatTime(x.timestamp)}</small></div>`).join('');
+  m.scrollTop=m.scrollHeight;
+  $('#chat-quick').innerHTML=chatMsgs.length?'':t['ch.q'].map(q=>`<button type="button">${chatEsc(q)}</button>`).join('');
+  const out=!chatUser;$('#chat-auth').hidden=!out;$('#chat-f').hidden=out;if(out)$('#chat-quick').innerHTML='';
+  $('#ca-title').textContent=t[caMode==='in'?'ch.inT':'ch.upT'];$('#ca-sub').textContent=t[caMode==='in'?'ch.inS':'ch.upS'];
+  $('#ca-go').textContent=t[caMode==='in'?'ch.inB':'ch.upB'];$('#ca-switch').textContent=t[caMode==='in'?'ch.toUp':'ch.toIn'];
+  $('#ca-name').hidden=caMode!=='up';$('#ca-name').placeholder=t['ch.nm'];$('#ca-email').placeholder='Email';$('#ca-pass').placeholder=t['ch.pw'];
+  $('#ca-pass').autocomplete=caMode==='up'?'new-password':'current-password';$('#chat-t').placeholder=t['ch.ph']}
+function chatBadge(){const n=chatMsgs.filter(x=>x.from==='admin'&&!x.readByUser).length,b=$('#fab-btn');let el=b.querySelector('.fab-badge');
+  if(!n||chatEl.classList.contains('open')){el&&el.remove();return}if(!el){el=document.createElement('span');el.className='fab-badge';b.appendChild(el)}el.textContent=n}
+// only signed-in customers can chat; returns false when signed out
+async function chatConnect(){const {auth,db,fs}=await fb();
+  if(!auth.currentUser||auth.currentUser.isAnonymous){chatUser=null;return false}
+  if(chatUser&&chatUser.uid!==auth.currentUser.uid&&chatUnsub){chatUnsub();chatUnsub=null}
+  chatUser=auth.currentUser; if(chatUnsub) return true;
+  try{const p=await fs.getDoc(fs.doc(db,'users',chatUser.uid));chatName=(p.exists()&&p.data().displayName)||''}catch(e){}
+  if(!chatName)chatName=chatUser.email.split('@')[0];
+  chatUnsub=fs.onSnapshot(fs.doc(db,'chats',chatUser.uid),snap=>{chatMsgs=(snap.exists()&&snap.data().messages)||[];chatRender();chatBadge();
+    if(chatEl.classList.contains('open'))chatMarkRead()},e=>console.warn('chat',e));return true}
+async function chatMarkRead(){if(!chatUser||!chatMsgs.some(x=>x.from==='admin'&&!x.readByUser))return;const {db,fs}=await fb();
+  fs.setDoc(fs.doc(db,'chats',chatUser.uid),{messages:chatMsgs.map(x=>x.from==='admin'?{...x,readByUser:true}:x)},{merge:true}).catch(()=>{})}
+function chatOpen(){toggleFab(false);chatEl.classList.add('open');chatRender();$('#chat-err').textContent='';
+  chatConnect().then(ok=>{chatRender();if(ok){chatBadge();chatMarkRead();if(matchMedia('(min-width:601px)').matches)$('#chat-t').focus()}}).catch(e=>{console.warn(e);$('#chat-err').textContent=T[L]['ch.err']})}
+$('#ca-switch').addEventListener('click',()=>{caMode=caMode==='in'?'up':'in';$('#chat-err').textContent='';chatRender()});
+$('#chat-auth').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],em=$('#ca-email').value.trim(),pw=$('#ca-pass').value,nm=$('#ca-name').value.trim(),go=$('#ca-go');
+  if(!$('#ca-email').checkValidity()||!em||pw.length<6){$('#chat-err').textContent=t['ch.need'];return}
+  go.disabled=true;$('#chat-err').textContent='';
+  try{const {auth,au,db,fs}=await fb();
+    if(caMode==='up'){const c=await au.createUserWithEmailAndPassword(auth,em,pw);
+      await fs.setDoc(fs.doc(db,'users',c.user.uid),{displayName:nm||em.split('@')[0],email:em.toLowerCase(),createdAt:fs.serverTimestamp()}).catch(()=>{})}
+    else await au.signInWithEmailAndPassword(auth,em,pw);
+    $('#ca-pass').value='';await chatConnect();chatRender();chatBadge();$('#chat-t').focus()}
+  catch(err){$('#chat-err').textContent=err.code==='auth/email-already-in-use'?t['ch.used']:/credential|password|user-not-found/.test(err.code||'')?t['ch.bad']:t['ch.err'];console.warn(err)}
+  go.disabled=false});
+function chatClose(){chatEl.classList.remove('open');chatBadge()}
+async function chatSend(text){const t=T[L],b=$('#chat-send');text=text.trim();if(!text)return;b.disabled=true;$('#chat-err').textContent='';
+  try{if(!await chatConnect()){chatRender();b.disabled=false;return}const {db,fs}=await fb(),name=chatName,first=!chatMsgs.length;
+    const msg={from:'client',text,timestamp:new Date().toISOString(),author:name||'Visitor'};
+    await fs.setDoc(fs.doc(db,'chats',chatUser.uid),{messages:fs.arrayUnion(msg),uid:chatUser.uid,email:chatUser.email||'',name:name||'',
+      lastMessage:text,lastUpdated:msg.timestamp,hasUnreadAdmin:true,language:L,page:location.href.slice(0,200)},{merge:true});
+    $('#chat-t').value='';$('#chat-t').style.height='';try{localStorage.setItem('wb-chat','1')}catch(e){}
+    if(TG_WORKER)fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:(first?'💬 <b>New chat</b>':'💬 <b>Chat</b>')+' · '+chatEsc(name||'Visitor')+' ('+L+')\n\n'+chatEsc(text),buttons:[[{text:'Reply in admin',url:'https://webbuilder.ro/admin.html#chats'}]]})}).catch(()=>{});
+  }catch(e){console.warn(e);$('#chat-err').textContent=t['ch.err']}b.disabled=false}
+$('#chat-open').addEventListener('click',e=>{e.preventDefault();chatOpen()});
+$('#chat-x').addEventListener('click',chatClose);
+$('#chat-f').addEventListener('submit',e=>{e.preventDefault();chatSend($('#chat-t').value)});
+$('#chat-t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();chatSend(e.target.value)}});
+$('#chat-t').addEventListener('input',e=>{e.target.style.height='';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px'});
+$('#chat-quick').addEventListener('click',e=>{const q=e.target.closest('button');if(q)chatSend(q.textContent)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatEl.classList.contains('open'))chatClose()});
+if(location.hash==='#chat')chatOpen();
+// returning visitors with a chat: connect quietly so a reply shows as a red badge on the bubble
+try{if(localStorage.getItem('wb-chat'))setTimeout(()=>chatConnect().catch(()=>{}),1500)}catch(e){} // only connects if still signed in
 
 // reveal sections as they scroll into view
 const io='IntersectionObserver' in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
