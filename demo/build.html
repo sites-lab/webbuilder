@@ -176,7 +176,7 @@ footer a{color:var(--y)}
  <span class="label rv">Проєкти</span>
  <h2 class="rv">До і після</h2>
  <div class="ba rv" id="ba">
-  <img src="https://images.unsplash.com/photo-1581858441021-2a6cbb2e5b4f?w=1400&q=70&auto=format&fit=crop" alt="Кімната до ремонту" onerror="this.remove()">
+  <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1400&q=70&auto=format&fit=crop" alt="Кімната до ремонту" onerror="this.remove()">
   <img class="after" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=70&auto=format&fit=crop" alt="Кімната після ремонту" onerror="this.remove()">
   <span class="tg" style="left:16px">До</span><span class="tg" style="right:16px">Після</span>
   <div class="bar"></div>
@@ -255,6 +255,6 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target,w=
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=5"></script>
 </body>
 </html>

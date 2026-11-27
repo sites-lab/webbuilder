@@ -72,6 +72,15 @@ nav a{text-decoration:none;color:var(--muted);font-weight:550;font-size:.95rem;t
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+#steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.talk{margin:12px 0 4px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1px solid #e0e7ff;display:grid;gap:12px}
+.talk-t b{display:block;font-size:.98rem}.talk-t span{display:block;color:var(--muted);font-size:.86rem;line-height:1.4;margin-top:2px}
+.talk-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.talk-b a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:14px;color:#fff;font-weight:650;text-decoration:none;font-size:.95rem;transition:transform .2s var(--ease),box-shadow .2s}
+.talk-b a:hover{transform:translateY(-2px)}
+.talk-b svg{width:20px;height:20px;flex:none}
+.talk-b .tg{background:linear-gradient(135deg,#37aee2,#1e96c8);box-shadow:0 8px 18px -8px #1e96c8}
+.talk-b .wa{background:linear-gradient(135deg,#2fe07a,#1fb85c);box-shadow:0 8px 18px -8px #1fb85c}
 .card{background:var(--card);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;box-shadow:var(--sh);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 @media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}}
 .card h3{font-size:1.25rem}
@@ -332,6 +341,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
 
       <label for="f-notes" data-t="or.notes"></label>
       <textarea id="f-notes" name="additional_notes" rows="3" maxlength="2000"></textarea>
+      <div class="talk">
+        <div class="talk-t"><b data-t="tk.title"></b><span data-t="tk.sub"></span></div>
+        <div class="talk-b">
+          <a class="tg" id="tk-tg" href="https://t.me/+380755855057" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 13 2 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.3 1.1z"/></svg>Telegram</a>
+          <a class="wa" id="tk-wa" href="https://wa.me/40729552767" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp</a>
+        </div>
+      </div>
 
       <div class="box incl" id="f-incl"></div>
       <div class="sum" id="f-sum"></div>
@@ -388,8 +404,8 @@ en:{
  exd:[[['Photographer','Minimal black & white portfolio'],['Plumber 24/7','Big call and WhatsApp buttons'],['Dental clinic','Fresh, calm design with online booking']],
   [['Beauty salon','Prices, team and booking'],['Café','Menu with tabs and table reservations'],['Construction company','Before/after slider and estimate form']],
   [['Flower shop','Cart, account, chat and subscriptions'],['Sneaker store','Bold design and a launch countdown'],['Skincare shop','Skin-type quiz, cart and chat']]],
- 'pr.title':'How it works','pr.sub':'Four easy steps. You only talk to us — we handle the technical part.',
- pr:[['We talk','Tell us about your business on WhatsApp, Telegram or by phone.'],['We design','We make a modern look that fits your brand.'],['We build','We build a fast website that works on every phone.'],['You go live','Your site is online. We keep it updated for you.']],
+ 'pr.title':'How it works','pr.sub':'Six easy steps. You only talk to us — we handle the technical part.',
+ pr:[['We talk','Tell us about your business on WhatsApp, Telegram or by phone.'],['We design','We make a modern look that fits your brand.'],['We build','We build a fast website that works on every phone.'],['You go live','Your site is online. We keep it updated for you.'],['Changes anytime','Need new prices or photos? Send them on WhatsApp and we update the site, included in your plan.'],['We grow with you','Google Maps, reviews and new pages when your business grows. We are always one message away.']],
  'faq.title':'Questions',
  faq:[['Do I pay anything at the start?','Only the first month (or the first year if you pay yearly). Nothing else.'],
       ['What is included in the price?','Everything: the website, your domain, hosting, changes and support. No extra bills.'],
@@ -398,7 +414,7 @@ en:{
       ['How do I pay?','By bank transfer or PayPal.']],
  'ft.about':'Websites for small businesses — built, hosted and looked after by us.','ft.city':'Bucharest, Romania','ft.chat':'Write to us',
  'fab.label':'Contact us',
- 'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','or.send':'Send','or.sending':'Sending…',
+ 'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','tk.title':'Prefer to talk it through?','tk.sub':'Tell us your ideas in a chat. It is free and you are not committing to anything.','tk.msg':'Hi! I would like a website.','or.send':'Send','or.sending':'Sending…',
  'or.req':'Please fill in your name, a valid email and phone.','or.fail':'Could not send. Please try again or write to us on WhatsApp.',
  'dm.title':'Your domain (website address)','dm.new':'I need a new one','dm.have':'I already have one','dm.ph':'mybusiness.ro','dm.add':'+ Add another domain',
  'dm.checking':'Checking…','dm.inc':'Available — included in your plan','dm.price':'Available — {p}/year','dm.ask':'price on request','dm.taken':'Taken — try another name','dm.unknown':'We will check this one for you','dm.bad':'Write it like: mybusiness.ro','dm.own':'We connect it for free',
@@ -424,8 +440,8 @@ ro:{
  exd:[[['Fotograf','Portofoliu minimalist alb-negru'],['Instalator non-stop','Butoane mari de apel și WhatsApp'],['Clinică stomatologică','Design proaspăt și programări online']],
   [['Salon de înfrumusețare','Prețuri, echipă și programări'],['Cafenea','Meniu cu taburi și rezervări'],['Firmă de construcții','Comparație înainte/după și cerere de deviz']],
   [['Florărie','Coș, cont, chat și abonamente'],['Magazin de sneakers','Design îndrăzneț și numărătoare inversă'],['Magazin de cosmetice','Test de ten, coș și chat']]],
- 'pr.title':'Cum lucrăm','pr.sub':'Patru pași simpli. Tu doar vorbești cu noi — partea tehnică e treaba noastră.',
- pr:[['Vorbim','Ne povestești despre afacere pe WhatsApp, Telegram sau la telefon.'],['Desenăm','Facem un design modern, potrivit brandului tău.'],['Construim','Facem un site rapid, care merge pe orice telefon.'],['Ești online','Site-ul e live. Noi îl ținem la zi pentru tine.']],
+ 'pr.title':'Cum lucrăm','pr.sub':'Șase pași simpli. Tu doar vorbești cu noi — partea tehnică e treaba noastră.',
+ pr:[['Vorbim','Ne povestești despre afacere pe WhatsApp, Telegram sau la telefon.'],['Desenăm','Facem un design modern, potrivit brandului tău.'],['Construim','Facem un site rapid, care merge pe orice telefon.'],['Ești online','Site-ul e live. Noi îl ținem la zi pentru tine.'],['Modificări oricând','Ai prețuri sau poze noi? Ni le trimiți pe WhatsApp și actualizăm site-ul, inclus în plan.'],['Creștem împreună','Google Maps, recenzii și pagini noi când afacerea ta crește. Suntem mereu la un mesaj distanță.']],
  'faq.title':'Întrebări',
  faq:[['Plătesc ceva la început?','Doar prima lună (sau primul an, dacă plătești anual). Nimic altceva.'],
       ['Ce include prețul?','Totul: site-ul, domeniul, hostingul, modificările și suportul. Fără alte facturi.'],
@@ -434,7 +450,7 @@ ro:{
       ['Cum plătesc?','Prin transfer bancar sau PayPal.']],
  'ft.about':'Site-uri pentru afaceri mici — create, găzduite și îngrijite de noi.','ft.city':'București, România','ft.chat':'Scrie-ne',
  'fab.label':'Contactează-ne',
- 'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','or.send':'Trimite','or.sending':'Se trimite…',
+ 'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','tk.title':'Preferi să discutăm?','tk.sub':'Spune-ne ideile tale pe chat. E gratuit și nu te obligă la nimic.','tk.msg':'Bună! Aș vrea un site.','or.send':'Trimite','or.sending':'Se trimite…',
  'or.req':'Completează numele, un email valid și telefonul.','or.fail':'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe WhatsApp.',
  'dm.title':'Domeniul tău (adresa site-ului)','dm.new':'Am nevoie de unul nou','dm.have':'Am deja unul','dm.ph':'afacereamea.ro','dm.add':'+ Adaugă încă un domeniu',
  'dm.checking':'Se verifică…','dm.inc':'Disponibil — inclus în plan','dm.price':'Disponibil — {p}/an','dm.ask':'preț la cerere','dm.taken':'Ocupat — încearcă alt nume','dm.unknown':'Îl verificăm noi pentru tine','dm.bad':'Scrie așa: afacereamea.ro','dm.own':'Îl conectăm gratuit',
@@ -460,8 +476,8 @@ uk:{
  exd:[[['Фотограф','Мінімалістичне чорно-біле портфоліо'],['Сантехнік 24/7','Великі кнопки дзвінка та WhatsApp'],['Стоматологія','Свіжий дизайн і онлайн-запис']],
   [['Салон краси','Ціни, команда та запис'],['Кав’ярня','Меню з вкладками та бронювання'],['Будівельна компанія','Слайдер до/після та форма кошторису']],
   [['Квіткова крамниця','Кошик, акаунт, чат і підписка'],['Магазин кросівок','Сміливий дизайн і таймер релізу'],['Магазин косметики','Тест типу шкіри, кошик і чат']]],
- 'pr.title':'Як ми працюємо','pr.sub':'Чотири прості кроки. Ви лише спілкуєтесь з нами — технічну частину беремо на себе.',
- pr:[['Розмова','Розкажіть про свій бізнес у WhatsApp, Telegram чи телефоном.'],['Дизайн','Створюємо сучасний вигляд під ваш бренд.'],['Розробка','Робимо швидкий сайт, що працює на будь-якому телефоні.'],['Запуск','Сайт онлайн. Ми підтримуємо його актуальним.']],
+ 'pr.title':'Як ми працюємо','pr.sub':'Шість простих кроків. Ви лише спілкуєтесь з нами — технічну частину беремо на себе.',
+ pr:[['Розмова','Розкажіть про свій бізнес у WhatsApp, Telegram чи телефоном.'],['Дизайн','Створюємо сучасний вигляд під ваш бренд.'],['Розробка','Робимо швидкий сайт, що працює на будь-якому телефоні.'],['Запуск','Сайт онлайн. Ми підтримуємо його актуальним.'],['Зміни будь-коли','Нові ціни чи фото? Надішліть у WhatsApp, і ми оновимо сайт, це входить у ваш план.'],['Ростемо разом','Google Maps, відгуки та нові сторінки, коли ваш бізнес росте. Ми завжди на зв’язку.']],
  'faq.title':'Питання',
  faq:[['Чи потрібно платити щось на початку?','Лише за перший місяць (або за перший рік, якщо платите щорічно). Більше нічого.'],
       ['Що входить у ціну?','Усе: сайт, домен, хостинг, зміни та підтримка. Жодних додаткових рахунків.'],
@@ -470,7 +486,7 @@ uk:{
       ['Як оплатити?','Банківським переказом або PayPal.']],
  'ft.about':'Сайти для малого бізнесу — створюємо, розміщуємо й доглядаємо.','ft.city':'Бухарест, Румунія','ft.chat':'Написати нам',
  'fab.label':'Зв’язатися з нами',
- 'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','or.send':'Надіслати','or.sending':'Надсилаємо…',
+ 'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','tk.title':'Хочете спочатку обговорити?','tk.sub':'Розкажіть про свої ідеї в чаті. Це безкоштовно і ні до чого не зобов’язує.','tk.msg':'Вітаю! Хочу сайт.','or.send':'Надіслати','or.sending':'Надсилаємо…',
  'or.req':'Вкажіть ім’я, правильний email і телефон.','or.fail':'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у WhatsApp.',
  'dm.title':'Ваш домен (адреса сайту)','dm.new':'Потрібен новий','dm.have':'У мене вже є','dm.ph':'mybusiness.com','dm.add':'+ Додати ще домен',
  'dm.checking':'Перевіряємо…','dm.inc':'Вільний — входить у план','dm.price':'Вільний — {p}/рік','dm.ask':'ціна за запитом','dm.taken':'Зайнятий — спробуйте іншу назву','dm.unknown':'Ми перевіримо його для вас','dm.bad':'Пишіть так: mybusiness.com','dm.own':'Підключимо безкоштовно',
@@ -611,9 +627,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleFab(false)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // tap outside closes
 exd.addEventListener('click',e=>{if(e.target===exd)exd.close()});
 $('#orderForm').addEventListener('change',update);
+// "talk first" buttons carry what the customer already typed (WhatsApp prefills it; Telegram copies it to the clipboard since t.me links can't prefill a chat)
+function talkText(){const f=$('#orderForm'),t=T[L],n=f.customer_name.value.trim(),x=$('#f-notes').value.trim();return [t['tk.msg'],n,'Plan: '+t.pk[pkgOf().id][0],x].filter(Boolean).join('\n')}
+$('#tk-wa').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/40729552767?text='+encodeURIComponent(talkText())});
+$('#tk-tg').addEventListener('click',()=>{try{navigator.clipboard.writeText(talkText())}catch(e){}});
 $('#f-doms').addEventListener('input',e=>{const d=e.target.closest('#f-doms>div'); d.dataset.st=''; update(); clearTimeout(d._t); d._t=setTimeout(()=>check(d),600)});
 
 // Firebase is loaded only when someone actually sends an order, so the page itself stays tiny.
+// --- Telegram alert for every new order ---
+// Alerts go through a Cloudflare Worker (telegram-worker.js) that holds the bot token, so no secret is in this page.
+const TG_WORKER='https://webbuilder-tg.boghack18.workers.dev';
+function notifyTelegram(o,shown){
+  const esc=v=>String(v??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const digits=o.customer_phone.replace(/\D/g,''), plan=(T.en.pk[o.service_type]||[o.service_type])[0];
+  const text=['🆕 <b>New order '+esc(o.order_id)+'</b>','',
+    '👤 '+esc(o.customer_name),'📞 '+esc(o.customer_phone),'✉️ '+esc(o.customer_email),'',
+    '📦 '+esc(plan)+' · '+(o.billing==='yearly'?'yearly':'monthly')+' · '+esc(shown),
+    '🌐 '+esc(o.domain_name||'—')+' ('+(o.domain_mode==='have'?'has domain':'needs new')+')',
+    o.additional_notes?'📝 '+esc(o.additional_notes):'','🗣 Site language: '+esc(o.language)].filter(x=>x!=='').join('\n');
+  const kb=[[{text:'WhatsApp',url:'https://wa.me/'+digits},{text:'Telegram',url:'https://t.me/+'+digits}],[{text:'Open admin',url:'https://webbuilder.ro/admin.html'}]];
+  // form-encoded body = simple request, no CORS preflight
+  if(!TG_WORKER) return Promise.resolve();
+  return fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,buttons:kb})}).catch(e=>console.warn('telegram',e));
+}
+
 async function saveOrder(order){
   const v='10.7.1', base=`https://www.gstatic.com/firebasejs/${v}/`;
   const [{initializeApp},{getFirestore,collection,addDoc,serverTimestamp}]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
@@ -638,6 +675,7 @@ $('#orderForm').addEventListener('submit',async e=>{
   const shown=$('#f-total').textContent;
   const btn=$('#f-send'); btn.disabled=true; btn.textContent=t['or.sending']; $('#f-err').textContent='';
   try{ await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
+  notifyTelegram(order,shown); // a failed alert never blocks the order, it's already saved
   btn.disabled=false; btn.textContent=t['or.send']; f.reset(); $('#f-doms').innerHTML=''; addDomain(); update();
   $('#d-id').textContent=order.order_id; $('#d-dep').textContent=shown;
   $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);

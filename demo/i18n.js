@@ -21,6 +21,7 @@ function setLang(l){window.LANG=l;document.documentElement.lang=l;
  while(n=w.nextNode()){if(!n.data.trim()||n.parentNode.closest('script,style,svg,[data-raw]'))continue;if(!ORIG.has(n))ORIG.set(n,n.data);n.data=tr(ORIG.get(n),l)}
  document.querySelectorAll('[placeholder],img[alt],iframe[title],[aria-label]').forEach(e=>{const a=e.hasAttribute('placeholder')?'placeholder':e.tagName=='IMG'?'alt':e.tagName=='IFRAME'?'title':'aria-label';e.dataset.o??=e.getAttribute(a);e.setAttribute(a,tr(e.dataset.o,l))});
  if(TI[l])document.title=TI[l];
+ document.querySelectorAll('iframe[src*="maps.google"]').forEach(f=>{const u=new URL(f.src);if(u.searchParams.get('hl')!=l){u.searchParams.set('hl',l);f.src=u}}); // map labels in the page language
  document.dispatchEvent(new Event('langchange'))}
 window.tr=s=>tr(s,window.LANG);
 const norm=x=>x=='ua'?'uk':x,nav=(navigator.language||'').slice(0,2).toLowerCase();

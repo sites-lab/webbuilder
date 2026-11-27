@@ -72,7 +72,8 @@ const css=document.createElement('style');css.textContent=`
 .sh-chat input{flex:1;padding:11px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;min-width:0}
 .sh-chat form button{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center}
 .sh-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
-.sh-toast.on{opacity:1;transform:translate(-50%,0)}`;
+.sh-toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding-bottom:96px!important}footer .wrap{flex-wrap:wrap}footer .wrap>span{min-width:0;overflow-wrap:anywhere}`;
 document.head.appendChild(css);
 const I={cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>',
 user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
