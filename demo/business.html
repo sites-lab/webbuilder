@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Lumière — салон краси</title>
+<meta name="description" content="Демо-сайт тарифу Business від WebBuilder: салон краси Lumière.">
+<link rel="icon" href="../rocket.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbf7f4;--ink:#2b2220;--muted:#7a6b66;--rose:#c98b7f;--rose2:#e8c3b9;--card:#fff;--line:#eee3dd;--r:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,244,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:22px}.logo i{color:var(--rose);font-style:normal}
+.links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,34,32,.2)}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:64px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--rose);font-weight:700}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:14px 0 18px}
+h1 em{color:var(--rose)}
+.lead{color:var(--muted);font-size:18px;max-width:460px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:32px;margin-top:36px}
+.stats b{display:block;font-size:28px}.stats span{color:var(--muted);font-size:14px}
+.hero-img{position:relative;aspect-ratio:4/5;border-radius:200px 200px var(--r) var(--r);overflow:hidden;background:linear-gradient(160deg,var(--rose2),var(--rose))}
+.badge{position:absolute;left:-20px;bottom:40px;background:#fff;padding:14px 18px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.1);display:flex;gap:10px;align-items:center;font-size:14px}
+.badge .stars{color:#e0a43a;letter-spacing:2px}
+section{padding:72px 0}
+h2{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:10px 0 12px}
+.head{max-width:560px;margin-bottom:36px}
+.head p{color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(201,139,127,.15)}
+.ico{width:48px;height:48px;border-radius:14px;background:#f6e9e4;display:grid;place-items:center;color:var(--rose);margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.card h3{font-size:20px;margin-bottom:12px}
+.price{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+.price span{color:var(--muted)}.price b{white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.gal div{border-radius:18px;overflow:hidden;background:linear-gradient(140deg,var(--rose2),#d9a99d)}
+.gal div:nth-child(1){grid-row:span 2;grid-column:span 2}
+.gal div:nth-child(4){grid-row:span 2}
+.gal img{transition:transform .6s}.gal div:hover img{transform:scale(1.06)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member .ph{aspect-ratio:1;border-radius:var(--r);overflow:hidden;margin-bottom:14px;background:linear-gradient(140deg,var(--rose2),#d9a99d)}
+.member b{font-size:18px}.member span{display:block;color:var(--muted);font-size:14px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reviews .card p{font-style:italic;margin:10px 0 14px}
+.reviews .stars{color:#e0a43a;letter-spacing:2px}
+.book{background:var(--ink);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.book p{color:#cbbfba}
+form{display:grid;gap:12px}
+input,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #4a3d3a;background:#3a2f2c;color:#fff;font:inherit}
+input::placeholder{color:#a8988f}
+.book .btn{background:var(--rose);justify-content:center}
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:stretch}
+.info{display:grid;gap:16px;align-content:start}
+.row{display:flex;gap:14px;align-items:flex-start}
+.row .ico{margin:0;flex:none;width:42px;height:42px}
+.row span{color:var(--muted);font-size:14px;display:block}
+.map{border-radius:var(--r);overflow:hidden;min-height:320px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--rose)}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.4);z-index:20}
+.wa svg{width:28px;height:28px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+html,body{overflow-x:clip}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.45;animation:drift 22s ease-in-out infinite alternate}
+.blob.a{width:420px;height:420px;background:#f1c9bd;top:-120px;right:-120px}
+.blob.b{width:360px;height:360px;background:#ead7f0;bottom:-100px;left:-140px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-60px,80px) scale(1.15)}}
+h1 em,h2 em{font-style:italic;background:linear-gradient(90deg,var(--rose),#b06b8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,34,32,.35))}
+.hero-wrap{position:relative}
+.ring{position:absolute;width:120px;height:120px;right:-24px;top:-24px;z-index:2;animation:spin 18s linear infinite}
+.ring text{font:600 10.5px system-ui;letter-spacing:.32em;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{z-index:2}
+.marquee{overflow:hidden;background:var(--ink);color:#f3e4de;padding:18px 0;transform:rotate(-1.5deg);margin:24px -20px}
+.marquee div{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:slide 30s linear infinite;font:italic 26px Georgia,serif}
+.marquee span::after{content:"✦";margin-left:40px;color:var(--rose);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,var(--rose),transparent 40%,#b06b8f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.svc .card:nth-child(2){background:linear-gradient(170deg,#fff,#fbefea)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{text-align:center;padding:24px 12px}
+.why .ico{margin:0 auto 12px}
+.why span{color:var(--muted);font-size:14px}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 34px;border-radius:28px;background:linear-gradient(120deg,#f6dcd4,#ecd3ea);position:relative;overflow:hidden}
+.offer::after{content:"-20%";position:absolute;right:28%;top:-20px;font:italic 120px Georgia,serif;color:rgba(255,255,255,.45);pointer-events:none}
+.offer h3{font:400 28px Georgia,serif}
+.member .ph img{transition:transform .6s,filter .6s;filter:saturate(.85)}
+.member:hover .ph img{transform:scale(1.05);filter:none}
+.reviews .card::after{content:"\201C";position:absolute;right:18px;top:-10px;font:120px Georgia,serif;color:#f3e1db}
+.book{position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(var(--rose),transparent 70%);opacity:.35;right:-80px;top:-80px}
+.book>*{position:relative}
+.divider{text-align:center;color:var(--rose);letter-spacing:1em;margin:-20px 0 0}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;font:600 13px system-ui;padding:7px 11px;border-radius:99px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media (max-width:860px){
+ .why{grid-template-columns:1fr 1fr}
+ .ring{width:96px;height:96px;right:-6px;top:-14px}
+ .offer::after{right:6%;font-size:90px}
+ .marquee div{font-size:20px}
+ .links{display:none}
+ .hero,.book,.contact{grid-template-columns:1fr}
+ .hero{padding:32px 0;gap:32px}
+ .hero-img{aspect-ratio:1;border-radius:160px 160px var(--r) var(--r)}
+ .badge{left:12px;bottom:16px}
+ .svc,.team,.reviews{grid-template-columns:1fr}
+ .team{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .gal div:nth-child(4){grid-row:auto}
+ .book{padding:28px 20px;border-radius:24px}
+ section{padding:52px 0}
+ .nav .btn{padding:10px 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+ <a href="#" class="logo serif">Lumi<i>è</i>re</a>
+ <nav class="links"><a href="#services">Послуги</a><a href="#gallery">Роботи</a><a href="#team">Майстри</a><a href="#reviews">Відгуки</a><a href="#contact">Контакти</a></nav>
+ <div class="right"><div class="lang"><button data-l="uk">UA</button><button data-l="en">EN</button></div><a href="#book" class="btn">Записатися</a></div>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+ <div class="rv">
+  <div class="eyebrow">Салон краси · Київ</div>
+  <h1 class="serif">Ваш час для <em>себе</em></h1>
+  <p class="lead">Стрижки, фарбування, манікюр і догляд за шкірою. Досвідчені майстри, преміальна косметика і затишна атмосфера.</p>
+  <div class="cta"><a href="#book" class="btn"><svg><use href="#i-cal"/></svg>Записатися онлайн</a><a href="#services" class="btn light">Ціни</a></div>
+  <div class="stats"><div><b class="serif">8+</b><span>років досвіду</span></div><div><b class="serif">4 900</b><span>клієнтів</span></div><div><b class="serif">4.9</b><span>у Google</span></div></div>
+ </div>
+ <div class="hero-wrap rv">
+ <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#fff"/><text><textPath href="#c">Lumière · beauty studio · since 2018 ·</textPath></text><text x="60" y="67" text-anchor="middle" style="font:italic 22px Georgia;letter-spacing:0;fill:#c98b7f">L</text></svg>
+ <div class="hero-img">
+  <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=75&auto=format&fit=crop" alt="Інтер'єр салону" onerror="this.remove()">
+  <div class="badge"><span class="stars">★★★★★</span><span><b>4.9</b> · 320 відгуків</span></div>
+ </div>
+ </div>
+</div>
+</main>
+<div class="marquee" aria-hidden="true"><div><span>Стрижки</span><span>Фарбування</span><span>Манікюр</span><span>Педикюр</span><span>Брови та вії</span><span>Догляд за шкірою</span><span>Стрижки</span><span>Фарбування</span><span>Манікюр</span><span>Педикюр</span><span>Брови та вії</span><span>Догляд за шкірою</span></div></div>
+<main class="wrap">
+<section>
+ <div class="why">
+  <div class="rv"><div class="ico"><svg><use href="#i-spark"/></svg></div><b>Преміальна косметика</b><br><span>Davines, Kérastase, OPI</span></div>
+  <div class="rv"><div class="ico"><svg><use href="#i-hand"/></svg></div><b>Стерильність</b><br><span>Інструменти з автоклаву</span></div>
+  <div class="rv"><div class="ico"><svg><use href="#i-clock"/></svg></div><b>Без черг</b><br><span>Приймаємо точно вчасно</span></div>
+  <div class="rv"><div class="ico"><svg><use href="#i-cal"/></svg></div><b>Запис 24/7</b><br><span>Онлайн за хвилину</span></div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="head rv"><div class="eyebrow">Послуги та ціни</div><h2 class="serif">Все для вашої <em>краси</em></h2><p>Прозорі ціни без сюрпризів. Остаточну вартість майстер назве до початку процедури.</p></div>
+ <div class="svc">
+  <div class="card rv"><div class="ico"><svg><use href="#i-scissors"/></svg></div><h3>Волосся</h3>
+   <div class="price"><span>Жіноча стрижка</span><b>від 600 грн</b></div><div class="price"><span>Фарбування</span><b>від 1 400 грн</b></div><div class="price"><span>Укладка</span><b>від 450 грн</b></div><div class="price"><span>Чоловіча стрижка</span><b>400 грн</b></div></div>
+  <div class="card rv"><div class="ico"><svg><use href="#i-hand"/></svg></div><h3>Нігті</h3>
+   <div class="price"><span>Манікюр з покриттям</span><b>650 грн</b></div><div class="price"><span>Педикюр</span><b>800 грн</b></div><div class="price"><span>Нарощування</span><b>від 1 000 грн</b></div><div class="price"><span>Дизайн</span><b>від 50 грн</b></div></div>
+  <div class="card rv"><div class="ico"><svg><use href="#i-spark"/></svg></div><h3>Обличчя</h3>
+   <div class="price"><span>Чистка обличчя</span><b>900 грн</b></div><div class="price"><span>Брови: корекція</span><b>300 грн</b></div><div class="price"><span>Ламінування вій</span><b>700 грн</b></div><div class="price"><span>Макіяж</span><b>від 800 грн</b></div></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="head rv"><div class="eyebrow">Наші роботи</div><h2 class="serif">Галерея <em>робіт</em></h2></div>
+ <div class="gal rv">
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=70&auto=format&fit=crop" alt="Укладка" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=70&auto=format&fit=crop" alt="Манікюр" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500&q=70&auto=format&fit=crop" alt="Фарбування" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&q=70&auto=format&fit=crop" alt="Макіяж" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=500&q=70&auto=format&fit=crop" alt="Салон" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=500&q=70&auto=format&fit=crop" alt="Догляд" onerror="this.remove()"></div>
+ </div>
+</section>
+
+<div class="offer rv"><div><div class="eyebrow">Перший візит</div><h3>Знижка 20% для нових клієнтів</h3></div><a href="#book" class="btn">Отримати знижку</a></div>
+
+<section id="team">
+ <div class="head rv"><div class="eyebrow">Команда</div><h2 class="serif">Наші <em>майстри</em></h2></div>
+ <div class="team">
+  <div class="member rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=70&auto=format&fit=crop" alt="Олена" onerror="this.remove()"></div><b>Олена</b><span>Стиліст-колорист · 10 років</span></div>
+  <div class="member rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=500&q=70&auto=format&fit=crop" alt="Марія" onerror="this.remove()"></div><b>Марія</b><span>Майстер манікюру · 6 років</span></div>
+  <div class="member rv"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=500&q=70&auto=format&fit=crop" alt="Ірина" onerror="this.remove()"></div><b>Ірина</b><span>Косметолог · 8 років</span></div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="head rv"><div class="eyebrow">Відгуки</div><h2 class="serif">Що кажуть клієнти</h2></div>
+ <div class="reviews">
+  <div class="card rv"><span class="stars">★★★★★</span><p>«Найкраще фарбування в моєму житті. Олена — чарівниця!»</p><b>Анна К.</b></div>
+  <div class="card rv"><span class="stars">★★★★★</span><p>«Манікюр тримається три тижні. Дуже затишно і чисто.»</p><b>Юлія М.</b></div>
+  <div class="card rv"><span class="stars">★★★★★</span><p>«Записалася онлайн за хвилину, прийняли вчасно. Рекомендую.»</p><b>Софія Л.</b></div>
+ </div>
+</section>
+
+<section id="book">
+ <div class="book rv">
+  <div><div class="eyebrow">Онлайн-запис</div><h2 class="serif">Запишіться за хвилину</h2><p>Залиште заявку, і ми підтвердимо час у WhatsApp протягом 15 хвилин.</p></div>
+  <form id="f">
+   <input name="n" placeholder="Ваше ім'я" required autocomplete="name">
+   <input name="p" type="tel" placeholder="Телефон" required autocomplete="tel">
+   <select name="s"><option>Волосся</option><option>Нігті</option><option>Обличчя</option></select>
+   <input name="d" type="date" required>
+   <button class="btn"><svg><use href="#i-wa"/></svg>Надіслати заявку</button>
+  </form>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="head rv"><div class="eyebrow">Контакти</div><h2 class="serif">Чекаємо на вас</h2></div>
+ <div class="contact">
+  <div class="info rv">
+   <div class="row"><div class="ico"><svg><use href="#i-pin"/></svg></div><div><b>Адреса</b><span>вул. Хрещатик, 1, Київ</span></div></div>
+   <div class="row"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><b>Графік</b><span>Пн–Сб 9:00–20:00 · Нд 10:00–18:00</span></div></div>
+   <div class="row"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><b>Телефон</b><span>+380 00 000 00 00</span></div></div>
+  </div>
+  <div class="map rv"><iframe loading="lazy" title="Карта" src="https://maps.google.com/maps?q=Khreshchatyk%201%20Kyiv&z=15&output=embed"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">© Salon Lumière · Демо-сайт тарифу Business від <a href="../?lang=uk">WebBuilder</a></div></footer>
+<a class="wa" href="https://wa.me/40729552767" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+const EN={"Послуги":"Services","Роботи":"Work","Майстри":"Team","Відгуки":"Reviews","Контакти":"Contact","Записатися":"Book now",
+"Салон краси · Київ":"Beauty salon · Kyiv","Ваш час для":"Time for","себе":"yourself",
+"Стрижки, фарбування, манікюр і догляд за шкірою. Досвідчені майстри, преміальна косметика і затишна атмосфера.":"Haircuts, colouring, nails and skin care. Experienced stylists, premium products and a cosy atmosphere.",
+"Записатися онлайн":"Book online","Ціни":"Prices","років досвіду":"years of experience","клієнтів":"clients","у Google":"on Google","· 320 відгуків":"· 320 reviews",
+"Стрижки":"Haircuts","Фарбування":"Colouring","Манікюр":"Manicure","Педикюр":"Pedicure","Брови та вії":"Brows & lashes","Догляд за шкірою":"Skin care",
+"Преміальна косметика":"Premium products","Стерильність":"Fully sterile","Інструменти з автоклаву":"Autoclave-sterilised tools","Без черг":"No waiting","Приймаємо точно вчасно":"Always on time","Запис 24/7":"Book 24/7","Онлайн за хвилину":"Online in a minute",
+"Послуги та ціни":"Services & prices","Все для вашої":"Everything for your","краси":"beauty",
+"Прозорі ціни без сюрпризів. Остаточну вартість майстер назве до початку процедури.":"Clear prices, no surprises. Your stylist confirms the final price before starting.",
+"Волосся":"Hair","Жіноча стрижка":"Women's haircut","Укладка":"Styling","Чоловіча стрижка":"Men's haircut","Нігті":"Nails","Манікюр з покриттям":"Gel manicure","Нарощування":"Extensions","Дизайн":"Nail art",
+"Обличчя":"Face","Чистка обличчя":"Facial cleansing","Брови: корекція":"Brow shaping","Ламінування вій":"Lash lift","Макіяж":"Make-up",
+"Наші роботи":"Our work","Галерея":"Our","робіт":"gallery","Перший візит":"First visit","Знижка 20% для нових клієнтів":"20% off for new clients","Отримати знижку":"Get the discount",
+"Команда":"Team","Наші":"Our","майстри":"stylists","Олена":"Olena","Марія":"Maria","Ірина":"Iryna",
+"Стиліст-колорист · 10 років":"Colourist · 10 years","Майстер манікюру · 6 років":"Nail artist · 6 years","Косметолог · 8 років":"Beautician · 8 years",
+"Що кажуть клієнти":"What clients say","«Найкраще фарбування в моєму житті. Олена — чарівниця!»":"“The best colour I've ever had. Olena is a magician!”",
+"«Манікюр тримається три тижні. Дуже затишно і чисто.»":"“My manicure lasts three weeks. So cosy and clean.”","«Записалася онлайн за хвилину, прийняли вчасно. Рекомендую.»":"“Booked online in a minute and they took me right on time. Recommended.”",
+"Анна К.":"Anna K.","Юлія М.":"Yulia M.","Софія Л.":"Sofia L.",
+"Онлайн-запис":"Online booking","Запишіться за хвилину":"Book in a minute","Залиште заявку, і ми підтвердимо час у WhatsApp протягом 15 хвилин.":"Leave a request and we'll confirm your time on WhatsApp within 15 minutes.",
+"Ваше ім'я":"Your name","Телефон":"Phone","Надіслати заявку":"Send request","Чекаємо на вас":"We're waiting for you","Адреса":"Address","вул. Хрещатик, 1, Київ":"1 Khreshchatyk St, Kyiv",
+"Графік":"Opening hours","Пн–Сб 9:00–20:00 · Нд 10:00–18:00":"Mon–Sat 9:00–20:00 · Sun 10:00–18:00",
+"© Salon Lumière · Демо-сайт тарифу Business від":"© Salon Lumière · Business plan demo by","Інтер'єр салону":"Salon interior","Салон":"Salon","Догляд":"Care","Карта":"Map"};
+const ORIG=new Map();let LANG='uk';
+const tr=v=>EN[v.trim()]?v.replace(v.trim(),EN[v.trim()]):v.replace(/від ([\d ]+) грн/,'from $1 UAH').replace(/([\d]) грн/,'$1 UAH');
+function setLang(l){LANG=l;document.documentElement.lang=l;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(!n.data.trim()||n.parentNode.closest('script,style,svg'))continue;if(!ORIG.has(n))ORIG.set(n,n.data);n.data=l=='en'?tr(ORIG.get(n)):ORIG.get(n)}
+ document.querySelectorAll('[placeholder],[alt],iframe[title]').forEach(e=>{const a=e.hasAttribute('placeholder')?'placeholder':e.hasAttribute('alt')?'alt':'title';e.dataset.o??=e.getAttribute(a);e.setAttribute(a,l=='en'?tr(e.dataset.o):e.dataset.o)});
+ document.title=l=='en'?'Salon Lumière — beauty salon':'Salon Lumière — салон краси';
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ try{localStorage.setItem('demo-lang',l)}catch(e){}}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let q=new URLSearchParams(location.search).get('lang'),st;try{st=localStorage.getItem('demo-lang')}catch(e){}
+setLang(q=='en'||q=='uk'?q:st||(/^(uk|ru)/.test(navigator.language)?'uk':'en'));
+// demo: booking goes to WebBuilder's WhatsApp; a real client's site uses their number
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
+ open('https://wa.me/40729552767?text='+encodeURIComponent(`${LANG=='en'?'Booking':'Запис'}: ${f.n.value}, ${f.p.value}, ${f.s.value}, ${f.d.value}`))};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
