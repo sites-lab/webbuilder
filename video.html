@@ -103,6 +103,7 @@ header{position:sticky}
 @keyframes swing{50%{transform:rotate(4deg)}}
 .xmas .grad{background:linear-gradient(135deg,#dc2626,#f59e0b 55%,#16a34a);-webkit-background-clip:text;background-clip:text}
 .xmas .tag i{background:#dc2626}
+.deal{display:none}.xmas .deal{display:block;margin:0 0 6px;font-weight:700;color:#dc2626}
 .xmas .card.hot,.xmas .hot{border-color:#fca5a5}
 .xmas footer{background-image:radial-gradient(circle at 50% 0,rgba(220,38,38,.06),transparent 60%)}
 @media(max-width:800px){.xmas .orn{right:4px;top:-4px;width:110px}}
@@ -123,6 +124,7 @@ header{position:sticky}
  <h1 id="h1"></h1>
  <p data-t="sub"></p>
  <div class="price" id="price"></div>
+ <p class="deal" id="deal"></p>
  <div class="cta"><a class="btn btn-main" href="#order" data-t="order"></a><a class="btn btn-line" href="#examples" data-t="see"></a></div>
  <div class="plats">
   <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></svg>TikTok</span>
@@ -135,16 +137,6 @@ header{position:sticky}
 <section id="examples"><div class="wrap">
  <h2 class="rv" data-t="exT"></h2><p class="sub rv" data-t="exS"></p>
  <div class="reel rv" id="reel"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2 class="rv" data-t="howT"></h2><p class="sub rv" data-t="howS"></p>
- <div class="steps" id="steps"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2 class="rv" data-t="inT"></h2><p class="sub rv" data-t="inS"></p>
- <div class="incl rv" id="incl"></div>
 </div></section>
 
 <section id="order"><div class="wrap">
@@ -173,6 +165,17 @@ header{position:sticky}
   <div class="row"><a class="btn wa" id="d-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/+380755855057" target="_blank" rel="noopener">Telegram</a></div>
  </div>
 </div></section>
+
+<section><div class="wrap">
+ <h2 class="rv" data-t="howT"></h2><p class="sub rv" data-t="howS"></p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="rv" data-t="inT"></h2><p class="sub rv" data-t="inS"></p>
+ <div class="incl rv" id="incl"></div>
+</div></section>
+
 </main>
 <footer><a href="./" data-t="back"></a> · WebBuilder · <a href="mailto:webbuilder.pro18@gmail.com">webbuilder.pro18@gmail.com</a></footer>
 
@@ -183,19 +186,19 @@ const $=s=>document.querySelector(s);
 const PRICE={en:{n:10,f:n=>'€'+n},ro:{n:50,f:n=>n+' lei'},uk:{n:500,f:n=>n.toLocaleString('uk-UA').replace(/\s/g,' ')+' грн'}};
 const VIDS=[['atelier-nuc-ro','Atelier Nuc','RO'],['vela-auto-ro','Vela Auto','RO'],['solar-ua','Сонячний Дім','UA'],['phoenix-solar-ua','Phoenix Solar','UA'],['fidrik-ua','Fidrik','UA']];
 const T={
- en:{tag:'TikTok · Reels · Shorts',h1:'Short ad videos that <span>bring customers</span>',sub:'A 45–60 second vertical video about your business, with voiceover, music and subtitles. Ready to post.',per:'per video',order:'Order a video',see:'See examples',
+ en:{tag:'TikTok · Reels · Shorts',h1:'Short ad videos that <span>bring customers</span>',sub:'A 45–60 second vertical video about your business, with voiceover, music and subtitles. Ready to post.',per:'per video',deal:'Christmas offer: 10 videos for {p}',order:'Order a video',see:'See examples',
   exT:'Examples',exS:'Tap to play. Real videos we made, in Romanian and Ukrainian.',kinds:['Furniture workshop','Cars from the USA','Solar power station','Solar panels','Car import'],
   howT:'How it works',howS:'You send a few details, we do the rest.',st:[['Tell us about your business','What you sell, your logo, phone and a few photos if you have them.'],['We write and voice it','Script, professional voice in your language, music, subtitles and your logo.'],['You get the video in 2–3 days','Vertical 9:16 in full HD, ready for TikTok, Reels, Shorts and Facebook. One round of changes included.']],
   inT:'Included in every video',inS:'No hidden costs.',inc:['Script written for you','Voiceover in RO, UA, RU or EN','Music and subtitles','Your logo, phone and address','Full HD 9:16 format','One round of changes'],
   orT:'Order a video',orS:'We reply within a few hours on WhatsApp or Telegram.',name:'Your name',phone:'Phone (WhatsApp / Telegram)',where:'Where will you post it?',how:'How many videos?',about:'About your business (what you sell, city, website or Instagram)',tot:'Total',send:'Send order',sending:'Sending…',
   req:'Please write your name and phone.',fail:'Could not send. Please write to us on WhatsApp.',dT:'Thank you!',dTxt:'We got your order {id}. We will write to you shortly to ask for your logo and details.',back:'← Websites'},
- ro:{tag:'TikTok · Reels · Shorts',h1:'Clipuri scurte de reclamă care <span>aduc clienți</span>',sub:'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata de postat.',per:'pe video',order:'Comandă un video',see:'Vezi exemple',
+ ro:{tag:'TikTok · Reels · Shorts',h1:'Clipuri scurte de reclamă care <span>aduc clienți</span>',sub:'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata de postat.',per:'pe video',deal:'Ofertă de Crăciun: 10 clipuri la {p}',order:'Comandă un video',see:'Vezi exemple',
   exT:'Exemple',exS:'Apasă ca să pornești. Clipuri reale făcute de noi, în română și ucraineană.',kinds:['Atelier de mobilă','Mașini din SUA','Stație solară','Panouri solare','Import auto'],
   howT:'Cum lucrăm',howS:'Ne trimiți câteva detalii, noi facem restul.',st:[['Ne spui despre afacere','Ce vinzi, logo-ul, telefonul și câteva poze, dacă ai.'],['Scriem textul și îl înregistrăm','Scenariu, voce profesionistă în limba ta, muzică, subtitrări și logo-ul tău.'],['Primești clipul în 2–3 zile','Vertical 9:16, full HD, gata pentru TikTok, Reels, Shorts și Facebook. O rundă de modificări inclusă.']],
   inT:'Inclus în fiecare video',inS:'Fără costuri ascunse.',inc:['Scenariu scris de noi','Voce în RO, UA, RU sau EN','Muzică și subtitrări','Logo-ul, telefonul și adresa ta','Format full HD 9:16','O rundă de modificări'],
   orT:'Comandă un video',orS:'Îți răspundem în câteva ore pe WhatsApp sau Telegram.',name:'Numele tău',phone:'Telefon (WhatsApp / Telegram)',where:'Unde îl vei posta?',how:'Câte clipuri?',about:'Despre afacerea ta (ce vinzi, orașul, site sau Instagram)',tot:'Total',send:'Trimite comanda',sending:'Se trimite…',
   req:'Scrie numele și telefonul.',fail:'Nu s-a trimis. Scrie-ne pe WhatsApp.',dT:'Mulțumim!',dTxt:'Am primit comanda {id}. Îți scriem în curând pentru logo și detalii.',back:'← Site-uri'},
- uk:{tag:'TikTok · Reels · Shorts',h1:'Короткі рекламні відео, що <span>приводять клієнтів</span>',sub:'Вертикальне відео на 45–60 секунд про ваш бізнес, з озвученням, музикою та субтитрами. Готове до публікації.',per:'за відео',order:'Замовити відео',see:'Дивитися приклади',
+ uk:{tag:'TikTok · Reels · Shorts',h1:'Короткі рекламні відео, що <span>приводять клієнтів</span>',sub:'Вертикальне відео на 45–60 секунд про ваш бізнес, з озвученням, музикою та субтитрами. Готове до публікації.',per:'за відео',deal:'Різдвяна знижка: 10 відео за {p}',order:'Замовити відео',see:'Дивитися приклади',
   exT:'Приклади',exS:'Натисніть, щоб увімкнути. Справжні відео, які ми зробили, румунською та українською.',kinds:['Майстерня меблів','Авто зі США','Сонячна станція','Сонячні панелі','Імпорт авто'],
   howT:'Як ми працюємо',howS:'Ви надсилаєте кілька деталей, решту робимо ми.',st:[['Розкажіть про бізнес','Що ви продаєте, логотип, телефон і кілька фото, якщо є.'],['Пишемо текст і озвучуємо','Сценарій, професійний голос вашою мовою, музика, субтитри та ваш логотип.'],['Відео за 2–3 дні','Вертикальне 9:16 у Full HD, готове для TikTok, Reels, Shorts і Facebook. Одне коло правок включено.']],
   inT:'У кожне відео входить',inS:'Без прихованих платежів.',inc:['Сценарій пишемо ми','Озвучення UA, RO, RU або EN','Музика та субтитри','Ваш логотип, телефон і адреса','Формат Full HD 9:16','Одне коло правок'],
@@ -206,13 +209,14 @@ try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pr
 if(!T[L])L=/^ro/.test(navigator.language)?'ro':/^(uk|ru)/.test(navigator.language)?'uk':'en';
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-// 10+ videos: 20% off (10 = 4000 грн / €80 / 400 lei)
-const sum=q=>PRICE[L].n*q*(q>=10?.8:1);
+// Christmas: 10+ videos 20% off (10 = 4000 грн / €80 / 400 lei), ends with the xmas look on 10 Jan
+const XMAS=document.documentElement.classList.contains('xmas'),off=q=>XMAS&&q>=10?.8:1;
+const sum=q=>PRICE[L].n*q*off(q);
 function total(){const p=PRICE[L];$('#q').value=Q;$('#tot').textContent=p.f(sum(Q))}
 function render(){const t=T[L],p=PRICE[L];document.documentElement.lang=L;try{localStorage.setItem('preferred-language',L)}catch(e){}
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
- $('#h1').innerHTML=t.h1;$('#price').innerHTML=`<b>${p.f(p.n)}</b><small>${t.per}</small>`;
+ $('#h1').innerHTML=t.h1;$('#price').innerHTML=`<b>${p.f(p.n)}</b><small>${t.per}</small>`;$('#deal').textContent=t.deal.replace('{p}',p.f(p.n*8));
  $('#steps').innerHTML=t.st.map(([a,b],i)=>`<div class="card rv in"><div class="num">${i+1}</div><h3>${a}</h3><p>${b}</p></div>`).join('');
  $('#incl').innerHTML=t.inc.map(x=>`<div>${x}</div>`).join('');
  document.querySelectorAll('.ph .cap small').forEach((s,i)=>s.textContent=t.kinds[i]);
@@ -239,7 +243,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();const t=T[L],p=PRICE[L],name=$('#f
  if(!name||!phone){$('#err').textContent=t.req;return}if(email&&!$('#f-email').checkValidity()){$('#err').textContent=t.req;return}
  const plats=[...document.querySelectorAll('#plats input:checked')].map(i=>i.value),btn=$('#send');btn.disabled=true;btn.textContent=t.sending;$('#err').textContent='';
  const order={order_id:'WV-'+Date.now(),customer_name:name,customer_phone:phone,customer_email:email,service_type:'video',quantity:Q,platforms:plats,
-  unit_price_local:p.n,currency_local:{en:'EUR',ro:'RON',uk:'UAH'}[L],total_local:p.f(sum(Q)),total_price:10*Q*(Q>=10?.8:1),currency:'EUR',additional_notes:$('#f-about').value.trim(),language:L};
+  unit_price_local:p.n,currency_local:{en:'EUR',ro:'RON',uk:'UAH'}[L],total_local:p.f(sum(Q)),total_price:10*Q*off(Q),currency:'EUR',additional_notes:$('#f-about').value.trim(),language:L};
  try{const {db,fs,auth}=await fb();if(auth.currentUser)order.user_uid=auth.currentUser.uid;
   await fs.addDoc(fs.collection(db,'orders'),{...order,timestamp:fs.serverTimestamp(),status:'pending'});
   const h=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),dg=phone.replace(/\D/g,'');

@@ -19,11 +19,16 @@ service cloud.firestore {
                        (request.auth != null && request.resource.data.user_uid == request.auth.uid);
       // customers see only their own orders, the admin sees all
       allow read: if isAdmin() || isOwner(resource.data);
-      // customers may only add chat messages to their own orders
+      // customers may add chat messages to their own orders; while still 'Received' they may also edit contact details/notes
       allow update: if isAdmin() ||
                        (isOwner(resource.data) &&
-                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages']));
-      allow delete: if isAdmin();
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages'])) ||
+                       (isOwner(resource.data) && resource.data.get('status', 'pending') == 'pending' &&
+                        request.resource.data.diff(resource.data).affectedKeys()
+                          .hasOnly(['messages', 'customer_name', 'customer_phone', 'domain_name', 'additional_notes', 'edited_at']));
+      // customers may delete their own order only while it is still 'Received'
+      allow delete: if isAdmin() ||
+                       (isOwner(resource.data) && resource.data.get('status', 'pending') == 'pending');
     }
 
     match /users/{userId} {

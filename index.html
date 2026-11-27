@@ -511,7 +511,7 @@ section.chat{padding:0}.chat-err:empty{display:none}
         </div>
       </div>
 
-      <div class="box incl" id="f-incl"></div>
+      <p class="muted" id="f-incl" style="font-size:.78rem;line-height:1.45;margin:4px 0 10px"></p>
       <div class="sum" id="f-sum"></div>
       <div class="total"><span data-t="sm.now"></span><span id="f-total"></span></div>
       <div class="err" id="f-err" role="alert"></div>
@@ -523,14 +523,14 @@ section.chat{padding:0}.chat-err:empty{display:none}
       <p class="muted" data-t="dn.text"></p>
       <div class="box"><b data-t="dn.id"></b> <span id="d-id"></span><br><b data-t="dn.dep"></b> <span id="d-dep"></span></div>
       <p class="muted" data-t="dn.bank"></p>
-      <div class="box">IBAN: <b>UA473220010000026207373666957</b></div>
-      <a class="btn btn-main" style="width:100%" id="d-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <div id="d-pay"></div>
       <a class="btn btn-line" style="width:100%" id="d-acct" href="account.html" data-t="ac.track"></a>
       <p class="hint" id="d-note"></p>
     </div>
   </div>
 </dialog>
 
+<script src="pay.js"></script>
 <script>
 // --- data (prices in EUR; ids match what admin.html expects) ---
 // One monthly price, everything included. Yearly = 10 × monthly (2 months free).
@@ -715,7 +715,7 @@ function render(lang){
     <p class="muted eq">${t['pk.days']} <b>${days}</b></p>
     <ul class="ticks">${f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p.hot?'btn-main':'btn-line'}" data-order="${p.id}">${t['pk.order']}</button></div>`}).join('');
   const incl=`<b>${t['pk.incl']}</b><ul class="ticks">${t.extras.map(x=>`<li>${x}</li>`).join('')}</ul><p class="muted">${BILL==='year'?'':t['pk.note']}</p>`;
-  $('#extras').innerHTML=incl; $('#f-incl').innerHTML=incl;
+  $('#extras').innerHTML=incl; $('#f-incl').innerHTML=`<b>${t['pk.incl']}:</b> ${t.extras.join(' · ')}`; // order form: one small line
   
   $('#exs').innerHTML=t.ex.map(([n,d],i)=>`<div class="card ex"><div class="ex-top" style="background:${EX_BG[i]}">${EX_ICON[i]}</div><h3>${n}</h3><p class="muted" style="flex:1;margin:8px 0 16px">${d}</p><button class="exb" type="button" data-ex="${i}">${t['ex.view']}</button></div>`).join(''); if(exd.open)openEx(EXI);
   $('#steps').innerHTML=t.pr.map(([n,d],i)=>`<div class="card"><div class="num">${i+1}</div><h3>${n}</h3><p class="muted">${d}</p></div>`).join('');
@@ -880,8 +880,7 @@ $('#orderForm').addEventListener('submit',async e=>{
   notifyTelegram(order,shown); // a failed alert never blocks the order, it's already saved
   if(acct.uid) fb().then(({db,fs})=>fs.setDoc(fs.doc(db,'users',acct.uid),{displayName:name,phone,email:email.toLowerCase(),updatedAt:fs.serverTimestamp()},{merge:true})).catch(()=>{});
   btn.disabled=false; btn.textContent=t['or.send']; f.reset(); $('#f-doms').innerHTML=''; addDomain(); update();
-  $('#d-id').textContent=order.order_id; $('#d-dep').textContent=shown;
-  $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);
+  $('#d-id').textContent=order.order_id;$('#d-pay').innerHTML=payBox(order.order_id); $('#d-dep').textContent=shown;
   $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn().catch(()=>{});
   f.hidden=true; $('#done').hidden=false;
 });
