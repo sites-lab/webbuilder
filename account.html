@@ -70,6 +70,33 @@ summary::-webkit-details-marker{display:none}
 .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--p1);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.inv{margin-bottom:18px;color:#fff;border:0;background:radial-gradient(400px 160px at 0 0,rgba(255,255,255,.18),transparent 70%),linear-gradient(135deg,#312e81,#6d28d9 55%,#be185d);scroll-margin-top:80px}
+.inv b{display:block;font-size:1.25rem;margin:8px 0 4px}.inv p{opacity:.9;font-size:.93rem}
+.inv-tag{display:inline-block;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.16);font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 6px}
+.dots span{height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:.72rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.dots span.on{background:#fff;color:#6d28d9;border:0}
+.inv-st{font-weight:700;margin-bottom:12px}
+.inv-link{display:flex;gap:8px}.inv-link input{flex:1;min-width:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.85rem}
+.inv-link .btn-main{background:#fff;color:#6d28d9;box-shadow:none}
+.inv-share{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.inv-share .btn{color:#fff;justify-content:center}.inv-share .btn-line{background:rgba(255,255,255,.16);color:#fff}
+.sc{margin-top:22px;padding:0;overflow:hidden;scroll-margin-top:80px}
+.sc-h{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--grad);color:#fff}
+.sc-h b{display:block}.sc-h small{opacity:.85;font-size:.82rem}
+.sc-av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;position:relative}
+.sc-av img{width:24px;height:24px}.sc-av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #8b5cf6}
+.sc-m{display:flex;flex-direction:column;gap:8px;padding:16px;max-height:min(420px,55vh);min-height:160px;overflow-y:auto;background:#fafaff;overscroll-behavior:contain}
+.sc-m .m{animation:bin .3s var(--ease)}@keyframes bin{from{opacity:0;transform:translateY(8px)}}
+.sc-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.sc-f textarea{flex:1;resize:none;border-radius:22px;min-height:46px;max-height:130px;padding:11px 16px;line-height:1.35}
+.sc-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.sc-send:disabled{opacity:.5}
+#sc-err:empty{display:none}#sc-err{padding:0 16px 10px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(99,102,241,.7);cursor:pointer;z-index:9;transition:transform .2s var(--ease)}
+.fab:active{transform:scale(.92)}
+.fab.away{opacity:0;transform:scale(.5);pointer-events:none}.fab{transition:transform .25s var(--ease),opacity .25s}
+.fab-n{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:#ef4444;color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;padding:0 6px;border:2px solid #fff}
+main{padding-bottom:90px}
 @media(max-width:520px){.info{grid-template-columns:1fr}.card{padding:18px;border-radius:18px}.st{font-size:.68rem}}
 </style>
 </head>
@@ -109,7 +136,19 @@ summary::-webkit-details-marker{display:none}
    <div><h1 id="hi"></h1><p class="muted" id="me"></p></div>
    <a class="btn btn-main btn-sm" href="./#packages" data-t="new"></a>
   </div>
+  <section class="card inv" id="invite" hidden>
+   <div class="inv-top"><span class="inv-tag" data-t="nyTag"></span><b data-t="nyT"></b><p data-t="nyS"></p></div>
+   <div class="dots" id="inv-dots"></div><p class="inv-st" id="inv-st"></p>
+   <div class="inv-link"><input id="inv-url" readonly aria-label="Link"><button class="btn btn-main btn-sm" id="inv-copy" data-t="copy"></button></div>
+   <div class="inv-share"><a class="btn wa btn-sm" id="inv-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg btn-sm" id="inv-tg" target="_blank" rel="noopener">Telegram</a><button class="btn btn-line btn-sm" id="inv-more" data-t="share"></button></div>
+  </section>
   <div class="orders" id="orders"></div>
+  <section class="card sc" id="sc">
+   <div class="sc-h"><div class="sc-av"><img src="rocket.svg" alt=""></div><div><b data-t="chT"></b><small data-t="chS"></small></div></div>
+   <div class="sc-m" id="sc-m" aria-live="polite"></div>
+   <form class="sc-f" id="sc-f"><textarea id="sc-t" rows="1" maxlength="1500"></textarea><button class="sc-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
+   <p class="err" id="sc-err"></p>
+  </section>
   <div class="contact">
    <a class="btn tg" href="https://t.me/+380755855057" target="_blank" rel="noopener">Telegram</a>
    <a class="btn wa" href="https://wa.me/40729552767" target="_blank" rel="noopener">WhatsApp</a>
@@ -117,6 +156,7 @@ summary::-webkit-details-marker{display:none}
  </section>
 </main>
 
+<button class="fab" id="fab" hidden aria-label="Chat"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span class="fab-n" id="fab-n" hidden></span></button>
 <script src="firebase-config.js"></script>
 <script type="module">
 const base='https://www.gstatic.com/firebasejs/10.7.1/';
@@ -133,7 +173,9 @@ const T={
   st:['Received','Confirmed','In work','Live'],stx:{pending:'Received',accepted:'Confirmed',paid:'Paid',in_progress:'In work',completed:'Live',cancelled:'Cancelled',rejected:'Cancelled',declined:'Declined'},
   plan:'Plan',bill:'Billing',total:'Total',dom:'Domain',monthly:'Monthly',yearly:'Yearly',pm:' / month',py:' / year',chat:'Messages',write:'Write a message…',send:'Send',noMsg:'No messages yet. Ask us anything here.',you:'You',team:'WebBuilder',
   e:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please check the email.','auth/too-many-requests':'Too many tries. Wait a minute and try again.',x:'Something went wrong. Please try again.'},
-  plans:{basic:'Start',standard:'Business',premium:'Shop'}},
+  chT:'Chat with us',chS:'Ask anything. We usually reply within minutes.',chHi:'Hi {n}! Write here anytime: questions, changes for your site, photos you want to add.',chErr:'Could not send. Please try again.',
+  nyTag:'New Year offer',nyT:'Invite 5 friends, get 10% off',nyS:'Send your link. When 5 friends create an account, 10% comes off your next website order. Until 31 December.',copy:'Copy',copied:'Copied!',share:'More',nySt:'{n} of 5 friends joined',nyOk:'Unlocked! 10% off is applied automatically to your next order.',nyMsg:'I build websites with WebBuilder. Sign up with my link:',
+  plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Video ads'}},
  ro:{out:'Ieși',name:'Numele tău',phone:'Telefon',pass:'Parolă',forgot:'Ai uitat parola?',new:'Site nou',
   inT:'Intră în cont',inS:'Urmărește comanda și vorbește cu noi.',inB:'Intră',toUp:'Creează cont',
   upT:'Creează cont',upS:'Primești unul automat când comanzi. Poți să-l creezi și acum.',upB:'Creează cont',toIn:'Am deja cont',
@@ -142,7 +184,9 @@ const T={
   st:['Primită','Confirmată','În lucru','Online'],stx:{pending:'Primită',accepted:'Confirmată',paid:'Plătită',in_progress:'În lucru',completed:'Online',cancelled:'Anulată',rejected:'Anulată',declined:'Refuzată'},
   plan:'Pachet',bill:'Plată',total:'Total',dom:'Domeniu',monthly:'Lunar',yearly:'Anual',pm:' / lună',py:' / an',chat:'Mesaje',write:'Scrie un mesaj…',send:'Trimite',noMsg:'Încă nu sunt mesaje. Întreabă-ne orice aici.',you:'Tu',team:'WebBuilder',
   e:{'auth/invalid-credential':'Email sau parolă greșite.','auth/wrong-password':'Email sau parolă greșite.','auth/user-not-found':'Nu există cont cu acest email.','auth/email-already-in-use':'Acest email are deja cont. Intră în cont.','auth/weak-password':'Parola trebuie să aibă minim 6 caractere.','auth/invalid-email':'Verifică emailul.','auth/too-many-requests':'Prea multe încercări. Așteaptă un minut.',x:'Ceva n-a mers. Încearcă din nou.'},
-  plans:{basic:'Start',standard:'Business',premium:'Magazin'}},
+  chT:'Scrie-ne',chS:'Întreabă orice. De obicei răspundem în câteva minute.',chHi:'Salut {n}! Scrie-ne oricând: întrebări, modificări pentru site, poze pe care vrei să le adaugi.',chErr:'Nu s-a trimis. Încearcă din nou.',
+  nyTag:'Ofertă de Anul Nou',nyT:'Invită 5 prieteni, primești 10% reducere',nyS:'Trimite linkul tău. Când 5 prieteni își fac cont, primești 10% reducere la următoarea comandă de site. Până pe 31 decembrie.',copy:'Copiază',copied:'Copiat!',share:'Altele',nySt:'{n} din 5 prieteni s-au înscris',nyOk:'Deblocat! Reducerea de 10% se aplică automat la următoarea comandă.',nyMsg:'Îmi fac site cu WebBuilder. Înscrie-te cu linkul meu:',
+  plans:{basic:'Start',standard:'Business',premium:'Magazin',video:'Clipuri video'}},
  uk:{out:'Вийти',name:'Ваше ім’я',phone:'Телефон',pass:'Пароль',forgot:'Забули пароль?',new:'Новий сайт',
   inT:'Вхід у кабінет',inS:'Стежте за статусом замовлення та пишіть нам.',inB:'Увійти',toUp:'Створити кабінет',
   upT:'Створити кабінет',upS:'Кабінет створюється автоматично під час замовлення. Можна створити й зараз.',upB:'Створити',toIn:'У мене вже є кабінет',
@@ -151,10 +195,17 @@ const T={
   st:['Отримано','Підтверджено','У роботі','Онлайн'],stx:{pending:'Отримано',accepted:'Підтверджено',paid:'Оплачено',in_progress:'У роботі',completed:'Онлайн',cancelled:'Скасовано',rejected:'Скасовано',declined:'Відхилено'},
   plan:'Тариф',bill:'Оплата',total:'Сума',dom:'Домен',monthly:'Щомісяця',yearly:'Щороку',pm:' / міс',py:' / рік',chat:'Повідомлення',write:'Напишіть повідомлення…',send:'Надіслати',noMsg:'Повідомлень ще немає. Запитуйте тут що завгодно.',you:'Ви',team:'WebBuilder',
   e:{'auth/invalid-credential':'Неправильний email або пароль.','auth/wrong-password':'Неправильний email або пароль.','auth/user-not-found':'Кабінету з цим email немає.','auth/email-already-in-use':'На цей email вже є кабінет. Увійдіть.','auth/weak-password':'Пароль мінімум 6 символів.','auth/invalid-email':'Перевірте email.','auth/too-many-requests':'Забагато спроб. Зачекайте хвилину.',x:'Щось пішло не так. Спробуйте ще раз.'},
-  plans:{basic:'Start',standard:'Business',premium:'Shop'}}
+  chT:'Чат з нами',chS:'Запитуйте що завгодно. Зазвичай відповідаємо за кілька хвилин.',chHi:'Вітаємо, {n}! Пишіть сюди будь-коли: питання, зміни для сайту, фото, які хочете додати.',chErr:'Не вдалося надіслати. Спробуйте ще раз.',
+  nyTag:'Новорічна пропозиція',nyT:'Запросіть 5 друзів і отримайте −10%',nyS:'Надішліть своє посилання. Коли 5 друзів створять кабінет, ви отримаєте знижку 10% на наступне замовлення сайту. До 31 грудня.',copy:'Копіювати',copied:'Скопійовано!',share:'Інше',nySt:'Приєдналося {n} з 5 друзів',nyOk:'Відкрито! Знижка 10% застосується автоматично до наступного замовлення.',nyMsg:'Роблю сайт з WebBuilder. Реєструйся за моїм посиланням:',
+  plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Рекламні відео'}}
 };
 const STEP={pending:0,accepted:1,paid:1,in_progress:2,completed:3};const BAD=['cancelled','rejected','declined'];
 let L='en',mode='in',orders=[],unsub=[],openChats=new Set();
+// New Year referral offer (same rules as the main page): 5 friends who register -> 10% off, until 31 Dec
+const NY_END=new Date('2027-01-01T00:00:00+02:00'),NY_ON=()=>Date.now()<NY_END;let friends=[];
+try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9]{10,40}$/.test(r))localStorage.setItem('wb-ref',r)}catch(e){}
+async function saveReferral(uid,name){let by='';try{by=localStorage.getItem('wb-ref')||''}catch(e){}if(!by||by===uid||!NY_ON())return;
+ await F.setDoc(F.doc(db,'referrals',uid),{by,at:F.serverTimestamp(),name:String(name||'').split(' ')[0].slice(0,40),lang:L}).catch(()=>{});try{localStorage.removeItem('wb-ref')}catch(e){}}
 try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('preferred-language')||''}catch(e){}
 if(!T[L])L=/^ro/.test(navigator.language)?'ro':/^(uk|ru)/.test(navigator.language)?'uk':'en';
 const t=()=>T[L],fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -181,7 +232,7 @@ $('#a-form').onsubmit=async e=>{e.preventDefault();const x=t(),em=$('#a-email').
  try{
   if(mode==='reset'){A.useDeviceLanguage(auth);auth.languageCode=L;await A.sendPasswordResetEmail(auth,em);er.className='ok';er.textContent=x.rsOk}
   else if(mode==='up'){const c=await A.createUserWithEmailAndPassword(auth,em,pw),n=$('#a-name').value.trim();
-   await F.setDoc(F.doc(db,'users',c.user.uid),{displayName:n||em.split('@')[0],email:em,phone:$('#a-phone').value.trim(),createdAt:F.serverTimestamp()}).catch(()=>{})}
+   await F.setDoc(F.doc(db,'users',c.user.uid),{displayName:n||em.split('@')[0],email:em,phone:$('#a-phone').value.trim(),createdAt:F.serverTimestamp()}).catch(()=>{});await saveReferral(c.user.uid,n)}
   else await A.signInWithEmailAndPassword(auth,em,pw);
  }catch(err){er.textContent=x.e[err.code]||x.e.x;console.warn(err)}
  go.disabled=false};
@@ -189,18 +240,52 @@ $('#a-form').onsubmit=async e=>{e.preventDefault();const x=t(),em=$('#a-email').
 // ---- signed in: orders, live ----
 let profile={};
 A.onAuthStateChanged(auth,async u=>{unsub.forEach(f=>f());unsub=[];orders=[];$('#loading').hidden=true;
- $('#auth').hidden=!!u;$('#panel').hidden=!u;$('#out').hidden=!u;
- if(!u){renderAuth();return}
+ $('#auth').hidden=!!u;$('#panel').hidden=!u;$('#out').hidden=!u;$('#fab').hidden=!u;chatMsgs=[];
+ if(!u){mode='in';renderAuth();return}
  try{const p=await F.getDoc(F.doc(db,'users',u.uid));profile=p.exists()?p.data():{}}catch(e){profile={}}
  // orders made with this email, plus any linked to this account (old site used user_uid)
  const byId=new Map(),q1=F.query(F.collection(db,'orders'),F.where('customer_email','==',u.email)),q2=F.query(F.collection(db,'orders'),F.where('user_uid','==',u.uid));
  const on=snap=>{snap.docs.forEach(d=>byId.set(d.id,{_id:d.id,...d.data()}));snap.docChanges().forEach(c=>{if(c.type==='removed')byId.delete(c.doc.id)});
   orders=[...byId.values()].sort((a,b)=>(b.timestamp?.seconds||0)-(a.timestamp?.seconds||0));renderPanel()};
  for(const q of [q1,q2])unsub.push(F.onSnapshot(q,on,e=>console.warn(e)));
+ chatStart(u);
+ if(NY_ON())unsub.push(F.onSnapshot(F.query(F.collection(db,'referrals'),F.where('by','==',u.uid)),s=>{friends=s.docs.map(d=>d.data().name||'');renderInvite()},e=>console.warn(e)));
  renderPanel()});
+function renderInvite(){const u=auth.currentUser,box=$('#invite');box.hidden=!u||!NY_ON();if(box.hidden)return;const x=t(),n=friends.length;
+ const url='https://webbuilder.ro/?ref='+u.uid;$('#inv-url').value=url;
+ $('#inv-dots').innerHTML=[0,1,2,3,4].map(i=>`<span class="${i<n?'on':''}">${i<n?esc(friends[i]||'✓'):i+1}</span>`).join('');
+ $('#inv-st').textContent=n>=5?x.nyOk:fill(x.nySt,{n});
+ const msg=x.nyMsg+' '+url;$('#inv-wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('#inv-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(x.nyMsg);
+ $('#inv-more').hidden=!navigator.share}
+$('#inv-copy').onclick=async()=>{const i=$('#inv-url');try{await navigator.clipboard.writeText(i.value)}catch(e){i.select();document.execCommand('copy')}$('#inv-copy').textContent=t().copied;setTimeout(()=>$('#inv-copy').textContent=t().copy,1500)};
+$('#inv-more').onclick=()=>navigator.share({text:t().nyMsg,url:$('#inv-url').value}).catch(()=>{});
 $('#out').onclick=()=>A.signOut(auth);
 
-function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();
+// ---- site chat (same chats/{uid} document as the chat bubble on the main page) ----
+let chatMsgs=[],chatSeen=false;
+const TG_WORKER='https://webbuilder-tg.boghack18.workers.dev';
+const hm=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString({en:'en-GB',ro:'ro-RO',uk:'uk-UA'}[L],{hour:'2-digit',minute:'2-digit'})};
+function chatStart(u){unsub.push(F.onSnapshot(F.doc(db,'chats',u.uid),s=>{chatMsgs=(s.exists()&&s.data().messages)||[];renderChat();markRead()},e=>console.warn(e)))}
+function chatName(){const u=auth.currentUser;return profile.displayName||orders[0]?.customer_name||u.email.split('@')[0]}
+function renderChat(){const u=auth.currentUser;if(!u)return;const x=t(),m=$('#sc-m'),end=m.scrollHeight-m.scrollTop-m.clientHeight<60;
+ m.innerHTML=`<div class="m">${esc(fill(x.chHi,{n:chatName().split(' ')[0]}))}</div>`+chatMsgs.map(c=>`<div class="m ${c.from==='admin'?'':'me'}">${esc(c.text)}<small>${c.from==='admin'?x.team:x.you} · ${hm(c.timestamp)}</small></div>`).join('');
+ if(end||!chatSeen)m.scrollTop=m.scrollHeight;$('#sc-t').placeholder=x.write;
+ const n=chatMsgs.filter(c=>c.from==='admin'&&!c.readByUser).length;$('#fab-n').hidden=!n;$('#fab-n').textContent=n}
+// replies count as read once the chat box is on screen
+let scVisible=false;new IntersectionObserver(es=>{scVisible=es[0].isIntersecting;$('#fab').classList.toggle('away',scVisible);if(scVisible){chatSeen=true;markRead()}},{threshold:.15}).observe($('#sc'));
+function markRead(){const u=auth.currentUser;if(!u||!scVisible||!chatMsgs.some(c=>c.from==='admin'&&!c.readByUser))return;
+ F.setDoc(F.doc(db,'chats',u.uid),{messages:chatMsgs.map(c=>c.from==='admin'?{...c,readByUser:true}:c)},{merge:true}).catch(()=>{})}
+$('#fab').onclick=()=>{$('#sc').scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>$('#sc-t').focus({preventScroll:true}),400)};
+const ta=$('#sc-t'),grow=()=>{ta.style.height='';ta.style.height=Math.min(ta.scrollHeight,130)+'px'};ta.oninput=grow;
+ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#sc-f').requestSubmit()}};
+$('#sc-f').onsubmit=async e=>{e.preventDefault();const u=auth.currentUser,v=ta.value.trim();if(!u||!v)return;const b=$('.sc-send');b.disabled=true;$('#sc-err').textContent='';
+ const name=chatName(),first=!chatMsgs.length,msg={from:'client',text:v,timestamp:new Date().toISOString(),author:name};ta.value='';grow();
+ try{await F.setDoc(F.doc(db,'chats',u.uid),{messages:F.arrayUnion(msg),uid:u.uid,email:u.email,name,lastMessage:v,lastUpdated:msg.timestamp,hasUnreadAdmin:true,language:L,page:'account'},{merge:true});
+  fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:(first?'💬 <b>New chat</b>':'💬 <b>Chat</b>')+' · '+esc(name)+' ('+L+', account)\n\n'+esc(v),buttons:[[{text:'Reply in admin',url:'https://webbuilder.ro/admin.html#chats'}]]})}).catch(()=>{});
+ }catch(err){console.warn(err);ta.value=v;grow();$('#sc-err').textContent=t().chErr}
+ b.disabled=false}
+
+function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();renderChat();renderInvite();
  const name=profile.displayName||orders[0]?.customer_name||u.email.split('@')[0];
  $('#hi').textContent=fill(x.hi,{n:name.split(' ')[0]});$('#me').textContent=fill(x.me,{e:u.email});
  if(!orders.length){$('#orders').innerHTML=`<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg><h3>${x.none}</h3><p class="muted">${x.noneS}</p><br><a class="btn btn-main" href="./#packages">${x.choose}</a></div>`;return}
@@ -211,7 +296,7 @@ function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();
    <div class="o-head"><div><div class="o-id">${esc(o.order_id||o._id)}</div><div class="o-sub">${when(o.timestamp)}</div></div><span class="pill ${s==='completed'?'done':bad?'bad':''}">${esc(x.stx[s]||s)}</span></div>
    ${bad?'':`<div class="steps">${x.st.map((n,i)=>`<div class="st ${i<=k?'on':''}"><i></i>${n}</div>`).join('')}</div>`}
    <div class="info"><div><b>${x.plan}</b>${esc(x.plans[o.service_type]||o.service_type||'—')}</div><div><b>${x.bill}</b>${o.billing==='yearly'?x.yearly:o.billing==='monthly'?x.monthly:'—'}</div>
-    <div><b>${x.total}</b>${esc(price)}${o.billing==='yearly'?x.py:o.billing==='monthly'?x.pm:''}</div><div><b>${x.dom}</b>${esc(o.domain_name||'—')}</div></div>
+    <div><b>${x.total}</b>${o.service_type==='video'?esc(o.total_local||''):esc(price)}${o.discount_pct?' <span style="color:var(--ok);font-weight:700">−'+o.discount_pct+'%</span>':''}${o.billing==='yearly'?x.py:o.billing==='monthly'?x.pm:''}</div><div><b>${x.dom}</b>${esc(o.domain_name||'—')}</div></div>
    <details ${openChats.has(o._id)?'open':''}><summary>${x.chat} (${msgs.length})</summary>
     <div class="msgs">${msgs.length?msgs.map(m=>`<div class="m ${m.from==='admin'?'':'me'}">${esc(m.text)}<small>${m.from==='admin'?x.team:x.you} · ${when(m.timestamp)}</small></div>`).join(''):`<p class="muted" style="font-size:.9rem">${x.noMsg}</p>`}</div>
     <form class="send"><input placeholder="${x.write}" aria-label="${x.write}" maxlength="1000"><button class="btn btn-main btn-sm">${x.send}</button></form>
@@ -225,6 +310,7 @@ function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();
 function alertLine(f,msg){let p=f.nextElementSibling;if(!p||!p.classList.contains('err')){p=document.createElement('p');p.className='err';f.after(p)}p.textContent=msg}
 
 setLang(L);
+if(location.hash==='#invite')setTimeout(()=>$('#invite').scrollIntoView({behavior:'smooth'}),1500);
 </script>
 </body>
 </html>

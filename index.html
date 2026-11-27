@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WebBuilder — Your website from €19 a month</title>
-<meta name="description" content="Modern, fast websites for small businesses. Everything included, from €19 a month.">
+<title>WebBuilder — Your website from €25 a month</title>
+<meta name="description" content="Modern, fast websites for small businesses. Everything included, from €25 a month.">
 <meta name="theme-color" content="#f5f3ff">
 <link rel="icon" href="rocket.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -110,6 +110,40 @@ ul.ticks li:before{content:"";position:absolute;left:0;top:8px;width:20px;height
 .extras ul.ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;margin:14px 0}
 .extras ul.ticks li{text-align:left}
 .rate{text-align:center;font-size:.85rem;margin-top:14px}
+
+/* New Year offer */
+.ny{padding:10px 0 50px}
+.ny-card{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:30px;border-radius:28px;color:#fff;background:radial-gradient(500px 200px at 10% 0%,rgba(255,255,255,.18),transparent 70%),linear-gradient(135deg,#312e81,#6d28d9 55%,#be185d);box-shadow:0 30px 60px -25px rgba(76,29,149,.6)}
+.ny-card h2{text-align:left;color:#fff;font-size:clamp(1.5rem,4vw,2.1rem);margin:6px 0 8px}
+.ny-card p{opacity:.9;max-width:520px}
+.ny-ico{width:78px;height:78px;border-radius:24px;background:rgba(255,255,255,.14);display:grid;place-items:center;animation:sway 3s ease-in-out infinite}
+.ny-ico svg{width:42px;height:42px}
+@keyframes sway{50%{transform:rotate(-8deg) scale(1.05)}}
+.ny-tag{display:inline-block;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ny-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ny-steps span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:7px 12px;font-size:.88rem;font-weight:600}
+.ny-side{display:grid;gap:12px;justify-items:center;text-align:center}
+.ny-side .btn-main{background:#fff;color:#5b21b6;box-shadow:none}
+.ny-cd{display:flex;gap:8px}
+.ny-cd div{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 10px;min-width:58px}
+.ny-cd b{display:block;font-size:1.5rem;line-height:1.1}.ny-cd small{font-size:.7rem;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+.ny-snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 20%,#fff6,transparent),radial-gradient(3px 3px at 85% 70%,#fff5,transparent),radial-gradient(2px 2px at 40% 80%,#fff6,transparent),radial-gradient(2px 2px at 55% 45%,#fff4,transparent);animation:snow 9s linear infinite}
+@keyframes snow{from{background-position:0 -120px}to{background-position:0 240px}}
+@media(max-width:800px){.ny-card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:26px 20px}.ny-card h2{text-align:center}.ny-steps{justify-content:center}}
+/* video teaser */
+#videos-teaser{padding:30px 0 60px}
+.vt{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--sh)}
+.vt h2{text-align:left;margin:8px 0}
+.vt .ny-tag{background:var(--soft);color:var(--p1)}
+.vt-price{font-size:1.6rem;font-weight:800;margin:14px 0}.vt-price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.vt-phones{display:flex;gap:14px;justify-content:center}
+.vt-ph{position:relative;width:min(150px,38vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:5px solid #1e1b4b;box-shadow:0 20px 40px -15px rgba(30,27,75,.5);background:#1e1b4b}
+.vt-ph:nth-child(2){transform:translateY(24px) rotate(3deg)}.vt-ph:first-child{transform:rotate(-3deg)}
+.vt-ph img{width:100%;height:100%;object-fit:cover}
+.vt-ph i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--p1);display:grid;place-items:center}
+.vt-ph i svg{width:22px;height:22px;margin-left:3px}
+@media(max-width:800px){.vt{grid-template-columns:1fr;text-align:center;padding:24px 18px}.vt h2{text-align:center}.vt-phones{padding-bottom:24px}}
+.disc{color:#16a34a;font-weight:700}
 
 /* examples */
 .ex-top{position:relative;height:130px;border-radius:16px;margin:-8px -8px 18px;display:grid;place-items:center;color:#fff;overflow:hidden}
@@ -246,6 +280,7 @@ section.chat{padding:0}.chat-err:empty{display:none}
     <nav>
       <a href="#packages" data-t="nav.packages"></a>
       <a href="#examples" data-t="nav.examples"></a>
+      <a href="video.html" data-t="nav.videos"></a>
       <a href="#process" data-t="nav.process"></a>
       <a href="#faq" data-t="nav.faq"></a>
       <a href="#contact" data-t="nav.contact"></a>
@@ -274,6 +309,16 @@ section.chat{padding:0}.chat-err:empty{display:none}
   </div>
 </section>
 
+<section class="ny" id="ny" hidden>
+  <div class="wrap"><div class="ny-card rv">
+    <div class="ny-snow" aria-hidden="true"></div>
+    <div class="ny-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8S10.5 3.5 8 4.5 8.5 8 12 8zm0 0s1.5-4.5 4-3.5S15.5 8 12 8z"/></svg></div>
+    <div class="ny-txt"><span class="ny-tag" data-t="ny.tag"></span><h2 data-t="ny.title"></h2><p data-t="ny.text"></p>
+      <div class="ny-steps"><span data-t="ny.s1"></span><span data-t="ny.s2"></span><span data-t="ny.s3"></span></div></div>
+    <div class="ny-side"><div class="ny-cd" id="ny-cd"></div><a class="btn btn-main" href="account.html#invite" data-t="ny.cta"></a></div>
+  </div></div>
+</section>
+
 <section id="packages" class="soft">
   <div class="wrap">
     <h2 class="rv" data-t="pk.title"></h2>
@@ -283,6 +328,17 @@ section.chat{padding:0}.chat-err:empty{display:none}
     <div class="extras rv" id="extras"></div>
     <p class="rate muted" id="rate"></p>
   </div>
+</section>
+
+<section id="videos-teaser">
+  <div class="wrap"><div class="vt rv">
+    <div class="vt-txt"><span class="ny-tag" data-t="vd.tag"></span><h2 data-t="vd.title"></h2><p class="muted" data-t="vd.text"></p>
+      <div class="vt-price" id="vt-price"></div><a class="btn btn-main" href="video.html" data-t="vd.cta"></a></div>
+    <a class="vt-phones" href="video.html" aria-label="Videos">
+      <span class="vt-ph"><img src="video/atelier-nuc-ro.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+      <span class="vt-ph"><img src="video/solar-ua.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+    </a>
+  </div></div>
 </section>
 
 <section id="examples">
@@ -434,7 +490,7 @@ section.chat{padding:0}.chat-err:empty{display:none}
 <script>
 // --- data (prices in EUR; ids match what admin.html expects) ---
 // One monthly price, everything included. Yearly = 10 × monthly (2 months free).
-const PKGS=[{id:'basic',price:19},{id:'standard',price:35,hot:1},{id:'premium',price:69}];
+const PKGS=[{id:'basic',price:25},{id:'standard',price:49,hot:1},{id:'premium',price:150}];
 const DOM_PRICE={ro:8,com:12,eu:5}; // your yearly price in € per domain ending; other endings = price on request
 // demo pages in /demo, one row per example card (Start, Business, Shop); images are the demos' own hero photos
 const EX_DEMOS=[[['photo','1519741497674-611481863552'],['plumber','1585704032915-c3400ca199e7'],['dentist','1606811971618-4486d14f3f99']],
@@ -459,7 +515,7 @@ en:{
  'pk.or':'or {y}/year — 2 months free','pk.ormonth':'= {m}/month',
  pk:{basic:['Start','For a simple business card site','3 days',['1-page website','Contact form','Links to WhatsApp & socials']],
      standard:['Business','For cafés, salons, shops and services','5 days',['Up to 5 pages','Menu, prices or product list','Photo gallery & Google Maps']],
-     premium:['Shop','For selling online','10 days',['Online shop, up to 50 products','Online card payments','Orders sent to your email','Customer sign-up & login','Built-in chat with your customers']]},
+     premium:['Shop','For selling online','10 days',['Online shop, up to 100 products, we add them for you','Card payments set up for you','Customer accounts & built-in chat','Google setup: Maps & search','New products & updates every month']]},
  extras:['Your own domain (.ro / .com)','Hosting & SSL','Works on phones','Changes when you ask','Support on WhatsApp'],
  'bl.label':'How do you want to pay?','bl.month':'Monthly','bl.year':'Yearly','bl.free':'2 months free',
  'ex.title':'Example websites','ex.sub':'Open them on your phone — this is what your customers will see.','ex.view':'View example →',
@@ -477,7 +533,8 @@ en:{
       ['Can I change things on my site?','Yes. Just send us a message and we make the change for you.'],
       ['How do I pay?','By bank transfer or PayPal.']],
  'ft.about':'Websites for small businesses — built, hosted and looked after by us.','ft.city':'Bucharest, Romania','ft.chat':'Write to us',
- 'fab.label':'Contact us','ch.menu':'Chat with us','ch.online':'online','ch.sub':'We usually reply within minutes','ch.hello':'Hi! 👋 Ask us anything about your website. We reply here, and you can close this window: your chat stays saved.','ch.ph':'Write a message…','ch.inT':'Sign in to chat','ch.inS':'Use the account from your order, or create one in a few seconds.','ch.inB':'Sign in','ch.toUp':'No account? Create one','ch.upT':'Create an account','ch.upS':'So we can reply to you and keep your chat safe.','ch.upB':'Create account and chat','ch.toIn':'I already have an account','ch.nm':'Your name','ch.pw':'Password (6+ characters)','ch.bad':'Wrong email or password.','ch.used':'This email already has an account. Sign in instead.','ch.need':'Please fill in a valid email and a password of 6+ characters.','ch.q':['How much does it cost?','How long does it take?','Can I see examples?'],'ch.err':'Could not send. Please try again or write on WhatsApp.','ch.you':'You',
+ 'fab.label':'Contact us','nav.videos':'Videos','ny.tag':'New Year offer','ny.title':'Invite 5 friends, get 10% off','ny.text':'Share your personal link. When 5 friends create an account, 10% comes off your website. Valid until 31 December.','ny.s1':'1. Get your link','ny.s2':'2. 5 friends sign up','ny.s3':'3. 10% off, automatically','ny.cta':'Get my link','ny.d':'days','ny.h':'hours','ny.m':'min','sm.disc':'New Year offer −10%',
+ 'vd.tag':'New','vd.title':'Short ad videos for TikTok, Reels and Shorts','vd.text':'A 45–60 second vertical video about your business, with voice, music and subtitles. Ready in 2–3 days.','vd.cta':'See examples','vd.per':'per video','ch.menu':'Chat with us','ch.online':'online','ch.sub':'We usually reply within minutes','ch.hello':'Hi! Ask us anything about your website. We reply here, and you can close this window: your chat stays saved.','ch.ph':'Write a message…','ch.inT':'Sign in to chat','ch.inS':'Use the account from your order, or create one in a few seconds.','ch.inB':'Sign in','ch.toUp':'No account? Create one','ch.upT':'Create an account','ch.upS':'So we can reply to you and keep your chat safe.','ch.upB':'Create account and chat','ch.toIn':'I already have an account','ch.nm':'Your name','ch.pw':'Password (6+ characters)','ch.bad':'Wrong email or password.','ch.used':'This email already has an account. Sign in instead.','ch.need':'Please fill in a valid email and a password of 6+ characters.','ch.q':['How much does it cost?','How long does it take?','Can I see examples?'],'ch.err':'Could not send. Please try again or write on WhatsApp.','ch.you':'You',
  'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','ac.btn':'My account','ac.pass':'Create a password','ac.hint':'We create your account with this email, so you can follow your order and chat with us.','ac.signed':'Signed in as {e}. This order goes to your account.','ac.track':'Track my order','ac.new':'Your account is ready: sign in with your email and the password you chose.','ac.exists':'This email already has an account. Sign in with its password to see this order.','ac.passreq':'Please choose a password (at least 6 characters).','tk.title':'Prefer to talk it through?','tk.sub':'Tell us your ideas in a chat. It is free and you are not committing to anything.','tk.msg':'Hi! I would like a website.','or.send':'Send','or.sending':'Sending…',
  'or.req':'Please fill in your name, a valid email and phone.','or.fail':'Could not send. Please try again or write to us on WhatsApp.',
  'dm.title':'Your domain (website address)','dm.new':'I need a new one','dm.have':'I already have one','dm.ph':'mybusiness.ro','dm.add':'+ Add another domain',
@@ -495,7 +552,7 @@ ro:{
  'pk.or':'sau {y}/an — 2 luni gratis','pk.ormonth':'= {m}/lună',
  pk:{basic:['Start','Pentru un site simplu de prezentare','3 zile',['Site de o pagină','Formular de contact','Link-uri spre WhatsApp și rețele sociale']],
      standard:['Business','Pentru cafenele, saloane, magazine și servicii','5 zile',['Până la 5 pagini','Meniu, prețuri sau listă de produse','Galerie foto și Google Maps']],
-     premium:['Magazin','Pentru vânzări online','10 zile',['Magazin online, până la 50 de produse','Plăți online cu cardul','Comenzile vin pe email','Cont de client (înregistrare & login)','Chat cu clienții direct pe site']]},
+     premium:['Magazin','Pentru vânzări online','10 zile',['Magazin online, până la 100 de produse, le adăugăm noi','Plăți cu cardul configurate de noi','Conturi de client și chat pe site','Configurare Google: Maps și căutare','Produse noi și actualizări în fiecare lună']]},
  extras:['Domeniul tău (.ro / .com)','Hosting și SSL','Merge pe telefon','Modificări la cerere','Suport pe WhatsApp'],
  'bl.label':'Cum vrei să plătești?','bl.month':'Lunar','bl.year':'Anual','bl.free':'2 luni gratis',
  'ex.title':'Exemple de site-uri','ex.sub':'Deschide-le pe telefon — așa le vor vedea clienții tăi.','ex.view':'Vezi exemplul →',
@@ -513,7 +570,8 @@ ro:{
       ['Pot schimba ceva pe site?','Da. Ne scrii un mesaj și facem noi modificarea.'],
       ['Cum plătesc?','Prin transfer bancar sau PayPal.']],
  'ft.about':'Site-uri pentru afaceri mici — create, găzduite și îngrijite de noi.','ft.city':'București, România','ft.chat':'Scrie-ne',
- 'fab.label':'Contactează-ne','ch.menu':'Scrie-ne aici','ch.online':'online','ch.sub':'De obicei răspundem în câteva minute','ch.hello':'Bună! 👋 Întreabă-ne orice despre site-ul tău. Răspundem aici și poți închide fereastra: conversația rămâne salvată.','ch.ph':'Scrie un mesaj…','ch.inT':'Intră în cont ca să scrii','ch.inS':'Folosește contul de la comandă sau creează unul în câteva secunde.','ch.inB':'Intră','ch.toUp':'Nu ai cont? Creează unul','ch.upT':'Creează cont','ch.upS':'Ca să-ți putem răspunde și conversația să fie în siguranță.','ch.upB':'Creează cont și scrie','ch.toIn':'Am deja cont','ch.nm':'Numele tău','ch.pw':'Parolă (minim 6 caractere)','ch.bad':'Email sau parolă greșite.','ch.used':'Acest email are deja cont. Intră în cont.','ch.need':'Completează un email valid și o parolă de minim 6 caractere.','ch.q':['Cât costă?','Cât durează?','Pot vedea exemple?'],'ch.err':'Nu s-a trimis. Încearcă din nou sau scrie pe WhatsApp.','ch.you':'Tu',
+ 'fab.label':'Contactează-ne','nav.videos':'Videoclipuri','ny.tag':'Ofertă de Anul Nou','ny.title':'Invită 5 prieteni, primești 10% reducere','ny.text':'Trimite linkul tău personal. Când 5 prieteni își fac cont, primești 10% reducere la site. Valabil până pe 31 decembrie.','ny.s1':'1. Ia-ți linkul','ny.s2':'2. 5 prieteni se înregistrează','ny.s3':'3. −10%, automat','ny.cta':'Vreau linkul','ny.d':'zile','ny.h':'ore','ny.m':'min','sm.disc':'Oferta de Anul Nou −10%',
+ 'vd.tag':'Nou','vd.title':'Clipuri scurte de reclamă pentru TikTok, Reels și Shorts','vd.text':'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata în 2–3 zile.','vd.cta':'Vezi exemple','vd.per':'pe video','ch.menu':'Scrie-ne aici','ch.online':'online','ch.sub':'De obicei răspundem în câteva minute','ch.hello':'Bună! Întreabă-ne orice despre site-ul tău. Răspundem aici și poți închide fereastra: conversația rămâne salvată.','ch.ph':'Scrie un mesaj…','ch.inT':'Intră în cont ca să scrii','ch.inS':'Folosește contul de la comandă sau creează unul în câteva secunde.','ch.inB':'Intră','ch.toUp':'Nu ai cont? Creează unul','ch.upT':'Creează cont','ch.upS':'Ca să-ți putem răspunde și conversația să fie în siguranță.','ch.upB':'Creează cont și scrie','ch.toIn':'Am deja cont','ch.nm':'Numele tău','ch.pw':'Parolă (minim 6 caractere)','ch.bad':'Email sau parolă greșite.','ch.used':'Acest email are deja cont. Intră în cont.','ch.need':'Completează un email valid și o parolă de minim 6 caractere.','ch.q':['Cât costă?','Cât durează?','Pot vedea exemple?'],'ch.err':'Nu s-a trimis. Încearcă din nou sau scrie pe WhatsApp.','ch.you':'Tu',
  'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','ac.btn':'Contul meu','ac.pass':'Alege o parolă','ac.hint':'Îți creăm contul cu acest email, ca să urmărești comanda și să vorbești cu noi.','ac.signed':'Conectat ca {e}. Comanda intră în contul tău.','ac.track':'Urmărește comanda','ac.new':'Contul tău e gata: intră cu emailul și parola aleasă.','ac.exists':'Acest email are deja un cont. Intră cu parola lui ca să vezi comanda.','ac.passreq':'Alege o parolă (minim 6 caractere).','tk.title':'Preferi să discutăm?','tk.sub':'Spune-ne ideile tale pe chat. E gratuit și nu te obligă la nimic.','tk.msg':'Bună! Aș vrea un site.','or.send':'Trimite','or.sending':'Se trimite…',
  'or.req':'Completează numele, un email valid și telefonul.','or.fail':'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe WhatsApp.',
  'dm.title':'Domeniul tău (adresa site-ului)','dm.new':'Am nevoie de unul nou','dm.have':'Am deja unul','dm.ph':'afacereamea.ro','dm.add':'+ Adaugă încă un domeniu',
@@ -531,7 +589,7 @@ uk:{
  'pk.or':'або {y}/рік — 2 місяці безкоштовно','pk.ormonth':'≈ {m}/міс',
  pk:{basic:['Start','Простий сайт-візитка','3 дні',['Односторінковий сайт','Форма зв’язку','Посилання на WhatsApp і соцмережі']],
      standard:['Business','Для кав’ярень, салонів, магазинів і послуг','5 днів',['До 5 сторінок','Меню, ціни або список товарів','Фотогалерея та Google Maps']],
-     premium:['Shop','Для продажів онлайн','10 днів',['Інтернет-магазин до 50 товарів','Оплата карткою онлайн','Замовлення приходять на email','Реєстрація та вхід для клієнтів','Вбудований чат з клієнтами']]},
+     premium:['Shop','Для продажів онлайн','10 днів',['Інтернет-магазин до 100 товарів, ми додаємо їх самі','Оплата карткою, налаштуємо за вас','Кабінети клієнтів і вбудований чат','Налаштування Google: Карти та пошук','Нові товари й оновлення щомісяця']]},
  extras:['Ваш домен (.ro / .com)','Хостинг і SSL','Працює на телефонах','Зміни на ваше прохання','Підтримка у WhatsApp'],
  'bl.label':'Як ви хочете платити?','bl.month':'Щомісяця','bl.year':'За рік','bl.free':'2 міс. безкоштовно',
  'ex.title':'Приклади сайтів','ex.sub':'Відкрийте їх на телефоні — саме так їх побачать ваші клієнти.','ex.view':'Переглянути →',
@@ -549,7 +607,8 @@ uk:{
       ['Чи можна щось змінити на сайті?','Так. Просто напишіть нам, і ми все змінимо.'],
       ['Як оплатити?','Банківським переказом або PayPal.']],
  'ft.about':'Сайти для малого бізнесу — створюємо, розміщуємо й доглядаємо.','ft.city':'Бухарест, Румунія','ft.chat':'Написати нам',
- 'fab.label':'Зв’язатися з нами','ch.menu':'Написати тут','ch.online':'онлайн','ch.sub':'Зазвичай відповідаємо за кілька хвилин','ch.hello':'Вітаємо! 👋 Запитайте що завгодно про ваш сайт. Ми відповімо тут, а вікно можна закрити: розмова збережеться.','ch.ph':'Напишіть повідомлення…','ch.inT':'Увійдіть, щоб написати','ch.inS':'Використайте кабінет із замовлення або створіть новий за кілька секунд.','ch.inB':'Увійти','ch.toUp':'Немає кабінету? Створити','ch.upT':'Створити кабінет','ch.upS':'Щоб ми могли відповісти, а розмова була захищена.','ch.upB':'Створити і написати','ch.toIn':'У мене вже є кабінет','ch.nm':'Ваше ім’я','ch.pw':'Пароль (мінімум 6 символів)','ch.bad':'Неправильний email або пароль.','ch.used':'На цей email вже є кабінет. Увійдіть.','ch.need':'Вкажіть правильний email і пароль від 6 символів.','ch.q':['Скільки коштує?','Скільки часу займе?','Можна побачити приклади?'],'ch.err':'Не вдалося надіслати. Спробуйте ще раз або напишіть у WhatsApp.','ch.you':'Ви',
+ 'fab.label':'Зв’язатися з нами','nav.videos':'Відео','ny.tag':'Новорічна пропозиція','ny.title':'Запросіть 5 друзів і отримайте −10%','ny.text':'Поділіться своїм посиланням. Коли 5 друзів створять кабінет, ви отримаєте знижку 10% на сайт. Діє до 31 грудня.','ny.s1':'1. Отримайте посилання','ny.s2':'2. 5 друзів реєструються','ny.s3':'3. −10% автоматично','ny.cta':'Отримати посилання','ny.d':'дн','ny.h':'год','ny.m':'хв','sm.disc':'Новорічна знижка −10%',
+ 'vd.tag':'Нове','vd.title':'Короткі рекламні відео для TikTok, Reels і Shorts','vd.text':'Вертикальне відео на 45–60 секунд про ваш бізнес, з голосом, музикою та субтитрами. Готово за 2–3 дні.','vd.cta':'Дивитися приклади','vd.per':'за відео','ch.menu':'Написати тут','ch.online':'онлайн','ch.sub':'Зазвичай відповідаємо за кілька хвилин','ch.hello':'Вітаємо! Запитайте що завгодно про ваш сайт. Ми відповімо тут, а вікно можна закрити: розмова збережеться.','ch.ph':'Напишіть повідомлення…','ch.inT':'Увійдіть, щоб написати','ch.inS':'Використайте кабінет із замовлення або створіть новий за кілька секунд.','ch.inB':'Увійти','ch.toUp':'Немає кабінету? Створити','ch.upT':'Створити кабінет','ch.upS':'Щоб ми могли відповісти, а розмова була захищена.','ch.upB':'Створити і написати','ch.toIn':'У мене вже є кабінет','ch.nm':'Ваше ім’я','ch.pw':'Пароль (мінімум 6 символів)','ch.bad':'Неправильний email або пароль.','ch.used':'На цей email вже є кабінет. Увійдіть.','ch.need':'Вкажіть правильний email і пароль від 6 символів.','ch.q':['Скільки коштує?','Скільки часу займе?','Можна побачити приклади?'],'ch.err':'Не вдалося надіслати. Спробуйте ще раз або напишіть у WhatsApp.','ch.you':'Ви',
  'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','ac.btn':'Мій кабінет','ac.pass':'Придумайте пароль','ac.hint':'Ми створимо кабінет на цей email, щоб ви бачили статус замовлення і могли писати нам.','ac.signed':'Ви увійшли як {e}. Замовлення збережеться у вашому кабінеті.','ac.track':'Стежити за замовленням','ac.new':'Кабінет готовий: входьте з email і паролем, який ви обрали.','ac.exists':'На цей email вже є кабінет. Увійдіть з його паролем, щоб побачити замовлення.','ac.passreq':'Придумайте пароль (мінімум 6 символів).','tk.title':'Хочете спочатку обговорити?','tk.sub':'Розкажіть про свої ідеї в чаті. Це безкоштовно і ні до чого не зобов’язує.','tk.msg':'Вітаю! Хочу сайт.','or.send':'Надіслати','or.sending':'Надсилаємо…',
  'or.req':'Вкажіть ім’я, правильний email і телефон.','or.fail':'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у WhatsApp.',
  'dm.title':'Ваш домен (адреса сайту)','dm.new':'Потрібен новий','dm.have':'У мене вже є','dm.ph':'mybusiness.com','dm.add':'+ Додати ще домен',
@@ -623,6 +682,7 @@ function render(lang){
   update();
   try{localStorage.setItem('preferred-language',L)}catch(e){}
   if(chatEl.classList.contains('open'))chatRender();
+  nyTick(); $('#vt-price').innerHTML=({en:'€10',ro:'50 lei',uk:'500 грн'})[L]+' <small>'+t['vd.per']+'</small>';
 }
 
 const pkgOf=()=>PKGS.find(p=>p.id===$('#f-pkg').value)||PKGS[0];
@@ -669,8 +729,10 @@ function update(){
   });
   const plan=planCost(pkg), extras=ds.map(d=>d.price||0).filter(Boolean), extra=extras.reduce((a,b)=>a+b,0);
   $('#f-sum').innerHTML=`<div><span>${t['sm.plan']}: ${t.pk[pkg.id][0]}</span><span>${fmt(planShown(pkg))}${per()}</span></div>`+(extra?`<div><span>${t['sm.doms']}</span><span>${sumMoney(extras)}${t['pk.peryear']}</span></div>`:'');
-  $('#f-total').textContent=fmt(planShown(pkg)+extras.reduce((a,e)=>a+(isUAH()?uah(e):e),0));
-  return {pkg,plan,extra,extras,ds};
+  const disc=REF.ok&&NY_ON()?(isUAH()?Math.round(planShown(pkg)*.1):Math.round(planShown(pkg)*10)/100):0;
+  if(disc)$('#f-sum').innerHTML+=`<div class="disc"><span>${t['sm.disc']}</span><span>−${fmt(disc)}</span></div>`;
+  $('#f-total').textContent=fmt(planShown(pkg)-disc+extras.reduce((a,e)=>a+(isUAH()?uah(e):e),0));
+  return {pkg,plan,extra,extras,ds,disc};
 }
 
 // --- floating contact button ---
@@ -709,12 +771,29 @@ function notifyTelegram(o,shown){
     '👤 '+esc(o.customer_name),'📞 '+esc(o.customer_phone),'✉️ '+esc(o.customer_email),'',
     '📦 '+esc(plan)+' · '+(o.billing==='yearly'?'yearly':'monthly')+' · '+esc(shown),
     '🌐 '+esc(o.domain_name||'—')+' ('+(o.domain_mode==='have'?'has domain':'needs new')+')',
+    o.discount_pct?'🎁 New Year −10% ('+o.referral_count+' friends)':'',
     o.additional_notes?'📝 '+esc(o.additional_notes):'','🗣 Site language: '+esc(o.language)].filter(x=>x!=='').join('\n');
   const kb=[[{text:'WhatsApp',url:'https://wa.me/'+digits},{text:'Telegram',url:'https://t.me/+'+digits}],[{text:'Open admin',url:'https://webbuilder.ro/admin.html'}]];
   // form-encoded body = simple request, no CORS preflight
   if(!TG_WORKER) return Promise.resolve();
   return fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,buttons:kb})}).catch(e=>console.warn('telegram',e));
 }
+
+// --- New Year referral offer: invite 5 friends who register -> 10% off, until 31 Dec ---
+const NY_END=new Date('2027-01-01T00:00:00+02:00'), NY_ON=()=>Date.now()<NY_END;
+let REF={n:0,ok:false};
+try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9]{10,40}$/.test(r))localStorage.setItem('wb-ref',r)}catch(e){}
+// a new account made from a friend's link is recorded once, in referrals/{newUid}
+async function saveReferral(uid,name){let by='';try{by=localStorage.getItem('wb-ref')||''}catch(e){}
+  if(!by||by===uid||!NY_ON())return;const {db,fs}=await fb();
+  await fs.setDoc(fs.doc(db,'referrals',uid),{by,at:fs.serverTimestamp(),name:String(name||'').split(' ')[0].slice(0,40),lang:L}).catch(()=>{});
+  try{localStorage.removeItem('wb-ref')}catch(e){}}
+async function loadRef(uid){if(!NY_ON()){REF={n:0,ok:false};return}const {db,fs}=await fb();
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'referrals'),fs.where('by','==',uid)));REF={n:q.size,ok:q.size>=5}}catch(e){REF={n:0,ok:false}}}
+function nyTick(){const sec=$('#ny');if(!NY_ON()){sec.hidden=true;return}sec.hidden=false;const t=T[L],ms=NY_END-Date.now();
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('#ny-cd').innerHTML=[[d,t['ny.d']],[h,t['ny.h']],[m,t['ny.m']]].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}
+setInterval(nyTick,30000);
 
 // Firebase loads only when needed (form opened or sent), so the page stays fast
 let FB=null;
@@ -725,13 +804,16 @@ function fb(){return FB||(FB=(async()=>{
   const [app,fs,au]=await Promise.all(['firebase-app.js','firebase-firestore.js','firebase-auth.js'].map(f=>import(base+f)));
   const a=app.initializeApp(FIREBASE_CONFIG);const auth=au.getAuth(a);await auth.authStateReady();return {fs,au,db:fs.getFirestore(a),auth}})().catch(e=>{FB=null;throw e}))} // a failed load is retried next time
 // Signed-in customers don't need a password field; their order joins their account
-async function showSignedIn(){const {auth}=await fb(),u=auth.currentUser;$('#f-passwrap').hidden=!!u;$('#f-signed').hidden=!u;
-  if(u){$('#f-signed').textContent=fill(T[L]['ac.signed'],{e:u.email});const f=$('#orderForm');if(!f.customer_email.value)f.customer_email.value=u.email}}
+async function showSignedIn(){const {auth}=await fb(),u=auth.currentUser;if(u){await loadRef(u.uid)}else REF={n:0,ok:false};update();$('#f-passwrap').hidden=!!u;$('#f-signed').hidden=!u;
+  if(u){$('#f-signed').textContent=fill(T[L]['ac.signed'],{e:u.email});const f=$('#orderForm');if(!f.customer_email.value)f.customer_email.value=u.email;
+    try{const {db,fs}=await fb(),p=await fs.getDoc(fs.doc(db,'users',u.uid)),d=p.exists()?p.data():{};
+      if(!f.customer_name.value&&d.displayName)f.customer_name.value=d.displayName;if(!f.customer_phone.value&&d.phone)f.customer_phone.value=d.phone}catch(e){}}}
 // Returns {uid, made:'new'|'old'|'exists'|''}. 'exists' = email has an account but the password didn't match: the order is still saved.
 async function ensureAccount(email,pass,name,phone){const {auth,au,db,fs}=await fb();
   if(auth.currentUser) return {uid:auth.currentUser.uid,made:'old'};
   try{const c=await au.createUserWithEmailAndPassword(auth,email,pass);
     await fs.setDoc(fs.doc(db,'users',c.user.uid),{displayName:name,email,phone,createdAt:fs.serverTimestamp()}).catch(()=>{});
+    saveReferral(c.user.uid,name);
     return {uid:c.user.uid,made:'new'}}
   catch(e){if(e.code!=='auth/email-already-in-use')throw e}
   try{const c=await au.signInWithEmailAndPassword(auth,email,pass);return {uid:c.user.uid,made:'old'}}catch(e){return {uid:'',made:'exists'}}}
@@ -744,7 +826,7 @@ $('#orderForm').addEventListener('submit',async e=>{
   const name=f.customer_name.value.trim(), email=f.customer_email.value.trim(), phone=f.customer_phone.value.trim();
   if(!name||!phone||!email||!f.customer_email.checkValidity()){$('#f-err').textContent=t['or.req'];return}
   const pass=f.password.value; if(!$('#f-passwrap').hidden&&pass.length<6){$('#f-err').textContent=t['ac.passreq'];f.password.focus();return}
-  const {pkg,plan,extra,extras,ds}=update(), doms=ds.filter(d=>d.name);
+  const {pkg,plan,extra,extras,ds,disc}=update(), doms=ds.filter(d=>d.name);
   if(doms.some(d=>d.status==='taken'||d.status==='bad')){$('#f-err').textContent=t['dm.fix'];return}
   // field names kept so admin.html still reads it; extra domains go in add_ons so admin shows them
   const order={order_id:'WB-'+Date.now(),customer_name:name,customer_email:email.toLowerCase(),customer_phone:phone,service_type:pkg.id,
@@ -753,16 +835,18 @@ $('#orderForm').addEventListener('submit',async e=>{
     domains:doms.map(({name,status,price,included})=>({name,status,price_per_year:price,included})),
     add_ons:doms.filter(d=>d.price).map(d=>({service:'domain',name:'Domain '+d.name,price:d.price})),
     additional_notes:f.additional_notes.value.trim(),total_price:plan+extra,currency:'EUR',language:L};
-  if(isUAH()) Object.assign(order,{total_uah:planShown(pkg)+extras.reduce((a,e)=>a+uah(e),0),eur_uah_rate:RATE,rate_date:RATE_DATE});
+  if(disc) Object.assign(order,{discount_pct:10,discount_reason:'new-year-5-friends',referral_count:REF.n,total_price:Math.round((plan*.9+extra)*100)/100});
+  if(isUAH()) Object.assign(order,{total_uah:planShown(pkg)-disc+extras.reduce((a,e)=>a+uah(e),0),eur_uah_rate:RATE,rate_date:RATE_DATE});
   const shown=$('#f-total').textContent;
   const btn=$('#f-send'); btn.disabled=true; btn.textContent=t['or.sending']; $('#f-err').textContent='';
   let acct={uid:'',made:''};
   try{ acct=await ensureAccount(email,pass,name,phone); if(acct.uid) order.user_uid=acct.uid; await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
   notifyTelegram(order,shown); // a failed alert never blocks the order, it's already saved
+  if(acct.uid) fb().then(({db,fs})=>fs.setDoc(fs.doc(db,'users',acct.uid),{displayName:name,phone,email:email.toLowerCase(),updatedAt:fs.serverTimestamp()},{merge:true})).catch(()=>{});
   btn.disabled=false; btn.textContent=t['or.send']; f.reset(); $('#f-doms').innerHTML=''; addDomain(); update();
   $('#d-id').textContent=order.order_id; $('#d-dep').textContent=shown;
   $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);
-  $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn();
+  $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn().catch(()=>{});
   f.hidden=true; $('#done').hidden=false;
 });
 
@@ -801,7 +885,7 @@ $('#chat-auth').addEventListener('submit',async e=>{e.preventDefault();const t=T
   go.disabled=true;$('#chat-err').textContent='';
   try{const {auth,au,db,fs}=await fb();
     if(caMode==='up'){const c=await au.createUserWithEmailAndPassword(auth,em,pw);
-      await fs.setDoc(fs.doc(db,'users',c.user.uid),{displayName:nm||em.split('@')[0],email:em.toLowerCase(),createdAt:fs.serverTimestamp()}).catch(()=>{})}
+      await fs.setDoc(fs.doc(db,'users',c.user.uid),{displayName:nm||em.split('@')[0],email:em.toLowerCase(),createdAt:fs.serverTimestamp()}).catch(()=>{});saveReferral(c.user.uid,nm)}
     else await au.signInWithEmailAndPassword(auth,em,pw);
     $('#ca-pass').value='';await chatConnect();chatRender();chatBadge();$('#chat-t').focus()}
   catch(err){$('#chat-err').textContent=err.code==='auth/email-already-in-use'?t['ch.used']:/credential|password|user-not-found/.test(err.code||'')?t['ch.bad']:t['ch.err'];console.warn(err)}

@@ -31,6 +31,14 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // New Year offer: one record per new account made from a friend's link
+    match /referrals/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid &&
+                       request.resource.data.by is string && request.resource.data.by != uid;
+      allow read: if isAdmin() || (request.auth != null && resource.data.by == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;

@@ -91,6 +91,9 @@ button{cursor:pointer}
 .day{align-self:center;font-size:.72rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
 .quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none;background:#fff;border-top:1px solid var(--line)}
 .quick::-webkit-scrollbar{display:none}
+.qlang{flex:none;display:flex;background:var(--soft);border-radius:99px;padding:3px;margin-right:4px}
+.quick .qlang button{border:0;background:none;padding:6px 10px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.quick .qlang button.on{background:#fff;color:var(--p1);box-shadow:0 2px 6px rgba(79,70,229,.2)}
 .quick button{flex:none;border:1px solid #e0e7ff;background:var(--soft);color:var(--p1);border-radius:99px;padding:8px 12px;font-size:.84rem;font-weight:650}
 .comp{display:flex;gap:8px;align-items:flex-end;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff}
 .comp textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:22px;padding:11px 16px;font-size:16px;min-height:46px;max-height:140px;line-height:1.35}
@@ -145,15 +148,15 @@ const base='https://www.gstatic.com/firebasejs/10.7.1/';
 const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
 const app=initializeApp(FIREBASE_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app);
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PLAN={basic:'Start',standard:'Business',premium:'Shop'};
+const PLAN={basic:'Start',standard:'Business',premium:'Shop',video:'Video ads'};
 const STATUS={pending:'New',accepted:'Accepted',in_progress:'In work',completed:'Live',paid:'Paid',declined:'Declined',cancelled:'Cancelled'};
 const SEG=['pending','accepted','in_progress','completed','paid','declined'];
 // quick replies in the customer's language
 const QUICK={
- en:['Thanks for your order! We will call you today.','Could you send us your logo and a few photos?','Here is the first version of your site: ','Your website is live! 🎉','Payment received, thank you!'],
- ro:['Mulțumim pentru comandă! Te sunăm azi.','Ne poți trimite logo-ul și câteva poze?','Iată prima variantă a site-ului tău: ','Site-ul tău e online! 🎉','Am primit plata, mulțumim!'],
- uk:['Дякуємо за замовлення! Ми зателефонуємо сьогодні.','Надішліть, будь ласка, логотип і кілька фото.','Ось перша версія вашого сайту: ','Ваш сайт уже онлайн! 🎉','Оплату отримано, дякуємо!']};
-let tab='orders',filter='all',query='',orders=[],chats=[],sel=null,unsubs=[];
+ en:['Hi! How can we help you?','Thanks for your order! We will call you today.','Could you send us your logo and a few photos?','Here is the first version of your site: ','Your website is live! 🎉','Payment received, thank you!'],
+ ro:['Bună! Cu ce te putem ajuta?','Mulțumim pentru comandă! Te sunăm azi.','Ne poți trimite logo-ul și câteva poze?','Iată prima variantă a site-ului tău: ','Site-ul tău e online! 🎉','Am primit plata, mulțumim!'],
+ uk:['Вітаємо! Чим можемо допомогти?','Дякуємо за замовлення! Ми зателефонуємо сьогодні.','Надішліть, будь ласка, логотип і кілька фото.','Ось перша версія вашого сайту: ','Ваш сайт уже онлайн! 🎉','Оплату отримано, дякуємо!']};
+let tab='orders',filter='all',query='',orders=[],chats=[],sel=null,unsubs=[],qLang={};
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
 const ts=v=>v?.toDate?v.toDate():v?new Date(v):null;
@@ -164,7 +167,7 @@ const ini=n=>(String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2
 const digits=p=>String(p||'').replace(/\D/g,'');
 // an order/chat needs attention when the last message is from the customer
 const waiting=msgs=>{const m=msgs||[];return m.length>0&&m[m.length-1].from!=='admin'};
-const price=o=>'€'+(o.total_price??o.package_price??0)+(o.billing==='yearly'?'/yr':o.billing==='monthly'?'/mo':'');
+const price=o=>o.service_type==='video'?(o.quantity||1)+' × video · '+(o.total_local||'€'+o.total_price):'€'+(o.total_price??o.package_price??0)+(o.billing==='yearly'?'/yr':o.billing==='monthly'?'/mo':'')+(o.discount_pct?' (−'+o.discount_pct+'%)':'');
 
 // ---- auth ----
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#lerr').textContent='';
@@ -233,13 +236,15 @@ function contactRow(phone,email,subject){const p=digits(phone);return `<div clas
  ${email?`<a style="background:#64748b" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}">${ICON.mail}Email</a>`:''}</div>`}
 
 function renderDetail(first){const D=$('#detail'),draft=$('#ct')?.value||'',hadFocus=document.activeElement?.id==='ct',bodyEl=$('.dbody'),atBottom=!bodyEl||bodyEl.scrollHeight-bodyEl.scrollTop-bodyEl.clientHeight<80,oldTop=bodyEl?.scrollTop;
- if(sel.kind==='order'){const o=orders.find(x=>x._id===sel.id);if(!o){closeDetail();return}const s=o.status||'pending',lang=QUICK[o.language]?o.language:'en';
+ if(sel.kind==='order'){const o=orders.find(x=>x._id===sel.id);if(!o){closeDetail();return}const s=o.status||'pending',lang=qLang[o._id]||(QUICK[o.language]?o.language:'en');
   D.innerHTML=`<div class="dh"><button class="icon back" id="back" aria-label="Back">${ICON.back}</button><div class="t"><b>${esc(o.customer_name||'—')}</b><small>${esc(o.order_id||'')} · ${dayOf(o.timestamp)}</small></div><span class="pill s-${s}">${STATUS[s]||s}</span></div>
   <div class="dbody">
    <div class="sec">${contactRow(o.customer_phone,o.customer_email,'Your WebBuilder order '+(o.order_id||''))}</div>
    <div class="sec"><h3>Status · customer sees it live</h3><div class="seg">${SEG.map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${STATUS[x]}</button>`).join('')}</div></div>
    <div class="sec"><h3>Order</h3><dl class="kv">
     <dt>Plan</dt><dd>${esc(PLAN[o.service_type]||o.service_type||'—')}</dd>
+    ${o.service_type==='video'?`<dt>Videos</dt><dd>${o.quantity||1} · ${esc((o.platforms||[]).join(', ')||'—')}</dd>`:''}
+    ${o.discount_pct?`<dt>Offer</dt><dd style="color:var(--ok)">New Year −${o.discount_pct}% · ${o.referral_count||0} friends<br><small id="refchk" class="muted">checking…</small></dd>`:''}
     <dt>Billing</dt><dd>${o.billing==='yearly'?'Yearly (2 months free)':o.billing==='monthly'?'Monthly (12-month min.)':'—'}</dd>
     <dt>Total</dt><dd>${price(o)}${o.total_uah?' · '+Number(o.total_uah).toLocaleString('uk-UA')+' грн':''}</dd>
     <dt>Domain</dt><dd>${o.domains?.length?o.domains.map(d=>esc(d.name)+(o.domain_mode==='have'?' (owns it)':d.included?' (new, incl.)':' (+€'+(d.price_per_year||'?')+'/yr)')).join('<br>'):esc(o.domain_name||'—')}</dd>
@@ -251,22 +256,24 @@ function renderDetail(first){const D=$('#detail'),draft=$('#ct')?.value||'',hadF
    <div class="thread">${thread(o.messages)}</div>
    <div class="sec" style="background:transparent;border:0"><button class="danger" id="del">Delete order</button></div>
   </div>
-  <div class="quick">${QUICK[lang].map(q=>`<button>${esc(q)}</button>`).join('')}</div>
+  <div class="quick"><div class="qlang">${["en","ro","uk"].map(l=>`<button type="button" data-ql="${l}" class="${l===lang?'on':''}">${l==="uk"?"UA":l.toUpperCase()}</button>`).join("")}</div>${QUICK[lang].map(q=>`<button>${esc(q)}</button>`).join('')}</div>
   <form class="comp" id="cf"><textarea id="ct" rows="1" placeholder="Message to ${esc((o.customer_name||'customer').split(' ')[0])}…" enterkeyhint="send"></textarea><button aria-label="Send">${ICON.send}</button></form>`;
   D.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=b.dataset.s;if(v===s)return;
    try{await F.updateDoc(F.doc(db,'orders',o._id),{status:v,status_updated:new Date().toISOString()});toast('Status: '+STATUS[v])}catch(e){toast('Could not save: '+e.code)}});
+  if(o.discount_pct&&o.user_uid)F.getDocs(F.query(F.collection(db,'referrals'),F.where('by','==',o.user_uid))).then(q=>{const el=$('#refchk');if(el)el.textContent='Now: '+q.size+' friends registered: '+q.docs.map(d=>d.data().name||'?').join(', ')}).catch(()=>{});
   $('#del').onclick=()=>confirmSheet(`Delete order ${o.order_id||''} from ${o.customer_name||''}? This cannot be undone.`,async()=>{await F.deleteDoc(F.doc(db,'orders',o._id));toast('Order deleted');closeDetail()});
- }else{const c=chats.find(x=>x._id===sel.id);if(!c){closeDetail();return}const lang=QUICK[c.language]?c.language:'en';
+ }else{const c=chats.find(x=>x._id===sel.id);if(!c){closeDetail();return}const lang=qLang[c._id]||(QUICK[c.language]?c.language:'en');
   D.innerHTML=`<div class="dh"><button class="icon back" id="back" aria-label="Back">${ICON.back}</button><div class="t"><b>${esc(c.name||c.email||'Visitor')}</b><small>${esc(c.email||'No email')} · ${esc((c.language||'').toUpperCase())}</small></div></div>
   <div class="dbody">${c.email?`<div class="sec">${contactRow('',c.email,'WebBuilder')}</div>`:''}<div class="thread">${thread(c.messages)}</div></div>
-  <div class="quick">${QUICK[lang].slice(0,2).map(q=>`<button>${esc(q)}</button>`).join('')}</div>
+  <div class="quick"><div class="qlang">${["en","ro","uk"].map(l=>`<button type="button" data-ql="${l}" class="${l===lang?'on':''}">${l==="uk"?"UA":l.toUpperCase()}</button>`).join("")}</div>${QUICK[lang].map(q=>`<button>${esc(q)}</button>`).join('')}</div>
   <form class="comp" id="cf"><textarea id="ct" rows="1" placeholder="Reply…" enterkeyhint="send"></textarea><button aria-label="Send">${ICON.send}</button></form>`;
   if(c.hasUnreadAdmin)F.updateDoc(F.doc(db,'chats',c._id),{hasUnreadAdmin:false}).catch(()=>{});
  }
  $('#back').onclick=()=>history.state?.d?history.back():closeDetail();
  const ta=$('#ct'),grow=()=>{ta.style.height='';ta.style.height=Math.min(ta.scrollHeight,140)+'px'};ta.value=draft;grow();
  ta.oninput=grow;ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#cf').requestSubmit()}};
- document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{ta.value=b.textContent;grow();ta.focus()});
+ document.querySelectorAll('.quick button:not([data-ql])').forEach(b=>b.onclick=()=>{ta.value=b.textContent;grow();ta.focus()});
+ document.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{qLang[sel.id]=b.dataset.ql;renderDetail(false)});
  $('#cf').onsubmit=async e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;const btn=$('#cf button');btn.disabled=true;
   const msg={from:'admin',text:v,timestamp:new Date().toISOString(),author:'WebBuilder'};
   ta.value='';grow(); // clear first: the live refresh re-draws this box with whatever is in it
