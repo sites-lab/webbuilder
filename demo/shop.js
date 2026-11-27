@@ -13,7 +13,7 @@ const D=window.I18N=window.I18N||{};D.ro=Object.assign({"Кошик":"Coș","В�
 "Дякуємо! Замовлення прийнято.":"Thank you! Order received.","Це демо: оплата не проводиться.":"This is a demo: no payment is taken.","Закрити":"Close","Мої замовлення":"My orders",
 "Вітаю! Чим можу допомогти?":"Hi! How can I help you?","Дякуємо за повідомлення! Менеджер відповість за кілька хвилин.":"Thanks for your message! A manager will reply in a few minutes.",
 "Всі":"All","Привіт,":"Hi,","Увійдіть, щоб оформити замовлення":"Log in to place your order","Оплата карткою":"Pay by card","Доставка Новою поштою":"Delivery by Nova Poshta"},D.en);
-const P=window.PRODUCTS||[],$=s=>document.querySelector(s),T=s=>window.tr?window.tr(s):s,money=n=>T(n.toLocaleString('uk-UA').replace(/\s/g,' ')+' грн');
+const P=window.PRODUCTS||[],$=s=>document.querySelector(s),T=s=>window.tr?window.tr(s):s,cv=n=>window.cvt?window.cvt(n):n,show=n=>window.fmtMoney?window.fmtMoney(n):n+' грн',money=n=>show(cv(n));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const KEY='demo-'+location.pathname.split('/').pop();
 let cart=get(KEY+'-cart',{}),user=get(KEY+'-user',null),chat=get(KEY+'-chat',[]),filter='Всі';
@@ -84,7 +84,7 @@ document.body.insertAdjacentHTML('beforeend',`<div data-raw><div class="sh-ov" i
 const icons=$('#shIcons');icons&&icons.setAttribute('data-raw','');
 const toast=m=>{const t=$('#shToast');t.textContent=T(m);t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
 const save=()=>{put(KEY+'-cart',cart);put(KEY+'-user',user);put(KEY+'-chat',chat)};
-const count=()=>Object.values(cart).reduce((a,b)=>a+b,0),total=()=>Object.entries(cart).reduce((a,[id,q])=>a+(P.find(p=>p.id==id)?.price||0)*q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0),total=()=>Math.round(Object.entries(cart).reduce((a,[id,q])=>a+cv(P.find(p=>p.id==id)?.price||0)*q,0)*100)/100; // in the shown currency
 const open=el=>{$('#shOv').classList.add('on');el.classList.add('on')},close=()=>document.querySelectorAll('.sh-ov,.sh-drawer,.sh-modal').forEach(e=>e.classList.remove('on'));
 $('#shOv').onclick=close;addEventListener('keydown',e=>e.key=='Escape'&&close());
 function renderIcons(){if(!icons)return;icons.innerHTML=`<button class="sh-ic" id="shU" aria-label="${T(user?'Вийти':'Увійти')}" title="${user?T('Привіт,')+' '+user.name:T('Увійти')}">${I.user}</button><button class="sh-ic" id="shC" aria-label="${T('Кошик')}">${I.cart}${count()?`<b>${count()}</b>`:''}</button>`;
@@ -96,15 +96,15 @@ function renderGrid(){const g=$('#shGrid');if(!g)return;g.setAttribute('data-raw
  g.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();renderIcons();toast('Додано');b.textContent=T('Додано');setTimeout(()=>b.textContent=T('Додати'),1200)})}
 function renderCart(){const c=$('#shCart'),ids=Object.keys(cart);
  c.innerHTML=`<div class="sh-head">${T('Кошик')}<button class="sh-x" aria-label="${T('Закрити')}">×</button></div><div class="sh-items">${ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);return p?`<div class="sh-it"><img src="${p.img}" alt=""><div>${T(p.name)}<small>${money(p.price)}</small></div><div class="sh-q"><button data-d="${id}" aria-label="-1">−</button>${cart[id]}<button data-i="${id}" aria-label="+1">+</button></div></div>`:''}).join(''):`<div class="sh-empty">${T('Ваш кошик порожній')}</div>`}</div>
- ${ids.length?`<div class="sh-foot"><div class="sh-tot"><span>${T('Разом')}</span><span>${money(total())}</span></div><button class="sh-btn" id="shGo">${T('Оформити замовлення')}</button></div>`:''}`;
+ ${ids.length?`<div class="sh-foot"><div class="sh-tot"><span>${T('Разом')}</span><span>${show(total())}</span></div><button class="sh-btn" id="shGo">${T('Оформити замовлення')}</button></div>`:''}`;
  c.querySelector('.sh-x').onclick=close;
  c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cart[b.dataset.i]++;save();renderCart();renderIcons()});
  c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(--cart[b.dataset.d]<1)delete cart[b.dataset.d];save();renderCart();renderIcons()});
  const go=$('#shGo');go&&(go.onclick=()=>{if(!user){close();renderAuth('in',T('Увійдіть, щоб оформити замовлення'));open($('#shAuth'));return}
-  user.orders=[{n:Date.now().toString().slice(-6),sum:total(),items:count()},...(user.orders||[])];cart={};save();renderIcons();close();renderAuth('done');open($('#shAuth'))})}
+  user.orders=[{n:Date.now().toString().slice(-6),txt:show(total()),items:count()},...(user.orders||[])];cart={};save();renderIcons();close();renderAuth('done');open($('#shAuth'))})}
 function renderAuth(mode,note){const m=$('#shAuth');
  if(mode=='done'){m.innerHTML=`<h3>${T('Дякуємо! Замовлення прийнято.')}</h3><p style="text-align:left;margin:0 0 16px">${T('Це демо: оплата не проводиться.')}</p><button class="sh-btn" style="width:100%">${T('Закрити')}</button>`;m.querySelector('button').onclick=close;return}
- if(mode=='me'){m.innerHTML=`<h3>${T('Привіт,')} ${user.name}</h3><b>${T('Мої замовлення')}</b><div style="margin:8px 0 16px;color:var(--muted);font-size:14px">${(user.orders||[]).map(o=>`#${o.n} · ${o.items} × · ${money(o.sum)}`).join('<br>')||'—'}</div><button class="sh-btn ghost" style="width:100%">${T('Вийти')}</button>`;
+ if(mode=='me'){m.innerHTML=`<h3>${T('Привіт,')} ${user.name}</h3><b>${T('Мої замовлення')}</b><div style="margin:8px 0 16px;color:var(--muted);font-size:14px">${(user.orders||[]).map(o=>`#${o.n} · ${o.items} × · ${o.txt||''}`).join('<br>')||'—'}</div><button class="sh-btn ghost" style="width:100%">${T('Вийти')}</button>`;
   m.querySelector('button').onclick=()=>{user=null;save();renderIcons();close()};return}
  const up=mode=='up';
  m.innerHTML=`<h3>${T(up?'Реєстрація':'Увійти')}</h3>${note?`<p style="margin:0 0 12px;text-align:left">${note}</p>`:''}<form>${up?`<input name="n" placeholder="${T("Ім'я")}" required autocomplete="name">`:''}<input name="e" type="email" placeholder="Email" required autocomplete="email"><input name="p" type="password" placeholder="${T('Пароль')}" required minlength="4" autocomplete="${up?'new':'current'}-password"><button class="sh-btn">${T(up?'Створити акаунт':'Увійти')}</button></form><p>${T(up?'Вже є акаунт?':'Немає акаунта?')} <a>${T(up?'Увійти':'Реєстрація')}</a></p>`;
