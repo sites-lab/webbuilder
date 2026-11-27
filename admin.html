@@ -149,8 +149,8 @@ const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),im
 const app=initializeApp(FIREBASE_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app);
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLAN={basic:'Start',standard:'Business',premium:'Shop',video:'Video ads'};
-const STATUS={pending:'New',accepted:'Accepted',in_progress:'In work',completed:'Live',paid:'Paid',declined:'Declined',cancelled:'Cancelled'};
-const SEG=['pending','accepted','in_progress','completed','paid','declined'];
+const STATUS={pending:'Received',accepted:'Confirmed',in_progress:'In work',completed:'Live',paid:'Confirmed',declined:'Declined',cancelled:'Cancelled'};
+const SEG=['pending','accepted','in_progress','completed'];
 // quick replies in the customer's language
 const QUICK={
  en:['Hi! How can we help you?','Thanks for your order! We will call you today.','Could you send us your logo and a few photos?','Here is the first version of your site: ','Your website is live! 🎉','Payment received, thank you!'],
