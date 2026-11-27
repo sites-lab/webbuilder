@@ -370,7 +370,6 @@ section.chat{padding:0}.chat-err:empty{display:none}
     <div class="toggle rv" role="group"><button data-bill="month" data-t="bl.month"></button><button data-bill="year"><span data-t="bl.year"></span><span class="save" data-t="bl.free"></span></button></div>
     <div class="grid" id="pkgs"></div>
     <div class="extras rv" id="extras"></div>
-    <p class="rate muted" id="rate"></p>
   </div>
 </section>
 
@@ -694,6 +693,8 @@ async function loadRate(){
 }
 
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+// yearly crossed-out = 12 × the crossed monthly price shown on screen; % is computed from the two shown numbers so it always matches
+const wasYear=p=>{const m=isUAH()?uah(p.old&&PROMO_ON()?p.old:p.price):(p.old&&PROMO_ON()?p.old:p.price),w=m*12,n=planShown(p);return `<div class="was"><s>${fmt(w)}</s><span>−${Math.round((1-n/w)*100)}%</span></div>`};
 const planCost=p=>BILL==='year'?p.price*10:p.price;
 const per=()=>BILL==='year'?T[L]['pk.peryear']:T[L]['pk.per'];
 const clean=v=>v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');
@@ -709,13 +710,13 @@ function render(lang){
   document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dm===DM));
   $('#h1').innerHTML=fill(t['hero.title'],{p:money(PKGS[0].price)});
   $('#pkgs').innerHTML=PKGS.map(p=>{const [n,d,days,f]=t.pk[p.id];return `<div class="card pkg${p.hot?' hot':''}">${p.hot?`<span class="badge">${t['pk.hot']}</span>`:''}<h3>${n}</h3><p class="muted">${d}</p>
-    ${BILL==='year'?`<div class="was"><s>${fmt(planShown({...p,price:p.price*1.2}))}</s><span>−17%</span></div>`:p.old&&PROMO_ON()?`<div class="was"><s>${fmt(planShown({...p,price:p.old}))}</s><span>−${Math.round((1-p.price/p.old)*100)}%</span></div>`:''}<div class="price">${fmt(planShown(p))}<small>${per()}</small></div>
+    ${BILL==='year'?wasYear(p):p.old&&PROMO_ON()?`<div class="was"><s>${fmt(planShown({...p,price:p.old}))}</s><span>−${Math.round((1-p.price/p.old)*100)}%</span></div>`:''}<div class="price">${fmt(planShown(p))}<small>${per()}</small></div>
     <p class="muted eq">${BILL==='year'?fill(t['pk.ormonth'],{m:fmt(isUAH()?Math.ceil(uah(p.price)*10/12/50)*50:p.price*10/12)}):fill(t['pk.or'],{y:fmt(isUAH()?uah(p.price)*10:p.price*10)})}</p>
     <p class="muted eq">${t['pk.days']} <b>${days}</b></p>
     <ul class="ticks">${f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p.hot?'btn-main':'btn-line'}" data-order="${p.id}">${t['pk.order']}</button></div>`}).join('');
   const incl=`<b>${t['pk.incl']}</b><ul class="ticks">${t.extras.map(x=>`<li>${x}</li>`).join('')}</ul><p class="muted">${BILL==='year'?'':t['pk.note']}</p>`;
   $('#extras').innerHTML=incl; $('#f-incl').innerHTML=incl;
-  $('#rate').textContent=isUAH()?fill(t.rate,{d:RATE_DATE,r:RATE.toFixed(2)}):'';
+  
   $('#exs').innerHTML=t.ex.map(([n,d],i)=>`<div class="card ex"><div class="ex-top" style="background:${EX_BG[i]}">${EX_ICON[i]}</div><h3>${n}</h3><p class="muted" style="flex:1;margin:8px 0 16px">${d}</p><button class="exb" type="button" data-ex="${i}">${t['ex.view']}</button></div>`).join(''); if(exd.open)openEx(EXI);
   $('#steps').innerHTML=t.pr.map(([n,d],i)=>`<div class="card"><div class="num">${i+1}</div><h3>${n}</h3><p class="muted">${d}</p></div>`).join('');
   for(const id of ['#pkgs','#exs']){const g=$(id),h=g.children[1];if(h&&g.scrollWidth>g.clientWidth)g.scrollLeft+=h.getBoundingClientRect().left-g.getBoundingClientRect().left-(g.clientWidth-h.offsetWidth)/2} // phone: start on the 2nd card

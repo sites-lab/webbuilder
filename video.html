@@ -206,7 +206,9 @@ try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pr
 if(!T[L])L=/^ro/.test(navigator.language)?'ro':/^(uk|ru)/.test(navigator.language)?'uk':'en';
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-function total(){const p=PRICE[L];$('#q').value=Q;$('#tot').textContent=p.f(p.n*Q)}
+// 10+ videos: 20% off (10 = 4000 грн / €80 / 400 lei)
+const sum=q=>PRICE[L].n*q*(q>=10?.8:1);
+function total(){const p=PRICE[L];$('#q').value=Q;$('#tot').textContent=p.f(sum(Q))}
 function render(){const t=T[L],p=PRICE[L];document.documentElement.lang=L;try{localStorage.setItem('preferred-language',L)}catch(e){}
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
@@ -237,7 +239,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();const t=T[L],p=PRICE[L],name=$('#f
  if(!name||!phone){$('#err').textContent=t.req;return}if(email&&!$('#f-email').checkValidity()){$('#err').textContent=t.req;return}
  const plats=[...document.querySelectorAll('#plats input:checked')].map(i=>i.value),btn=$('#send');btn.disabled=true;btn.textContent=t.sending;$('#err').textContent='';
  const order={order_id:'WV-'+Date.now(),customer_name:name,customer_phone:phone,customer_email:email,service_type:'video',quantity:Q,platforms:plats,
-  unit_price_local:p.n,currency_local:{en:'EUR',ro:'RON',uk:'UAH'}[L],total_local:p.f(p.n*Q),total_price:10*Q,currency:'EUR',additional_notes:$('#f-about').value.trim(),language:L};
+  unit_price_local:p.n,currency_local:{en:'EUR',ro:'RON',uk:'UAH'}[L],total_local:p.f(sum(Q)),total_price:10*Q*(Q>=10?.8:1),currency:'EUR',additional_notes:$('#f-about').value.trim(),language:L};
  try{const {db,fs,auth}=await fb();if(auth.currentUser)order.user_uid=auth.currentUser.uid;
   await fs.addDoc(fs.collection(db,'orders'),{...order,timestamp:fs.serverTimestamp(),status:'pending'});
   const h=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),dg=phone.replace(/\D/g,'');
