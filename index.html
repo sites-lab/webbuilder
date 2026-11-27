@@ -718,9 +718,12 @@ function notifyTelegram(o,shown){
 
 // Firebase loads only when needed (form opened or sent), so the page stays fast
 let FB=null;
-function fb(){return FB||(FB=(async()=>{const base='https://www.gstatic.com/firebasejs/10.7.1/';
+function fb(){return FB||(FB=(async()=>{
+  // firebase-config.js is deferred: wait for it if something (e.g. a #chat link) needs Firebase early
+  if(typeof FIREBASE_CONFIG==='undefined')await new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r,{once:true}):r());
+  const base='https://www.gstatic.com/firebasejs/10.7.1/';
   const [app,fs,au]=await Promise.all(['firebase-app.js','firebase-firestore.js','firebase-auth.js'].map(f=>import(base+f)));
-  const a=app.initializeApp(FIREBASE_CONFIG);const auth=au.getAuth(a);await auth.authStateReady();return {fs,au,db:fs.getFirestore(a),auth}})())}
+  const a=app.initializeApp(FIREBASE_CONFIG);const auth=au.getAuth(a);await auth.authStateReady();return {fs,au,db:fs.getFirestore(a),auth}})().catch(e=>{FB=null;throw e}))} // a failed load is retried next time
 // Signed-in customers don't need a password field; their order joins their account
 async function showSignedIn(){const {auth}=await fb(),u=auth.currentUser;$('#f-passwrap').hidden=!!u;$('#f-signed').hidden=!u;
   if(u){$('#f-signed').textContent=fill(T[L]['ac.signed'],{e:u.email});const f=$('#orderForm');if(!f.customer_email.value)f.customer_email.value=u.email}}
