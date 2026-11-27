@@ -151,7 +151,7 @@ h1 em,h2 em{font-style:italic;background:linear-gradient(90deg,var(--rose),#b06b
 <header><div class="wrap nav">
  <a href="#" class="logo serif">Lumi<i>è</i>re</a>
  <nav class="links"><a href="#services">Послуги</a><a href="#gallery">Роботи</a><a href="#team">Майстри</a><a href="#reviews">Відгуки</a><a href="#contact">Контакти</a></nav>
- <div class="right"><div class="lang"><button data-l="uk">UA</button><button data-l="en">EN</button></div><a href="#book" class="btn">Записатися</a></div>
+ <div class="right"><a href="#book" class="btn">Записатися</a></div>
 </div></header>
 
 <main class="wrap">
@@ -253,11 +253,11 @@ h1 em,h2 em{font-style:italic;background:linear-gradient(90deg,var(--rose),#b06b
 </section>
 </main>
 
-<footer><div class="wrap">© Salon Lumière · Демо-сайт тарифу Business від <a href="../?lang=uk">WebBuilder</a></div></footer>
+<footer><div class="wrap">© Salon Lumière · Демо-сайт тарифу Business від <a href="../">WebBuilder</a></div></footer>
 <a class="wa" href="https://wa.me/40729552767" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script>
-const EN={"Послуги":"Services","Роботи":"Work","Майстри":"Team","Відгуки":"Reviews","Контакти":"Contact","Записатися":"Book now",
+window.I18N={};I18N.en={"Послуги":"Services","Роботи":"Work","Майстри":"Team","Відгуки":"Reviews","Контакти":"Contact","Записатися":"Book now",
 "Салон краси · Київ":"Beauty salon · Kyiv","Ваш час для":"Time for","себе":"yourself",
 "Стрижки, фарбування, манікюр і догляд за шкірою. Досвідчені майстри, преміальна косметика і затишна атмосфера.":"Haircuts, colouring, nails and skin care. Experienced stylists, premium products and a cosy atmosphere.",
 "Записатися онлайн":"Book online","Ціни":"Prices","років досвіду":"years of experience","клієнтів":"clients","у Google":"on Google","· 320 відгуків":"· 320 reviews",
@@ -277,23 +277,33 @@ const EN={"Послуги":"Services","Роботи":"Work","Майстри":"Te
 "Ваше ім'я":"Your name","Телефон":"Phone","Надіслати заявку":"Send request","Чекаємо на вас":"We're waiting for you","Адреса":"Address","вул. Хрещатик, 1, Київ":"1 Khreshchatyk St, Kyiv",
 "Графік":"Opening hours","Пн–Сб 9:00–20:00 · Нд 10:00–18:00":"Mon–Sat 9:00–20:00 · Sun 10:00–18:00",
 "© Salon Lumière · Демо-сайт тарифу Business від":"© Salon Lumière · Business plan demo by","Інтер'єр салону":"Salon interior","Салон":"Salon","Догляд":"Care","Карта":"Map"};
-const ORIG=new Map();let LANG='uk';
-const tr=v=>EN[v.trim()]?v.replace(v.trim(),EN[v.trim()]):v.replace(/від ([\d ]+) грн/,'from $1 UAH').replace(/([\d]) грн/,'$1 UAH');
-function setLang(l){LANG=l;document.documentElement.lang=l;
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
- while(n=w.nextNode()){if(!n.data.trim()||n.parentNode.closest('script,style,svg'))continue;if(!ORIG.has(n))ORIG.set(n,n.data);n.data=l=='en'?tr(ORIG.get(n)):ORIG.get(n)}
- document.querySelectorAll('[placeholder],[alt],iframe[title]').forEach(e=>{const a=e.hasAttribute('placeholder')?'placeholder':e.hasAttribute('alt')?'alt':'title';e.dataset.o??=e.getAttribute(a);e.setAttribute(a,l=='en'?tr(e.dataset.o):e.dataset.o)});
- document.title=l=='en'?'Salon Lumière — beauty salon':'Salon Lumière — салон краси';
- document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
- try{localStorage.setItem('demo-lang',l)}catch(e){}}
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-let q=new URLSearchParams(location.search).get('lang'),st;try{st=localStorage.getItem('demo-lang')}catch(e){}
-setLang(q=='en'||q=='uk'?q:st||(/^(uk|ru)/.test(navigator.language)?'uk':'en'));
+I18N.ro={"Послуги":"Servicii","Роботи":"Lucrări","Майстри":"Echipa","Відгуки":"Recenzii","Контакти":"Contact","Записатися":"Programează-te",
+"Салон краси · Київ":"Salon de înfrumusețare · Kiev","Ваш час для":"Timp pentru","себе":"tine",
+"Стрижки, фарбування, манікюр і догляд за шкірою. Досвідчені майстри, преміальна косметика і затишна атмосфера.":"Tunsori, vopsit, manichiură și îngrijirea tenului. Specialiști cu experiență, produse premium și o atmosferă primitoare.",
+"Записатися онлайн":"Programare online","Ціни":"Prețuri","років досвіду":"ani de experiență","клієнтів":"clienți","у Google":"pe Google","· 320 відгуків":"· 320 de recenzii",
+"Стрижки":"Tunsori","Фарбування":"Vopsit","Манікюр":"Manichiură","Педикюр":"Pedichiură","Брови та вії":"Sprâncene și gene","Догляд за шкірою":"Îngrijirea tenului",
+"Преміальна косметика":"Produse premium","Стерильність":"Sterilizare","Інструменти з автоклаву":"Instrumente sterilizate în autoclavă","Без черг":"Fără așteptare","Приймаємо точно вчасно":"Te primim exact la oră","Запис 24/7":"Programări 24/7","Онлайн за хвилину":"Online într-un minut",
+"Послуги та ціни":"Servicii și prețuri","Все для вашої":"Totul pentru","краси":"frumusețea ta",
+"Прозорі ціни без сюрпризів. Остаточну вартість майстер назве до початку процедури.":"Prețuri clare, fără surprize. Specialistul îți spune prețul final înainte să înceapă.",
+"Волосся":"Păr","Жіноча стрижка":"Tuns damă","Укладка":"Coafat","Чоловіча стрижка":"Tuns bărbați","Нігті":"Unghii","Манікюр з покриттям":"Manichiură semipermanentă","Нарощування":"Extensii","Дизайн":"Design unghii",
+"Обличчя":"Ten","Чистка обличчя":"Curățare facială","Брови: корекція":"Pensat sprâncene","Ламінування вій":"Laminare gene","Макіяж":"Machiaj",
+"Наші роботи":"Lucrările noastre","Галерея":"Galeria","робіт":"lucrărilor","Перший візит":"Prima vizită","Знижка 20% для нових клієнтів":"20% reducere pentru clienții noi","Отримати знижку":"Ia reducerea",
+"Команда":"Echipa","Наші":"Specialiștii","майстри":"noștri","Олена":"Olena","Марія":"Maria","Ірина":"Irina",
+"Стиліст-колорист · 10 років":"Stilist colorist · 10 ani","Майстер манікюру · 6 років":"Manichiuristă · 6 ani","Косметолог · 8 років":"Cosmeticiană · 8 ani",
+"Що кажуть клієнти":"Ce spun clientele","«Найкраще фарбування в моєму житті. Олена — чарівниця!»":"„Cel mai frumos vopsit din viața mea. Olena face minuni!”",
+"«Манікюр тримається три тижні. Дуже затишно і чисто.»":"„Manichiura ține trei săptămâni. Foarte primitor și curat.”","«Записалася онлайн за хвилину, прийняли вчасно. Рекомендую.»":"„M-am programat online într-un minut și m-au primit la timp. Recomand.”",
+"Анна К.":"Anna K.","Юлія М.":"Iulia M.","Софія Л.":"Sofia L.",
+"Онлайн-запис":"Programare online","Запишіться за хвилину":"Programează-te într-un minut","Залиште заявку, і ми підтвердимо час у WhatsApp протягом 15 хвилин.":"Lasă o cerere și îți confirmăm ora pe WhatsApp în 15 minute.",
+"Ваше ім'я":"Numele tău","Телефон":"Telefon","Надіслати заявку":"Trimite cererea","Чекаємо на вас":"Te așteptăm","Адреса":"Adresă","вул. Хрещатик, 1, Київ":"Str. Hreșciatîk 1, Kiev",
+"Графік":"Program","Пн–Сб 9:00–20:00 · Нд 10:00–18:00":"Lun–Sâm 9:00–20:00 · Dum 10:00–18:00",
+"© Salon Lumière · Демо-сайт тарифу Business від":"© Salon Lumière · Site demo pentru pachetul Business de la","Інтер'єр салону":"Interiorul salonului","Салон":"Salon","Догляд":"Îngrijire","Карта":"Hartă"};
+window.TITLES={ro:'Salon Lumière — salon de înfrumusețare',en:'Salon Lumière — beauty salon',uk:'Salon Lumière — салон краси'};
 // demo: booking goes to WebBuilder's WhatsApp; a real client's site uses their number
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
- open('https://wa.me/40729552767?text='+encodeURIComponent(`${LANG=='en'?'Booking':'Запис'}: ${f.n.value}, ${f.p.value}, ${f.s.value}, ${f.d.value}`))};
+ open('https://wa.me/40729552767?text='+encodeURIComponent(`${{en:'Booking',ro:'Programare'}[window.LANG]||'Запис'}: ${f.n.value}, ${f.p.value}, ${f.s.value}, ${f.d.value}`))};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

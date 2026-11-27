@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мак і Шавлія — квіткова крамниця</title>
+<meta name="description" content="Демо-магазин тарифу Shop від WebBuilder: квіткова крамниця з кошиком, акаунтом і чатом.">
+<link rel="icon" href="../rocket.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f4ee;--ink:#23302a;--muted:#6f7a72;--card:#fffdf8;--accent:#3f6b52;--accent-ink:#fff;--line:#e3e0d5;--r:20px;--peach:#f3c9b1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:16px/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.bar{background:var(--accent);color:#fff;text-align:center;font-size:13px;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px;gap:10px}
+.logo{font-size:26px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:28px;height:28px;color:var(--accent)}
+.links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.right{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--card)}
+.lang button{border:0;background:none;font:600 12px system-ui;padding:6px 9px;border-radius:99px;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 0 30px}
+.hero h1{font-size:clamp(46px,7vw,88px);line-height:1;letter-spacing:-.01em}
+.hero h1 i{color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:420px;margin:20px 0 28px}
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:520px}
+.arch div{overflow:hidden;background:var(--peach)}
+.arch div:first-child{border-radius:999px 999px 24px 24px}
+.arch div:last-child{border-radius:24px 24px 999px 999px;margin-top:70px}
+.chips{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--muted)}
+.chips span{display:flex;align-items:center;gap:8px}
+.chips svg{width:20px;height:20px;color:var(--accent)}
+section{padding:70px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:clamp(36px,5vw,56px);line-height:1.05}
+h2 i{color:var(--accent)}
+.sh-card{border-radius:var(--r)}
+.sh-card .im{aspect-ratio:4/5;border-radius:calc(var(--r) - 6px);margin:8px 8px 0}
+.sh-btn{border-radius:99px!important}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.feat svg{width:36px;height:36px;color:var(--accent);margin-bottom:12px}
+.feat b{font-size:18px;display:block;margin-bottom:4px}
+.feat span{color:var(--muted);font-size:15px}
+.sub{background:var(--accent);color:#fff;border-radius:32px;padding:50px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.sub svg.leaf{position:absolute;right:-40px;bottom:-40px;width:260px;height:260px;opacity:.12}
+.sub p{opacity:.8}
+.sub .pr{font-size:44px;margin-top:8px}
+.sub .sh-btn{background:#fff;color:var(--accent);padding:15px 26px}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:60px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--accent)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+@media (max-width:860px){
+ .links{display:none}.logo{font-size:21px}.logo svg{display:none}
+ .hero{grid-template-columns:1fr;padding-top:30px}
+ .arch{height:380px}
+ .feat{grid-template-columns:1fr}
+ .sub{grid-template-columns:1fr;padding:30px 22px}
+ .sh-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .sh-card .bd{padding:10px 12px 12px!important}
+ .sh-card .row{flex-direction:column;align-items:stretch!important;gap:8px}
+ section{padding:50px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="2.5"/><path d="M12 6.5C12 3 15 3 15 5.5S12 9 12 9M12 6.5C12 3 9 3 9 5.5S12 9 12 9M14.5 9C18 9 18 12 15.5 12S12 9 12 9M9.5 9C6 9 6 12 8.5 12S12 9 12 9M12 11.5V21M12 17c-2-2-5-2-5-2s1 3 5 3"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3S8 2 5 10c-2 5 1 9 1 9s2-6 8-9c-5 4-6 8-6 8s9 1 11-7c1-4 1-8 1-8z"/></symbol>
+</svg>
+<div class="bar">Безкоштовна доставка по Києву від 1 500 грн · Привеземо за 2 години</div>
+<header><div class="wrap nav">
+ <a href="#" class="logo serif"><svg><use href="#i-flower"/></svg>Мак і Шавлія</a>
+ <nav class="links"><a href="#shop">Букети</a><a href="#sub">Підписка</a><a href="#why">Доставка</a></nav>
+ <div class="right"><div class="sh-icons" id="shIcons"></div></div>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+ <div class="rv">
+  <h1 class="serif">Квіти, що <i>говорять</i> за вас</h1>
+  <p>Сезонні букети від флористів, зібрані в день доставки. Обирайте онлайн, оплачуйте карткою, а ми привеземо.</p>
+  <a href="#shop" class="sh-btn">Обрати букет</a>
+  <div class="chips"><span><svg><use href="#i-truck"/></svg>Доставка 2 год</span><span><svg><use href="#i-card"/></svg>Оплата карткою</span><span><svg><use href="#i-gift"/></svg>Листівка безкоштовно</span></div>
+ </div>
+ <div class="arch rv">
+  <div><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?w=600&q=70&auto=format&fit=crop" alt="Букет" onerror="this.remove()"></div>
+  <div><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=70&auto=format&fit=crop" alt="Флорист" onerror="this.remove()"></div>
+ </div>
+</div>
+
+<section id="shop">
+ <div class="sh rv"><h2 class="serif">Наші <i>букети</i></h2></div>
+ <div class="sh-filters rv" id="shFilters"></div>
+ <div class="sh-grid" id="shGrid"></div>
+</section>
+
+<section id="why">
+ <div class="feat">
+  <div class="rv"><svg><use href="#i-truck"/></svg><b>Доставка за 2 години</b><span>По всьому Києву, щодня з 8:00 до 22:00.</span></div>
+  <div class="rv"><svg><use href="#i-flower"/></svg><b>Свіжість 7 днів</b><span>Або замінимо букет безкоштовно.</span></div>
+  <div class="rv"><svg><use href="#i-gift"/></svg><b>Фото перед доставкою</b><span>Надішлемо фото букета в чат.</span></div>
+ </div>
+</section>
+
+<section id="sub">
+ <div class="sub rv">
+  <svg class="leaf"><use href="#i-leaf"/></svg>
+  <div><h2 class="serif">Квіти щотижня</h2><p>Свіжий сезонний букет кожної п'ятниці. Скасувати можна будь-коли в особистому кабінеті.</p></div>
+  <div><div class="serif pr">890 грн / тиждень</div><br><a href="#shop" class="sh-btn">Оформити підписку</a></div>
+ </div>
+</section>
+</div>
+
+<footer><div class="wrap"><span>© Мак і Шавлія · Київ</span><span>Демо-магазин тарифу Shop від <a href="../">WebBuilder</a></span></div></footer>
+
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=600&q=70&auto=format&fit=crop`;
+window.PRODUCTS=[
+ {id:'p1',name:'Ніжність',cat:'Букети',price:1250,img:U('1563241527-3004b7be0ffd')},
+ {id:'p2',name:'Півонії',cat:'Букети',price:1890,img:U('1588701177361-c42359b29f68')},
+ {id:'p3',name:'Польові квіти',cat:'Букети',price:950,img:U('1490750967868-88aa4486c946')},
+ {id:'p4',name:'Червоні троянди',cat:'Троянди',price:2100,img:U('1455659817273-f96807779a8a')},
+ {id:'p5',name:'Білі троянди',cat:'Троянди',price:1990,img:U('1494972308805-463bc619d34e')},
+ {id:'p6',name:'Тюльпани',cat:'Букети',price:780,img:U('1520763185298-1b434c919102')},
+ {id:'p7',name:'Квіти в коробці',cat:'Композиції',price:1650,img:U('1561181286-d3fee7d55364')},
+ {id:'p8',name:'Сукулент у горщику',cat:'Рослини',price:450,img:U('1459411552884-841db9b3cc2a')}];
+window.I18N={};I18N.en={"Безкоштовна доставка по Києву від 1 500 грн · Привеземо за 2 години":"Free delivery in Kyiv over 1,500 UAH · Delivered in 2 hours","Мак і Шавлія":"Poppy & Sage",
+"Букети":"Bouquets","Підписка":"Subscription","Доставка":"Delivery","Квіти, що":"Flowers that","говорять":"speak","за вас":"for you",
+"Сезонні букети від флористів, зібрані в день доставки. Обирайте онлайн, оплачуйте карткою, а ми привеземо.":"Seasonal bouquets made by florists on the day of delivery. Choose online, pay by card, and we'll bring them.",
+"Обрати букет":"Choose a bouquet","Доставка 2 год":"2-hour delivery","Оплата карткою":"Pay by card","Листівка безкоштовно":"Free card","Букет":"Bouquet","Флорист":"Florist",
+"Наші":"Our","букети":"bouquets","Доставка за 2 години":"Delivery in 2 hours","По всьому Києву, щодня з 8:00 до 22:00.":"All over Kyiv, daily from 8:00 to 22:00.",
+"Свіжість 7 днів":"Fresh for 7 days","Або замінимо букет безкоштовно.":"Or we replace the bouquet for free.","Фото перед доставкою":"Photo before delivery","Надішлемо фото букета в чат.":"We send a photo of your bouquet in the chat.",
+"Квіти щотижня":"Flowers every week","Свіжий сезонний букет кожної п'ятниці. Скасувати можна будь-коли в особистому кабінеті.":"A fresh seasonal bouquet every Friday. Cancel anytime in your account.",
+"890 грн / тиждень":"890 UAH / week","Оформити підписку":"Subscribe","© Мак і Шавлія · Київ":"© Poppy & Sage · Kyiv","Демо-магазин тарифу Shop від":"Shop plan demo by",
+"Ніжність":"Tenderness","Півонії":"Peonies","Польові квіти":"Wildflowers","Червоні троянди":"Red roses","Білі троянди":"White roses","Тюльпани":"Tulips","Квіти в коробці":"Flower box","Сукулент у горщику":"Potted succulent",
+"Троянди":"Roses","Композиції":"Arrangements","Рослини":"Plants"};
+I18N.ro={"Безкоштовна доставка по Києву від 1 500 грн · Привеземо за 2 години": "Livrare gratuită în Kiev peste 1.500 UAH · Livrăm în 2 ore", "Мак і Шавлія": "Mac și Salvie", "Букети": "Buchete", "Підписка": "Abonament", "Доставка": "Livrare", "Квіти, що": "Flori care", "говорять": "vorbesc", "за вас": "pentru tine", "Сезонні букети від флористів, зібрані в день доставки. Обирайте онлайн, оплачуйте карткою, а ми привеземо.": "Buchete de sezon, făcute de floriști în ziua livrării. Alegi online, plătești cu cardul, iar noi le aducem.", "Обрати букет": "Alege un buchet", "Доставка 2 год": "Livrare în 2 ore", "Оплата карткою": "Plată cu cardul", "Листівка безкоштовно": "Felicitare gratuită", "Букет": "Buchet", "Флорист": "Florist", "Наші": "Buchetele", "букети": "noastre", "Доставка за 2 години": "Livrare în 2 ore", "По всьому Києву, щодня з 8:00 до 22:00.": "În tot Kievul, zilnic între 8:00 și 22:00.", "Свіжість 7 днів": "Proaspete 7 zile", "Або замінимо букет безкоштовно.": "Altfel înlocuim buchetul gratuit.", "Фото перед доставкою": "Poză înainte de livrare", "Надішлемо фото букета в чат.": "Îți trimitem o poză cu buchetul în chat.", "Квіти щотижня": "Flori în fiecare săptămână", "Свіжий сезонний букет кожної п'ятниці. Скасувати можна будь-коли в особистому кабінеті.": "Un buchet proaspăt de sezon în fiecare vineri. Poți anula oricând din contul tău.", "890 грн / тиждень": "890 UAH / săptămână", "Оформити підписку": "Abonează-te", "© Мак і Шавлія · Київ": "© Mac și Salvie · Kiev", "Демо-магазин тарифу Shop від": "Magazin demo pentru pachetul Magazin de la", "Ніжність": "Tandrețe", "Півонії": "Bujori", "Польові квіти": "Flori de câmp", "Червоні троянди": "Trandafiri roșii", "Білі троянди": "Trandafiri albi", "Тюльпани": "Lalele", "Квіти в коробці": "Flori în cutie", "Сукулент у горщику": "Suculentă în ghiveci", "Троянди": "Trandafiri", "Композиції": "Aranjamente", "Рослини": "Plante"};
+window.TITLES={ro:"Mac și Salvie — florărie",uk:'Мак і Шавлія — квіткова крамниця',en:'Poppy & Sage — flower shop'};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script src="shop.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

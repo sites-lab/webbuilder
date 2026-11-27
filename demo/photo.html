@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дарина Мороз — фотограф</title>
+<meta name="description" content="Демо-сайт тарифу Start від WebBuilder: фотограф Дарина Мороз.">
+<link rel="icon" href="../rocket.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fafaf8;--ink:#0d0d0d;--muted:#8b8b86;--line:#e4e4df}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:15px/1.7 "Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1300px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+header .name{font-weight:700}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;font:inherit;letter-spacing:.14em;color:var(--muted);cursor:pointer;padding:4px 6px}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:16px;align-items:end;min-height:calc(100svh - 80px);padding-bottom:16px}
+h1{font-size:clamp(54px,10vw,150px);line-height:.88;font-weight:300;letter-spacing:-.05em}
+h1 em{font-family:Georgia,serif;font-weight:400}
+.hero p{max-width:320px;color:var(--muted);margin:28px 0}
+.hero .big{height:min(78svh,760px);overflow:hidden;background:#ddd}
+.hero .big img{filter:grayscale(1);transition:filter 1.2s}.hero .big:hover img{filter:none}
+.line{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.line svg{width:16px;height:16px;transition:transform .3s}.line:hover svg{transform:translateX(6px)}
+section{padding:110px 0}
+.lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;gap:16px;margin-bottom:40px}
+.lbl::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.mason{columns:3;column-gap:16px}
+.mason figure{break-inside:avoid;margin-bottom:16px;overflow:hidden;background:#ddd;position:relative}
+.mason img{height:auto;filter:grayscale(1);transition:filter .8s,transform 1.2s}
+.mason figure:hover img{filter:none;transform:scale(1.03)}
+.mason figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.mason figure:hover figcaption{opacity:1}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.pk{padding:34px 28px 34px 0;border-right:1px solid var(--line)}
+.pk+.pk{padding-left:28px}.pk:last-child{border:0}
+.pk h3{font-weight:300;font-size:30px;letter-spacing:-.02em}
+.pk .pr{font-family:Georgia,serif;font-size:40px;margin:14px 0}
+.pk ul{list-style:none;padding:0;color:var(--muted)}
+.pk li{padding:6px 0;border-bottom:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about .ph{aspect-ratio:4/5;overflow:hidden;background:#ddd;max-width:440px}
+.about p{font-size:clamp(20px,2.4vw,28px);line-height:1.45;font-weight:300;letter-spacing:-.01em}
+.contact{text-align:center}
+.contact h2{font-size:clamp(48px,9vw,130px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.contact h2 em{font-family:Georgia,serif}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border:1px solid var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
+.btn:hover,.btn.f{background:var(--ink);color:var(--bg)}
+.btn.f:hover{background:none;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+form{max-width:520px;margin:50px auto 0;display:grid;gap:14px;text-align:left}
+input,textarea{border:0;border-bottom:1px solid var(--ink);background:none;font:inherit;font-size:17px;padding:12px 0;border-radius:0;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--muted)}
+form button{justify-self:start;cursor:pointer;background:none;font-family:inherit}
+footer{padding:30px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+footer a{color:var(--ink)}
+.rv{opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(20px)}.rv.on{opacity:1;transform:none}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .big{height:60svh;order:-1}
+ .mason{columns:2;column-gap:10px}.mason figure{margin-bottom:10px}
+ .packs{grid-template-columns:1fr}.pk,.pk+.pk{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .about{grid-template-columns:1fr;gap:30px}
+ section{padding:70px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+</svg>
+<div class="wrap">
+<header><span class="name">Дарина Мороз</span></header>
+
+<div class="hero">
+ <div class="rv">
+  <h1>Світло,<br><em>емоції,</em><br>історії.</h1>
+  <p>Фотограф у Львові. Весілля, портрети та сімейні зйомки, природні й живі кадри без зайвого позування.</p>
+  <a href="#work" class="line">Портфоліо <svg><use href="#i-arrow"/></svg></a>
+ </div>
+ <div class="big rv"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=70&auto=format&fit=crop" alt="Весільна фотосесія" onerror="this.remove()"></div>
+</div>
+
+<section id="work">
+ <div class="lbl">Вибрані роботи</div>
+ <div class="mason">
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=70&auto=format&fit=crop" alt="Весілля" onerror="this.remove()"><figcaption>Весілля</figcaption></figure>
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=700&q=70&auto=format&fit=crop" alt="Портрет" onerror="this.remove()"><figcaption>Портрет</figcaption></figure>
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700&q=70&auto=format&fit=crop" alt="Сім'я" onerror="this.remove()"><figcaption>Сім'я</figcaption></figure>
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=70&auto=format&fit=crop" alt="Весілля" onerror="this.remove()"><figcaption>Весілля</figcaption></figure>
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=700&q=70&auto=format&fit=crop" alt="Портрет" onerror="this.remove()"><figcaption>Портрет</figcaption></figure>
+  <figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=70&auto=format&fit=crop" alt="Пара" onerror="this.remove()"><figcaption>Пара</figcaption></figure>
+ </div>
+</section>
+
+<section>
+ <div class="lbl">Пакети</div>
+ <div class="packs">
+  <div class="pk rv"><h3>Портрет</h3><div class="pr">3 500 грн</div><ul><li>1 година зйомки</li><li>40 оброблених фото</li><li>Готово за 7 днів</li></ul></div>
+  <div class="pk rv"><h3>Сім'я</h3><div class="pr">5 000 грн</div><ul><li>2 години зйомки</li><li>80 оброблених фото</li><li>Готово за 10 днів</li></ul></div>
+  <div class="pk rv"><h3>Весілля</h3><div class="pr">від 18 000 грн</div><ul><li>Повний день</li><li>500+ фото</li><li>Фотокнига у подарунок</li></ul></div>
+ </div>
+</section>
+
+<section class="about">
+ <div class="ph rv"><img loading="lazy" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=700&q=70&auto=format&fit=crop" alt="Дарина Мороз" onerror="this.remove()"></div>
+ <div class="rv"><div class="lbl">Про мене</div><p>Я знімаю вже 9 років. Найбільше люблю моменти, коли люди забувають про камеру: справжній сміх, погляди, дрібниці, які потім стають найдорожчими.</p></div>
+</section>
+
+<section class="contact" id="contact">
+ <h2 class="rv">Створимо<br><em>разом?</em></h2>
+ <div class="cta rv">
+  <a class="btn f" href="https://wa.me/40729552767"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn" href="https://instagram.com/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+ </div>
+ <form id="f" class="rv">
+  <input name="n" placeholder="Ваше ім'я" required autocomplete="name">
+  <input name="c" placeholder="Телефон або email" required>
+  <textarea name="m" rows="3" placeholder="Яку зйомку плануєте?"></textarea>
+  <button class="btn">Надіслати <svg><use href="#i-arrow"/></svg></button>
+ </form>
+</section>
+
+<footer><span>© Дарина Мороз · Львів</span><span>Демо-сайт тарифу Start від <a href="../">WebBuilder</a></span></footer>
+</div>
+<script>
+window.I18N={};I18N.en={"Дарина Мороз":"Daryna Moroz","Світло,":"Light,","емоції,":"emotion,","історії.":"stories.",
+"Фотограф у Львові. Весілля, портрети та сімейні зйомки, природні й живі кадри без зайвого позування.":"Photographer in Lviv. Weddings, portraits and family shoots: natural, living moments without stiff posing.",
+"Портфоліо":"Portfolio","Вибрані роботи":"Selected work","Весілля":"Wedding","Портрет":"Portrait","Сім'я":"Family","Пара":"Couple","Пакети":"Packages","Весільна фотосесія":"Wedding photo shoot",
+"1 година зйомки":"1 hour shoot","40 оброблених фото":"40 edited photos","Готово за 7 днів":"Ready in 7 days","2 години зйомки":"2 hour shoot","80 оброблених фото":"80 edited photos","Готово за 10 днів":"Ready in 10 days",
+"Повний день":"Full day","500+ фото":"500+ photos","Фотокнига у подарунок":"Free photo book","Про мене":"About me",
+"Я знімаю вже 9 років. Найбільше люблю моменти, коли люди забувають про камеру: справжній сміх, погляди, дрібниці, які потім стають найдорожчими.":"I've been shooting for 9 years. I love the moments when people forget about the camera: real laughter, glances, small things that later become the most precious.",
+"Створимо":"Shall we","разом?":"create?","Ваше ім'я":"Your name","Телефон або email":"Phone or email","Яку зйомку плануєте?":"What kind of shoot are you planning?","Надіслати":"Send",
+"© Дарина Мороз · Львів":"© Daryna Moroz · Lviv","Демо-сайт тарифу Start від":"Start plan demo by"};
+I18N.ro={"Дарина Мороз": "Daryna Moroz", "Світло,": "Lumină,", "емоції,": "emoții,", "історії.": "povești.", "Фотограф у Львові. Весілля, портрети та сімейні зйомки, природні й живі кадри без зайвого позування.": "Fotograf în Liov. Nunți, portrete și ședințe de familie: cadre naturale, vii, fără poze rigide.", "Портфоліо": "Portofoliu", "Вибрані роботи": "Lucrări alese", "Весілля": "Nuntă", "Портрет": "Portret", "Сім'я": "Familie", "Пара": "Cuplu", "Пакети": "Pachete", "Весільна фотосесія": "Ședință foto de nuntă", "1 година зйомки": "1 oră de fotografiere", "40 оброблених фото": "40 de fotografii editate", "Готово за 7 днів": "Gata în 7 zile", "2 години зйомки": "2 ore de fotografiere", "80 оброблених фото": "80 de fotografii editate", "Готово за 10 днів": "Gata în 10 zile", "Повний день": "O zi întreagă", "500+ фото": "500+ fotografii", "Фотокнига у подарунок": "Album foto cadou", "Про мене": "Despre mine", "Я знімаю вже 9 років. Найбільше люблю моменти, коли люди забувають про камеру: справжній сміх, погляди, дрібниці, які потім стають найдорожчими.": "Fotografiez de 9 ani. Iubesc cel mai mult momentele în care oamenii uită de aparat: râsete adevărate, priviri, detalii care mai târziu devin cele mai prețioase.", "Створимо": "Creăm", "разом?": "împreună?", "Ваше ім'я": "Numele tău", "Телефон або email": "Telefon sau email", "Яку зйомку плануєте?": "Ce fel de ședință plănuiești?", "Надіслати": "Trimite", "© Дарина Мороз · Львів": "© Daryna Moroz · Liov", "Демо-сайт тарифу Start від": "Site demo pentru pachetul Start de la"};
+window.TITLES={ro:"Daryna Moroz — fotograf",uk:'Дарина Мороз — фотограф',en:'Daryna Moroz — photographer'};
+// demo: the message goes to WebBuilder's WhatsApp; a real client's site uses their number
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;open('https://wa.me/40729552767?text='+encodeURIComponent(`${f.n.value} (${f.c.value}): ${f.m.value}`))};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
