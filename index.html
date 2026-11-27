@@ -48,7 +48,10 @@ nav a{text-decoration:none;color:var(--muted);font-weight:550;font-size:.95rem;t
 .langs{display:flex;background:var(--soft);border-radius:99px;padding:3px}
 .langs button{border:0;background:none;border-radius:99px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:.78rem;color:var(--muted);transition:all .25s var(--ease)}
 .langs button[aria-pressed=true]{background:#fff;color:var(--p1);box-shadow:0 2px 8px rgba(79,70,229,.18)}
+.acct{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 6px 16px -6px rgba(99,102,241,.7);transition:transform .2s var(--ease)}
+.acct:hover{transform:translateY(-1px)}
 @media(max-width:800px){nav{display:none}.langs{margin-left:auto}}
+@media(max-width:420px){.acct span{display:none}.acct{padding:9px}}
 
 /* hero */
 .hero{position:relative;padding:72px 0 96px}
@@ -65,9 +68,9 @@ nav a{text-decoration:none;color:var(--muted);font-weight:550;font-size:.95rem;t
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .rocket{width:100%;height:auto;aspect-ratio:1;max-width:340px;justify-self:center;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(99,102,241,.35))}
 @keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--muted);font-size:.92rem}
+.trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:.92rem}
 .trust span{display:inline-flex;align-items:center;gap:6px}.trust span:before{content:"";width:18px;height:18px;border-radius:50%;background:#dcfce7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%2316a34a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-@media(max-width:800px){.hero{padding:36px 0 64px}.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.trust{justify-content:center}.rocket{max-width:170px;grid-row:1}}
+@media(max-width:800px){.trust{grid-template-columns:repeat(2,auto);justify-content:center;text-align:left}.hero{padding:36px 0 64px}.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.trust{justify-content:center}.rocket{max-width:170px;grid-row:1}}
 @media(max-width:480px){.cta .btn{flex:1 1 100%}}
 
 /* cards */
@@ -155,6 +158,8 @@ dialog::backdrop{background:rgba(30,27,75,.45);backdrop-filter:blur(4px);-webkit
 dialog[open]::backdrop{animation:fade .3s ease}@keyframes fade{from{opacity:0}}
 
 .dlg{padding:28px 24px;position:relative}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 2px 0;line-height:1.4}
+#d-acct{margin-top:10px}
 @media(max-width:600px){.dlg{padding:24px 18px}}
 .dlg h3{font-size:1.4rem;margin-bottom:6px}
 label,.lbl{display:block;font-weight:650;font-size:.9rem;margin:16px 0 6px}
@@ -216,6 +221,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
     <div class="langs" role="group" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="ro">RO</button><button data-lang="uk">UA</button>
     </div>
+    <a class="acct" id="acct" href="account.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="ac.btn"></span></a>
   </div>
 </header>
 
@@ -331,6 +337,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
       <input id="f-name" name="customer_name" required maxlength="100" autocomplete="name">
       <label for="f-email">Email</label>
       <input id="f-email" name="customer_email" type="email" required maxlength="120" autocomplete="email" inputmode="email">
+      <div id="f-passwrap">
+        <label for="f-pass" data-t="ac.pass"></label>
+        <input id="f-pass" name="password" type="password" minlength="6" maxlength="64" autocomplete="new-password">
+        <p class="hint" data-t="ac.hint"></p>
+      </div>
+      <p class="hint" id="f-signed" hidden></p>
       <label for="f-phone" data-t="or.phone"></label>
       <input id="f-phone" name="customer_phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel">
 
@@ -363,6 +375,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
       <p class="muted" data-t="dn.bank"></p>
       <div class="box">IBAN: <b>UA473220010000026207373666957</b></div>
       <a class="btn btn-main" style="width:100%" id="d-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" style="width:100%" id="d-acct" href="account.html" data-t="ac.track"></a>
+      <p class="hint" id="d-note"></p>
     </div>
   </div>
 </dialog>
@@ -389,7 +403,7 @@ const T={
 en:{
  'nav.packages':'Prices','nav.examples':'Examples','nav.process':'How it works','nav.faq':'FAQ','nav.contact':'Contact',
  'hero.tag':'No upfront cost · Everything included','hero.title':'Your website from <span class="grad">{p}</span> a month.','hero.sub':'We build it, host it and update it. You just pay one small monthly price.','hero.cta':'See prices','hero.talk':'Write to us',
- trust:['Ready in 3–10 days','Works on every phone','Support on WhatsApp'],
+ trust:['Ready in 3–10 days','Works on every phone','Support on WhatsApp','No setup fee','Domain & SSL included','Changes included'],
  'pk.title':'One simple price. Everything included.','pk.sub':'No setup fee, no hidden costs. Pick a plan and we do the rest.','pk.order':'Choose','pk.per':'/month','pk.peryear':'/year','pk.hot':'Most popular','pk.days':'Ready in',
  'pk.note':'Minimum 12 months, then cancel anytime. No hidden costs.','pk.incl':'Included in every plan',
  'pk.or':'or {y}/year — 2 months free','pk.ormonth':'= {m}/month',
@@ -414,7 +428,7 @@ en:{
       ['How do I pay?','By bank transfer or PayPal.']],
  'ft.about':'Websites for small businesses — built, hosted and looked after by us.','ft.city':'Bucharest, Romania','ft.chat':'Write to us',
  'fab.label':'Contact us',
- 'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','tk.title':'Prefer to talk it through?','tk.sub':'Tell us your ideas in a chat. It is free and you are not committing to anything.','tk.msg':'Hi! I would like a website.','or.send':'Send','or.sending':'Sending…',
+ 'or.title':'Get your website','or.sub':'Takes 1 minute. We call you back within 24 hours.','or.pkg':'Plan','or.name':'Your name','or.phone':'Phone','or.notes':'About your business (optional)','ac.btn':'My account','ac.pass':'Create a password','ac.hint':'We create your account with this email, so you can follow your order and chat with us.','ac.signed':'Signed in as {e}. This order goes to your account.','ac.track':'Track my order','ac.new':'Your account is ready: sign in with your email and the password you chose.','ac.exists':'This email already has an account. Sign in with its password to see this order.','ac.passreq':'Please choose a password (at least 6 characters).','tk.title':'Prefer to talk it through?','tk.sub':'Tell us your ideas in a chat. It is free and you are not committing to anything.','tk.msg':'Hi! I would like a website.','or.send':'Send','or.sending':'Sending…',
  'or.req':'Please fill in your name, a valid email and phone.','or.fail':'Could not send. Please try again or write to us on WhatsApp.',
  'dm.title':'Your domain (website address)','dm.new':'I need a new one','dm.have':'I already have one','dm.ph':'mybusiness.ro','dm.add':'+ Add another domain',
  'dm.checking':'Checking…','dm.inc':'Available — included in your plan','dm.price':'Available — {p}/year','dm.ask':'price on request','dm.taken':'Taken — try another name','dm.unknown':'We will check this one for you','dm.bad':'Write it like: mybusiness.ro','dm.own':'We connect it for free',
@@ -425,7 +439,7 @@ en:{
 ro:{
  'nav.packages':'Prețuri','nav.examples':'Exemple','nav.process':'Cum lucrăm','nav.faq':'Întrebări','nav.contact':'Contact',
  'hero.tag':'Fără cost inițial · Totul inclus','hero.title':'Site-ul tău de la <span class="grad">{p}</span> pe lună.','hero.sub':'Noi îl facem, îl găzduim și îl actualizăm. Tu plătești doar un preț mic lunar.','hero.cta':'Vezi prețurile','hero.talk':'Scrie-ne',
- trust:['Gata în 3–10 zile','Merge pe orice telefon','Suport pe WhatsApp'],
+ trust:['Gata în 3–10 zile','Merge pe orice telefon','Suport pe WhatsApp','Fără taxă de pornire','Domeniu și SSL incluse','Modificări incluse'],
  'pk.title':'Un preț simplu. Totul inclus.','pk.sub':'Fără taxă de pornire, fără costuri ascunse. Alegi un plan, noi facem restul.','pk.order':'Alege','pk.per':'/lună','pk.peryear':'/an','pk.hot':'Cel mai ales','pk.days':'Gata în',
  'pk.note':'Minim 12 luni, apoi anulezi oricând. Fără costuri ascunse.','pk.incl':'Inclus în fiecare plan',
  'pk.or':'sau {y}/an — 2 luni gratis','pk.ormonth':'= {m}/lună',
@@ -450,7 +464,7 @@ ro:{
       ['Cum plătesc?','Prin transfer bancar sau PayPal.']],
  'ft.about':'Site-uri pentru afaceri mici — create, găzduite și îngrijite de noi.','ft.city':'București, România','ft.chat':'Scrie-ne',
  'fab.label':'Contactează-ne',
- 'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','tk.title':'Preferi să discutăm?','tk.sub':'Spune-ne ideile tale pe chat. E gratuit și nu te obligă la nimic.','tk.msg':'Bună! Aș vrea un site.','or.send':'Trimite','or.sending':'Se trimite…',
+ 'or.title':'Obține site-ul tău','or.sub':'Durează un minut. Te sunăm în 24 de ore.','or.pkg':'Plan','or.name':'Numele tău','or.phone':'Telefon','or.notes':'Despre afacerea ta (opțional)','ac.btn':'Contul meu','ac.pass':'Alege o parolă','ac.hint':'Îți creăm contul cu acest email, ca să urmărești comanda și să vorbești cu noi.','ac.signed':'Conectat ca {e}. Comanda intră în contul tău.','ac.track':'Urmărește comanda','ac.new':'Contul tău e gata: intră cu emailul și parola aleasă.','ac.exists':'Acest email are deja un cont. Intră cu parola lui ca să vezi comanda.','ac.passreq':'Alege o parolă (minim 6 caractere).','tk.title':'Preferi să discutăm?','tk.sub':'Spune-ne ideile tale pe chat. E gratuit și nu te obligă la nimic.','tk.msg':'Bună! Aș vrea un site.','or.send':'Trimite','or.sending':'Se trimite…',
  'or.req':'Completează numele, un email valid și telefonul.','or.fail':'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe WhatsApp.',
  'dm.title':'Domeniul tău (adresa site-ului)','dm.new':'Am nevoie de unul nou','dm.have':'Am deja unul','dm.ph':'afacereamea.ro','dm.add':'+ Adaugă încă un domeniu',
  'dm.checking':'Se verifică…','dm.inc':'Disponibil — inclus în plan','dm.price':'Disponibil — {p}/an','dm.ask':'preț la cerere','dm.taken':'Ocupat — încearcă alt nume','dm.unknown':'Îl verificăm noi pentru tine','dm.bad':'Scrie așa: afacereamea.ro','dm.own':'Îl conectăm gratuit',
@@ -461,7 +475,7 @@ ro:{
 uk:{
  'nav.packages':'Ціни','nav.examples':'Приклади','nav.process':'Як ми працюємо','nav.faq':'Питання','nav.contact':'Контакти',
  'hero.tag':'Без передоплати · Усе включено','hero.title':'Ваш сайт від <span class="grad">{p}</span> на місяць.','hero.sub':'Ми створюємо, розміщуємо й оновлюємо сайт. Ви платите лише невелику суму щомісяця.','hero.cta':'Переглянути ціни','hero.talk':'Написати нам',
- trust:['Готово за 3–10 днів','Працює на будь-якому телефоні','Підтримка у WhatsApp'],
+ trust:['Готово за 3–10 днів','Працює на будь-якому телефоні','Підтримка у WhatsApp','Без оплати за старт','Домен і SSL включено','Зміни включено'],
  'pk.title':'Одна проста ціна. Усе включено.','pk.sub':'Без плати за старт і без прихованих платежів. Оберіть план — решту зробимо ми.','pk.order':'Обрати','pk.per':'/міс','pk.peryear':'/рік','pk.hot':'Найпопулярніший','pk.days':'Готово за',
  'pk.note':'Мінімум 12 місяців, далі можна скасувати будь-коли. Без прихованих платежів.','pk.incl':'У кожному плані',
  'pk.or':'або {y}/рік — 2 місяці безкоштовно','pk.ormonth':'≈ {m}/міс',
@@ -486,7 +500,7 @@ uk:{
       ['Як оплатити?','Банківським переказом або PayPal.']],
  'ft.about':'Сайти для малого бізнесу — створюємо, розміщуємо й доглядаємо.','ft.city':'Бухарест, Румунія','ft.chat':'Написати нам',
  'fab.label':'Зв’язатися з нами',
- 'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','tk.title':'Хочете спочатку обговорити?','tk.sub':'Розкажіть про свої ідеї в чаті. Це безкоштовно і ні до чого не зобов’язує.','tk.msg':'Вітаю! Хочу сайт.','or.send':'Надіслати','or.sending':'Надсилаємо…',
+ 'or.title':'Отримати сайт','or.sub':'Займе 1 хвилину. Ми передзвонимо протягом 24 годин.','or.pkg':'План','or.name':'Ваше ім’я','or.phone':'Телефон','or.notes':'Про ваш бізнес (необов’язково)','ac.btn':'Мій кабінет','ac.pass':'Придумайте пароль','ac.hint':'Ми створимо кабінет на цей email, щоб ви бачили статус замовлення і могли писати нам.','ac.signed':'Ви увійшли як {e}. Замовлення збережеться у вашому кабінеті.','ac.track':'Стежити за замовленням','ac.new':'Кабінет готовий: входьте з email і паролем, який ви обрали.','ac.exists':'На цей email вже є кабінет. Увійдіть з його паролем, щоб побачити замовлення.','ac.passreq':'Придумайте пароль (мінімум 6 символів).','tk.title':'Хочете спочатку обговорити?','tk.sub':'Розкажіть про свої ідеї в чаті. Це безкоштовно і ні до чого не зобов’язує.','tk.msg':'Вітаю! Хочу сайт.','or.send':'Надіслати','or.sending':'Надсилаємо…',
  'or.req':'Вкажіть ім’я, правильний email і телефон.','or.fail':'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у WhatsApp.',
  'dm.title':'Ваш домен (адреса сайту)','dm.new':'Потрібен новий','dm.have':'У мене вже є','dm.ph':'mybusiness.com','dm.add':'+ Додати ще домен',
  'dm.checking':'Перевіряємо…','dm.inc':'Вільний — входить у план','dm.price':'Вільний — {p}/рік','dm.ask':'ціна за запитом','dm.taken':'Зайнятий — спробуйте іншу назву','dm.unknown':'Ми перевіримо його для вас','dm.bad':'Пишіть так: mybusiness.com','dm.own':'Підключимо безкоштовно',
@@ -621,7 +635,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='f-addd') addDomain().querySelector('input').focus();
   const rm=e.target.closest('.dom button'); if(rm){const row=rm.closest('#f-doms>div'); if($('#f-doms').children.length>1)row.remove(); else{row.querySelector('input').value='';row.dataset.st=''} update()}
   const ex=e.target.closest('[data-ex]'); if(ex)openEx(+ex.dataset.ex);
-  const o=e.target.closest('[data-order]'); if(o){$('#f-pkg').value=o.dataset.order;update();$('#orderForm').hidden=false;$('#done').hidden=true;$('#f-err').textContent='';dlg.showModal()}
+  const o=e.target.closest('[data-order]'); if(o){$('#f-pkg').value=o.dataset.order;update();$('#orderForm').hidden=false;$('#done').hidden=true;$('#f-err').textContent='';dlg.showModal();showSignedIn().catch(()=>{})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleFab(false)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // tap outside closes
@@ -651,21 +665,35 @@ function notifyTelegram(o,shown){
   return fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,buttons:kb})}).catch(e=>console.warn('telegram',e));
 }
 
-async function saveOrder(order){
-  const v='10.7.1', base=`https://www.gstatic.com/firebasejs/${v}/`;
-  const [{initializeApp},{getFirestore,collection,addDoc,serverTimestamp}]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
-  const db=getFirestore(initializeApp(FIREBASE_CONFIG));
-  await addDoc(collection(db,'orders'),{...order,timestamp:serverTimestamp(),status:'pending'});
+// Firebase loads only when needed (form opened or sent), so the page stays fast
+let FB=null;
+function fb(){return FB||(FB=(async()=>{const base='https://www.gstatic.com/firebasejs/10.7.1/';
+  const [app,fs,au]=await Promise.all(['firebase-app.js','firebase-firestore.js','firebase-auth.js'].map(f=>import(base+f)));
+  const a=app.initializeApp(FIREBASE_CONFIG);const auth=au.getAuth(a);await auth.authStateReady();return {fs,au,db:fs.getFirestore(a),auth}})())}
+// Signed-in customers don't need a password field; their order joins their account
+async function showSignedIn(){const {auth}=await fb(),u=auth.currentUser;$('#f-passwrap').hidden=!!u;$('#f-signed').hidden=!u;
+  if(u){$('#f-signed').textContent=fill(T[L]['ac.signed'],{e:u.email});const f=$('#orderForm');if(!f.customer_email.value)f.customer_email.value=u.email}}
+// Returns {uid, made:'new'|'old'|'exists'|''}. 'exists' = email has an account but the password didn't match: the order is still saved.
+async function ensureAccount(email,pass,name,phone){const {auth,au,db,fs}=await fb();
+  if(auth.currentUser) return {uid:auth.currentUser.uid,made:'old'};
+  try{const c=await au.createUserWithEmailAndPassword(auth,email,pass);
+    await fs.setDoc(fs.doc(db,'users',c.user.uid),{displayName:name,email,phone,createdAt:fs.serverTimestamp()}).catch(()=>{});
+    return {uid:c.user.uid,made:'new'}}
+  catch(e){if(e.code!=='auth/email-already-in-use')throw e}
+  try{const c=await au.signInWithEmailAndPassword(auth,email,pass);return {uid:c.user.uid,made:'old'}}catch(e){return {uid:'',made:'exists'}}}
+async function saveOrder(order){const {db,fs}=await fb();
+  await fs.addDoc(fs.collection(db,'orders'),{...order,timestamp:fs.serverTimestamp(),status:'pending'});
 }
 
 $('#orderForm').addEventListener('submit',async e=>{
   e.preventDefault(); const t=T[L], f=e.target;
   const name=f.customer_name.value.trim(), email=f.customer_email.value.trim(), phone=f.customer_phone.value.trim();
   if(!name||!phone||!email||!f.customer_email.checkValidity()){$('#f-err').textContent=t['or.req'];return}
+  const pass=f.password.value; if(!$('#f-passwrap').hidden&&pass.length<6){$('#f-err').textContent=t['ac.passreq'];f.password.focus();return}
   const {pkg,plan,extra,extras,ds}=update(), doms=ds.filter(d=>d.name);
   if(doms.some(d=>d.status==='taken'||d.status==='bad')){$('#f-err').textContent=t['dm.fix'];return}
   // field names kept so admin.html still reads it; extra domains go in add_ons so admin shows them
-  const order={order_id:'WB-'+Date.now(),customer_name:name,customer_email:email,customer_phone:phone,service_type:pkg.id,
+  const order={order_id:'WB-'+Date.now(),customer_name:name,customer_email:email.toLowerCase(),customer_phone:phone,service_type:pkg.id,
     billing:BILL==='year'?'yearly':'monthly',package_price:String(plan),maintenance_plan:'included',
     domain_mode:DM,domain_name:doms.map(d=>d.name).join(', '),
     domains:doms.map(({name,status,price,included})=>({name,status,price_per_year:price,included})),
@@ -674,11 +702,13 @@ $('#orderForm').addEventListener('submit',async e=>{
   if(isUAH()) Object.assign(order,{total_uah:planShown(pkg)+extras.reduce((a,e)=>a+uah(e),0),eur_uah_rate:RATE,rate_date:RATE_DATE});
   const shown=$('#f-total').textContent;
   const btn=$('#f-send'); btn.disabled=true; btn.textContent=t['or.sending']; $('#f-err').textContent='';
-  try{ await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
+  let acct={uid:'',made:''};
+  try{ acct=await ensureAccount(email,pass,name,phone); if(acct.uid) order.user_uid=acct.uid; await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
   notifyTelegram(order,shown); // a failed alert never blocks the order, it's already saved
   btn.disabled=false; btn.textContent=t['or.send']; f.reset(); $('#f-doms').innerHTML=''; addDomain(); update();
   $('#d-id').textContent=order.order_id; $('#d-dep').textContent=shown;
   $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);
+  $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn();
   f.hidden=true; $('#done').hidden=false;
 });
 

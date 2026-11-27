@@ -188,7 +188,9 @@
         .s-btn.done:hover,.s-btn.done.sel{background:var(--purple);color:white;}
         .save-status-btn{width:100%;padding:12px;background:var(--grad);color:white;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;}
         .save-status-btn:hover{opacity:0.9;transform:translateY(-1px);}
-        .save-status-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+        .contact-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.contact-row a{flex:1;min-width:90px;text-align:center;padding:8px 10px;border-radius:10px;color:#fff;font-weight:700;font-size:.8rem;text-decoration:none}
+.save-status-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
         .done-big-btn{width:100%;padding:14px;background:linear-gradient(135deg,#10b981,#059669);color:white;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;box-shadow:0 4px 20px rgba(16,185,129,0.35);}
         .done-big-btn:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 8px 28px rgba(16,185,129,0.45);}
         .done-big-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
@@ -460,15 +462,20 @@
                         <div class="drow"><span class="lbl">Name</span><span class="val" id="m-name">—</span></div>
                         <div class="drow"><span class="lbl">Email</span><span class="val" id="m-email">—</span></div>
                         <div class="drow"><span class="lbl">Phone</span><span class="val" id="m-phone">—</span></div>
+                        <div class="drow"><span class="lbl">Account</span><span class="val" id="m-acct">—</span></div>
+                        <div class="drow"><span class="lbl">Site language</span><span class="val" id="m-lang">—</span></div>
+                        <div class="contact-row" id="m-contact"></div>
                     </div>
                     <div class="sec">
                         <div class="sec-title"><i class="fas fa-box"></i> Order</div>
                         <div class="drow"><span class="lbl">Order ID</span><span class="val" id="m-oid">—</span></div>
                         <div class="drow"><span class="lbl">Package</span><span class="val" id="m-pkg">—</span></div>
+                        <div class="drow"><span class="lbl">Billing</span><span class="val" id="m-bill">—</span></div>
                         <div class="drow"><span class="lbl">Base Price</span><span class="val" id="m-base">—</span></div>
                         <div class="drow"><span class="lbl">Add-ons</span><span class="val" id="m-addons">—</span></div>
                         <div class="drow"><span class="lbl">Maintenance</span><span class="val" id="m-maint">—</span></div>
                         <div class="drow" id="m-domain-row" style="display:none;"><span class="lbl">Domain</span><span class="val" id="m-domain">—</span></div>
+                        <div class="drow" id="m-uah-row" style="display:none;"><span class="lbl">Shown in UAH</span><span class="val" id="m-uah">—</span></div>
                         <div class="drow" style="border-top:2px solid var(--border);margin-top:6px;padding-top:10px">
                             <span class="lbl">Total</span>
                             <span class="val" id="m-total" style="font-size:1.1rem;color:var(--blue)">—</span>
@@ -520,7 +527,7 @@
                             </div>
                         </div>
                         <p style="font-size:0.75rem;color:var(--mid);margin-top:8px;text-align:center">
-                            <i class="fas fa-info-circle"></i> Customer sees your replies live on the payment page
+                            <i class="fas fa-info-circle"></i> Customer sees your replies and the status live in their account (account.html)
                         </p>
                     </div>
                 </div>
@@ -666,9 +673,9 @@ function renderTable() {
         const unreadDot = msgCount > 0 ? `<span class="msg-dot"></span>` : '';
         return `<tr>
             <td><span class="oid">${esc(o.order_id || o._id?.slice(0,10) || '—')}</span></td>
-            <td><div class="cust"><strong>${esc(o.customer_name||'—')}</strong><span>${esc(o.customer_email||'—')}</span><div class="ph">${esc(o.customer_phone||'')}</div></div></td>
+            <td><div class="cust"><strong>${esc(o.customer_name||'—')}</strong><span>${esc(o.customer_email||'—')}</span><div class="ph">${esc(o.customer_phone||'')}</div>${o.user_uid?'<span style="font-size:.72rem;color:#16a34a;font-weight:600">● has account</span>':''}</div></td>
             <td><span class="pkg ${pkgCls(o.service_type)}">${pkgLabel(o.service_type)}</span></td>
-            <td class="price">€${o.total_price||o.package_price||'0'}</td>
+            <td class="price">€${o.total_price||o.package_price||'0'}${o.billing?`<small style="display:block;font-weight:500;color:#64748b">${o.billing==='yearly'?'per year':'per month'}${o.total_uah?' · '+Number(o.total_uah).toLocaleString('uk-UA')+' грн':''}</small>`:''}</td>
             <td><span class="badge b-${s}">${statusLabels[s]||s}</span></td>
             <td style="text-align:center">
                 ${msgCount > 0
@@ -701,6 +708,15 @@ function openModal(docId) {
     document.getElementById('m-name').textContent = o.customer_name || '—';
     document.getElementById('m-email').textContent = o.customer_email || '—';
     document.getElementById('m-phone').textContent = o.customer_phone || '—';
+    document.getElementById('m-acct').innerHTML = o.user_uid ? '<span style="color:#16a34a">✓ Customer account</span>' : 'No account';
+    document.getElementById('m-lang').textContent = ({en:'English',ro:'Română',uk:'Українська'})[o.language] || o.language || '—';
+    const ph = (o.customer_phone||'').replace(/\D/g,''), em = o.customer_email||'';
+    document.getElementById('m-contact').innerHTML = [
+        ph && `<a style="background:#25d366" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a>`,
+        ph && `<a style="background:#29a9eb" href="https://t.me/+${ph}" target="_blank" rel="noopener">Telegram</a>`,
+        ph && `<a style="background:#6366f1" href="tel:+${ph}">Call</a>`,
+        em && `<a style="background:#64748b" href="mailto:${encodeURIComponent(em)}?subject=${encodeURIComponent('Your WebBuilder order '+(o.order_id||''))}">Email</a>`].filter(Boolean).join('');
+    document.getElementById('m-bill').textContent = o.billing === 'yearly' ? 'Yearly (10 × monthly, 2 months free)' : o.billing === 'monthly' ? 'Monthly (12-month minimum)' : '—';
     document.getElementById('m-oid').textContent = o.order_id || '—';
     document.getElementById('m-pkg').textContent = pkgLabel(o.service_type);
     document.getElementById('m-base').textContent = '€' + (o.package_price || '0');
@@ -710,14 +726,18 @@ function openModal(docId) {
     document.getElementById('m-addons').textContent = ao;
     const mNames = { maintenance_1:'1 Change (€8)', maintenance_5:'5 Changes (€25)', maintenance_12:'12 Changes (€50)',
         simple_maintenance:'Simple Plan (legacy)', standard_maintenance:'Standard Plan (legacy)', premium_maintenance:'Premium Plan (legacy)' };
-    document.getElementById('m-maint').textContent = mNames[o.maintenance_plan] || o.maintenance_plan || '—';
+    document.getElementById('m-maint').textContent = o.maintenance_plan === 'included' ? 'Included (changes on request)' : (mNames[o.maintenance_plan] || o.maintenance_plan || '—');
     if (o.domain_name) {
         document.getElementById('m-domain-row').style.display = '';
-        document.getElementById('m-domain').textContent = o.domain_name;
+        document.getElementById('m-domain').textContent = o.domains?.length
+            ? o.domains.map(d => d.name + (o.domain_mode==='have' ? ' (customer owns it)' : d.included ? ' (new, included)' : ' (new, +€' + (d.price_per_year||'?') + '/yr)') + (d.status==='free'?' ✓ free':d.status==='taken'?' ✗ taken':'')).join(', ')
+            : o.domain_name;
     } else {
         document.getElementById('m-domain-row').style.display = 'none';
     }
-    document.getElementById('m-total').textContent = '€' + (o.total_price || o.package_price || '0');
+    document.getElementById('m-total').textContent = '€' + (o.total_price || o.package_price || '0') + (o.billing==='yearly'?' / year':o.billing==='monthly'?' / month':'');
+    document.getElementById('m-uah-row').style.display = o.total_uah ? '' : 'none';
+    if (o.total_uah) document.getElementById('m-uah').textContent = Number(o.total_uah).toLocaleString('uk-UA') + ' грн' + (o.eur_uah_rate ? ' (rate ' + Number(o.eur_uah_rate).toFixed(2) + (o.rate_date ? ', ' + o.rate_date : '') + ')' : '');
 
     if (o.additional_notes) {
         document.getElementById('m-notes-sec').style.display = 'block';
@@ -917,7 +937,7 @@ function enableDemoMode() {
 // ═══════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════
-function pkgLabel(t) { const m={basic:'Basic',standard:'Standard',premium:'Premium',ecommerce:'E-Commerce'}; return m[t]||(t?t.charAt(0).toUpperCase()+t.slice(1):'—'); }
+function pkgLabel(t) { const m={basic:'Start',standard:'Business',premium:'Shop',ecommerce:'E-Commerce'}; return m[t]||(t?t.charAt(0).toUpperCase()+t.slice(1):'—'); }
 function pkgCls(t) { if(!t) return 'pkg-basic'; if(t.includes('basic')) return 'pkg-basic'; if(t.includes('standard')) return 'pkg-standard'; if(t.includes('premium')) return 'pkg-premium'; if(t.includes('ecommerce')) return 'pkg-ecommerce'; return 'pkg-basic'; }
 function fmtDate(v,full=false) {
     if (!v) return '—';

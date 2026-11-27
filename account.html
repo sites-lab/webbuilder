@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My account — WebBuilder</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="rocket.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--p1:#6366f1;--p2:#a855f7;--grad:linear-gradient(135deg,var(--p1),var(--p2));--text:#1e1b4b;--muted:#6b6890;--line:#e7e5f7;--soft:#f3f1ff;--bg:#fbfbfe;--ok:#16a34a;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(1000px 500px at 50% -10%,#eef2ff,transparent 70%),var(--bg);min-height:100vh}
+a{color:var(--p1)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,251,254,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--text);margin-right:auto}
+.logo img{width:28px;height:28px}
+.langs{display:flex;background:var(--soft);border-radius:99px;padding:3px}
+.langs button{border:0;background:none;border-radius:99px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:.78rem;color:var(--muted)}
+.langs button[aria-pressed=true]{background:#fff;color:var(--p1);box-shadow:0 2px 8px rgba(79,70,229,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),opacity .2s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.6;transform:none;cursor:wait}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(99,102,241,.8)}
+.btn-line{background:var(--soft);color:var(--p1)}
+.btn-sm{padding:8px 14px;font-size:.85rem;border-radius:99px;white-space:nowrap}
+main{padding:34px 0 60px}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.02em;margin-bottom:6px}
+.muted{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 30px -18px rgba(30,27,75,.25)}
+.auth{max-width:420px;margin:20px auto 0}
+.auth h2{font-size:1.4rem;margin-bottom:4px}
+form{display:grid;gap:10px;margin-top:16px}
+label{font-weight:650;font-size:.9rem;margin-top:4px}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+input:focus,textarea:focus{outline:0;border-color:var(--p1);box-shadow:0 0 0 4px #e0e7ff}
+.link{border:0;background:none;color:var(--p1);font:inherit;font-weight:650;cursor:pointer;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.err{color:#dc2626;font-size:.9rem;min-height:1.2em}
+.ok{color:var(--ok);font-size:.9rem}
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.orders{display:grid;gap:18px}
+.o-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.o-id{font-weight:800;font-size:1.05rem}
+.o-sub{color:var(--muted);font-size:.88rem}
+.pill{display:inline-block;padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--soft);color:var(--p1);white-space:nowrap}
+.pill.done{background:#dcfce7;color:var(--ok)}.pill.bad{background:#fee2e2;color:#dc2626}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0 6px}
+.st{text-align:center;font-size:.76rem;color:var(--muted);font-weight:600}
+.st i{display:block;height:6px;border-radius:99px;background:var(--line);margin-bottom:8px;transition:background .6s}
+.st.on{color:var(--text)}.st.on i{background:var(--grad)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.info div{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:.9rem}
+.info b{display:block;font-size:.75rem;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--p1);list-style:none}
+summary::-webkit-details-marker{display:none}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:320px;overflow:auto}
+.m{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.92rem;background:var(--soft);align-self:flex-start;white-space:pre-wrap;word-break:break-word}
+.m.me{align-self:flex-end;background:var(--grad);color:#fff}
+.m small{display:block;opacity:.7;font-size:.72rem;margin-top:3px}
+.send{display:flex;gap:8px}.send input{flex:1;min-width:0}
+.empty{text-align:center;padding:40px 20px}
+.empty svg{width:56px;height:56px;color:var(--p1);margin-bottom:10px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.contact a{color:#fff;justify-content:center}
+.tg{background:linear-gradient(135deg,#37aee2,#1e96c8)}.wa{background:linear-gradient(135deg,#2fe07a,#1fb85c)}
+.load{display:grid;place-items:center;padding:60px 0}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--p1);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media(max-width:520px){.info{grid-template-columns:1fr}.card{padding:18px;border-radius:18px}.st{font-size:.68rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="./"><img src="rocket.svg" alt="">WebBuilder</a>
+ <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ro">RO</button><button data-lang="uk">UA</button></div>
+ <button class="btn btn-line btn-sm" id="out" hidden data-t="out"></button>
+</div></header>
+
+<main class="wrap">
+ <div class="load" id="loading"><div class="spin"></div></div>
+
+ <!-- signed out -->
+ <section id="auth" hidden>
+  <div class="card auth">
+   <h2 id="a-title"></h2>
+   <p class="muted" id="a-sub"></p>
+   <form id="a-form" novalidate>
+    <div id="a-namewrap" hidden><label for="a-name" data-t="name"></label><input id="a-name" autocomplete="name" maxlength="100"></div>
+    <div id="a-phonewrap" hidden><label for="a-phone" data-t="phone"></label><input id="a-phone" type="tel" autocomplete="tel" maxlength="30"></div>
+    <label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" required maxlength="120">
+    <div id="a-passwrap"><label for="a-pass" data-t="pass"></label><input id="a-pass" type="password" autocomplete="current-password" minlength="6" maxlength="64"></div>
+    <p class="err" id="a-err" role="alert"></p>
+    <button class="btn btn-main" id="a-go"></button>
+   </form>
+   <div class="row" style="margin-top:14px">
+    <button class="link" id="a-forgot" data-t="forgot"></button>
+    <button class="link" id="a-switch"></button>
+   </div>
+  </div>
+ </section>
+
+ <!-- signed in -->
+ <section id="panel" hidden>
+  <div class="hello">
+   <div><h1 id="hi"></h1><p class="muted" id="me"></p></div>
+   <a class="btn btn-main btn-sm" href="./#packages" data-t="new"></a>
+  </div>
+  <div class="orders" id="orders"></div>
+  <div class="contact">
+   <a class="btn tg" href="https://t.me/+380755855057" target="_blank" rel="noopener">Telegram</a>
+   <a class="btn wa" href="https://wa.me/40729552767" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </section>
+</main>
+
+<script src="firebase-config.js"></script>
+<script type="module">
+const base='https://www.gstatic.com/firebasejs/10.7.1/';
+const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+const app=initializeApp(FIREBASE_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app);
+const $=s=>document.querySelector(s);
+
+const T={
+ en:{out:'Sign out',name:'Your name',phone:'Phone',pass:'Password',forgot:'Forgot password?',new:'New website',
+  inT:'Sign in',inS:'Follow your order status and chat with us.',inB:'Sign in',toUp:'Create an account',
+  upT:'Create an account',upS:'You get one automatically when you order. You can also make one now.',upB:'Create account',toIn:'I already have an account',
+  rsT:'Reset password',rsS:'We send you an email with a link to choose a new password.',rsB:'Send the link',rsOk:'Check your inbox (and spam) for the link.',
+  hi:'Hi, {n}!',me:'Signed in as {e}',none:'No orders yet',noneS:'When you order a website, it appears here with its status.',choose:'Choose a plan',
+  st:['Received','Confirmed','In work','Live'],stx:{pending:'Received',accepted:'Confirmed',paid:'Paid',in_progress:'In work',completed:'Live',cancelled:'Cancelled',rejected:'Cancelled',declined:'Declined'},
+  plan:'Plan',bill:'Billing',total:'Total',dom:'Domain',monthly:'Monthly',yearly:'Yearly',pm:' / month',py:' / year',chat:'Messages',write:'Write a message…',send:'Send',noMsg:'No messages yet. Ask us anything here.',you:'You',team:'WebBuilder',
+  e:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please check the email.','auth/too-many-requests':'Too many tries. Wait a minute and try again.',x:'Something went wrong. Please try again.'},
+  plans:{basic:'Start',standard:'Business',premium:'Shop'}},
+ ro:{out:'Ieși',name:'Numele tău',phone:'Telefon',pass:'Parolă',forgot:'Ai uitat parola?',new:'Site nou',
+  inT:'Intră în cont',inS:'Urmărește comanda și vorbește cu noi.',inB:'Intră',toUp:'Creează cont',
+  upT:'Creează cont',upS:'Primești unul automat când comanzi. Poți să-l creezi și acum.',upB:'Creează cont',toIn:'Am deja cont',
+  rsT:'Resetare parolă',rsS:'Îți trimitem un email cu un link pentru o parolă nouă.',rsB:'Trimite linkul',rsOk:'Verifică emailul (și spam) pentru link.',
+  hi:'Salut, {n}!',me:'Conectat ca {e}',none:'Încă nu ai comenzi',noneS:'Când comanzi un site, apare aici cu statusul lui.',choose:'Alege un pachet',
+  st:['Primită','Confirmată','În lucru','Online'],stx:{pending:'Primită',accepted:'Confirmată',paid:'Plătită',in_progress:'În lucru',completed:'Online',cancelled:'Anulată',rejected:'Anulată',declined:'Refuzată'},
+  plan:'Pachet',bill:'Plată',total:'Total',dom:'Domeniu',monthly:'Lunar',yearly:'Anual',pm:' / lună',py:' / an',chat:'Mesaje',write:'Scrie un mesaj…',send:'Trimite',noMsg:'Încă nu sunt mesaje. Întreabă-ne orice aici.',you:'Tu',team:'WebBuilder',
+  e:{'auth/invalid-credential':'Email sau parolă greșite.','auth/wrong-password':'Email sau parolă greșite.','auth/user-not-found':'Nu există cont cu acest email.','auth/email-already-in-use':'Acest email are deja cont. Intră în cont.','auth/weak-password':'Parola trebuie să aibă minim 6 caractere.','auth/invalid-email':'Verifică emailul.','auth/too-many-requests':'Prea multe încercări. Așteaptă un minut.',x:'Ceva n-a mers. Încearcă din nou.'},
+  plans:{basic:'Start',standard:'Business',premium:'Magazin'}},
+ uk:{out:'Вийти',name:'Ваше ім’я',phone:'Телефон',pass:'Пароль',forgot:'Забули пароль?',new:'Новий сайт',
+  inT:'Вхід у кабінет',inS:'Стежте за статусом замовлення та пишіть нам.',inB:'Увійти',toUp:'Створити кабінет',
+  upT:'Створити кабінет',upS:'Кабінет створюється автоматично під час замовлення. Можна створити й зараз.',upB:'Створити',toIn:'У мене вже є кабінет',
+  rsT:'Відновити пароль',rsS:'Ми надішлемо лист із посиланням для нового пароля.',rsB:'Надіслати посилання',rsOk:'Перевірте пошту (і спам).',
+  hi:'Вітаємо, {n}!',me:'Ви увійшли як {e}',none:'Замовлень поки немає',noneS:'Коли ви замовите сайт, він з’явиться тут зі статусом.',choose:'Обрати тариф',
+  st:['Отримано','Підтверджено','У роботі','Онлайн'],stx:{pending:'Отримано',accepted:'Підтверджено',paid:'Оплачено',in_progress:'У роботі',completed:'Онлайн',cancelled:'Скасовано',rejected:'Скасовано',declined:'Відхилено'},
+  plan:'Тариф',bill:'Оплата',total:'Сума',dom:'Домен',monthly:'Щомісяця',yearly:'Щороку',pm:' / міс',py:' / рік',chat:'Повідомлення',write:'Напишіть повідомлення…',send:'Надіслати',noMsg:'Повідомлень ще немає. Запитуйте тут що завгодно.',you:'Ви',team:'WebBuilder',
+  e:{'auth/invalid-credential':'Неправильний email або пароль.','auth/wrong-password':'Неправильний email або пароль.','auth/user-not-found':'Кабінету з цим email немає.','auth/email-already-in-use':'На цей email вже є кабінет. Увійдіть.','auth/weak-password':'Пароль мінімум 6 символів.','auth/invalid-email':'Перевірте email.','auth/too-many-requests':'Забагато спроб. Зачекайте хвилину.',x:'Щось пішло не так. Спробуйте ще раз.'},
+  plans:{basic:'Start',standard:'Business',premium:'Shop'}}
+};
+const STEP={pending:0,accepted:1,paid:1,in_progress:2,completed:3};const BAD=['cancelled','rejected','declined'];
+let L='en',mode='in',orders=[],unsub=[],openChats=new Set();
+try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('preferred-language')||''}catch(e){}
+if(!T[L])L=/^ro/.test(navigator.language)?'ro':/^(uk|ru)/.test(navigator.language)?'uk':'en';
+const t=()=>T[L],fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=v=>{const d=v?.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleDateString({en:'en-GB',ro:'ro-RO',uk:'uk-UA'}[L],{day:'numeric',month:'short',year:'numeric'}):''};
+
+function setLang(l){L=l;try{localStorage.setItem('preferred-language',l)}catch(e){}document.documentElement.lang=l;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t()[e.dataset.t]);
+ $('#a-email').placeholder='you@example.com';renderAuth();renderPanel()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+// ---- signed out: sign in / create / reset ----
+function renderAuth(){const x=t(),M={in:['inT','inS','inB','toUp'],up:['upT','upS','upB','toIn'],reset:['rsT','rsS','rsB','toIn']}[mode];
+ $('#a-title').textContent=x[M[0]];$('#a-sub').textContent=x[M[1]];$('#a-go').textContent=x[M[2]];$('#a-switch').textContent=x[M[3]];
+ $('#a-namewrap').hidden=$('#a-phonewrap').hidden=mode!=='up';$('#a-passwrap').hidden=mode==='reset';$('#a-forgot').hidden=mode!=='in';
+ $('#a-pass').autocomplete=mode==='up'?'new-password':'current-password'}
+$('#a-switch').onclick=()=>{mode=mode==='in'?'up':'in';$('#a-err').textContent='';$('#a-err').className='err';renderAuth()};
+$('#a-forgot').onclick=()=>{mode='reset';$('#a-err').textContent='';renderAuth()};
+$('#a-form').onsubmit=async e=>{e.preventDefault();const x=t(),em=$('#a-email').value.trim(),pw=$('#a-pass').value,go=$('#a-go'),er=$('#a-err');
+ er.className='err';er.textContent='';
+ if(!$('#a-email').checkValidity()||!em){er.textContent=x.e['auth/invalid-email'];return}
+ if(mode!=='reset'&&pw.length<6){er.textContent=x.e['auth/weak-password'];return}
+ go.disabled=true;
+ try{
+  if(mode==='reset'){A.useDeviceLanguage(auth);auth.languageCode=L;await A.sendPasswordResetEmail(auth,em);er.className='ok';er.textContent=x.rsOk}
+  else if(mode==='up'){const c=await A.createUserWithEmailAndPassword(auth,em,pw),n=$('#a-name').value.trim();
+   await F.setDoc(F.doc(db,'users',c.user.uid),{displayName:n||em.split('@')[0],email:em,phone:$('#a-phone').value.trim(),createdAt:F.serverTimestamp()}).catch(()=>{})}
+  else await A.signInWithEmailAndPassword(auth,em,pw);
+ }catch(err){er.textContent=x.e[err.code]||x.e.x;console.warn(err)}
+ go.disabled=false};
+
+// ---- signed in: orders, live ----
+let profile={};
+A.onAuthStateChanged(auth,async u=>{unsub.forEach(f=>f());unsub=[];orders=[];$('#loading').hidden=true;
+ $('#auth').hidden=!!u;$('#panel').hidden=!u;$('#out').hidden=!u;
+ if(!u){renderAuth();return}
+ try{const p=await F.getDoc(F.doc(db,'users',u.uid));profile=p.exists()?p.data():{}}catch(e){profile={}}
+ // orders made with this email, plus any linked to this account (old site used user_uid)
+ const byId=new Map(),q1=F.query(F.collection(db,'orders'),F.where('customer_email','==',u.email)),q2=F.query(F.collection(db,'orders'),F.where('user_uid','==',u.uid));
+ const on=snap=>{snap.docs.forEach(d=>byId.set(d.id,{_id:d.id,...d.data()}));snap.docChanges().forEach(c=>{if(c.type==='removed')byId.delete(c.doc.id)});
+  orders=[...byId.values()].sort((a,b)=>(b.timestamp?.seconds||0)-(a.timestamp?.seconds||0));renderPanel()};
+ for(const q of [q1,q2])unsub.push(F.onSnapshot(q,on,e=>console.warn(e)));
+ renderPanel()});
+$('#out').onclick=()=>A.signOut(auth);
+
+function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();
+ const name=profile.displayName||orders[0]?.customer_name||u.email.split('@')[0];
+ $('#hi').textContent=fill(x.hi,{n:name.split(' ')[0]});$('#me').textContent=fill(x.me,{e:u.email});
+ if(!orders.length){$('#orders').innerHTML=`<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg><h3>${x.none}</h3><p class="muted">${x.noneS}</p><br><a class="btn btn-main" href="./#packages">${x.choose}</a></div>`;return}
+ $('#orders').innerHTML=orders.map(o=>{const s=o.status||'pending',bad=BAD.includes(s),k=STEP[s]??0;
+  const price=o.total_uah&&L==='uk'?Number(o.total_uah).toLocaleString('uk-UA')+' грн':'€'+(o.total_price??o.package_price??'');
+  const msgs=o.messages||[];
+  return `<article class="card" data-id="${o._id}">
+   <div class="o-head"><div><div class="o-id">${esc(o.order_id||o._id)}</div><div class="o-sub">${when(o.timestamp)}</div></div><span class="pill ${s==='completed'?'done':bad?'bad':''}">${esc(x.stx[s]||s)}</span></div>
+   ${bad?'':`<div class="steps">${x.st.map((n,i)=>`<div class="st ${i<=k?'on':''}"><i></i>${n}</div>`).join('')}</div>`}
+   <div class="info"><div><b>${x.plan}</b>${esc(x.plans[o.service_type]||o.service_type||'—')}</div><div><b>${x.bill}</b>${o.billing==='yearly'?x.yearly:o.billing==='monthly'?x.monthly:'—'}</div>
+    <div><b>${x.total}</b>${esc(price)}${o.billing==='yearly'?x.py:o.billing==='monthly'?x.pm:''}</div><div><b>${x.dom}</b>${esc(o.domain_name||'—')}</div></div>
+   <details ${openChats.has(o._id)?'open':''}><summary>${x.chat} (${msgs.length})</summary>
+    <div class="msgs">${msgs.length?msgs.map(m=>`<div class="m ${m.from==='admin'?'':'me'}">${esc(m.text)}<small>${m.from==='admin'?x.team:x.you} · ${when(m.timestamp)}</small></div>`).join(''):`<p class="muted" style="font-size:.9rem">${x.noMsg}</p>`}</div>
+    <form class="send"><input placeholder="${x.write}" aria-label="${x.write}" maxlength="1000"><button class="btn btn-main btn-sm">${x.send}</button></form>
+   </details></article>`}).join('');
+ document.querySelectorAll('#orders details').forEach(d=>{const id=d.closest('[data-id]').dataset.id;
+  d.ontoggle=()=>{d.open?openChats.add(id):openChats.delete(id);const m=d.querySelector('.msgs');m.scrollTop=m.scrollHeight};if(d.open){const m=d.querySelector('.msgs');m.scrollTop=m.scrollHeight}});
+ document.querySelectorAll('#orders .send').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const i=f.querySelector('input'),v=i.value.trim();if(!v)return;
+  const id=f.closest('[data-id]').dataset.id,b=f.querySelector('button');b.disabled=true;
+  try{await F.updateDoc(F.doc(db,'orders',id),{messages:F.arrayUnion({from:'client',text:v,timestamp:new Date().toISOString(),author:name})});i.value=''}
+  catch(err){console.warn(err);alertLine(f,t().e.x)}b.disabled=false})}
+function alertLine(f,msg){let p=f.nextElementSibling;if(!p||!p.classList.contains('err')){p=document.createElement('p');p.className='err';f.after(p)}p.textContent=msg}
+
+setLang(L);
+</script>
+</body>
+</html>

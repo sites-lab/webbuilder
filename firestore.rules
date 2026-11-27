@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // the signed-in customer this order belongs to (matched by account or by order email)
+    function isOwner(data) {
+      return request.auth != null &&
+        (data.get('user_uid', '') == request.auth.uid ||
+         data.get('customer_email', '') == request.auth.token.email);
+    }
+
+    match /orders/{orderId} {
+      // anyone can order; an order can only be linked to your own account
+      allow create: if request.resource.data.get('user_uid', '') == '' ||
+                       (request.auth != null && request.resource.data.user_uid == request.auth.uid);
+      // customers see only their own orders, the admin sees all
+      allow read: if isAdmin() || isOwner(resource.data);
+      // customers may only add chat messages to their own orders
+      allow update: if isAdmin() ||
+                       (isOwner(resource.data) &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages']));
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /chats/{chatId} {
+      allow read, write: if request.auth != null && request.auth.uid == chatId;
+      allow read, write: if isAdmin();
+    }
+  }
+}
