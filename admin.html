@@ -33,7 +33,7 @@ button{cursor:pointer}
 .app{height:100%;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top h1{font-size:1.15rem;margin-right:auto;display:flex;align-items:center;gap:8px}
-.top h1 img{width:26px;height:26px}
+.top h1 img{width:42px;height:42px}
 .icon{width:42px;height:42px;border-radius:12px;border:0;background:var(--soft);color:var(--p1);display:grid;place-items:center;flex:none}
 .icon svg{width:20px;height:20px}
 .tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);position:sticky;bottom:0;z-index:5}
@@ -167,7 +167,7 @@ const ini=n=>(String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2
 const digits=p=>String(p||'').replace(/\D/g,'');
 // an order/chat needs attention when the last message is from the customer
 const waiting=msgs=>{const m=msgs||[];return m.length>0&&m[m.length-1].from!=='admin'};
-const price=o=>o.service_type==='video'?(o.quantity||1)+' × video · '+(o.total_local||'€'+o.total_price):'€'+(o.total_price??o.package_price??0)+(o.billing==='yearly'?'/yr':o.billing==='monthly'?'/mo':'')+(o.discount_pct?' (−'+o.discount_pct+'%)':'');
+const price=o=>o.service_type==='video'?(o.quantity||1)+' × video · '+(o.total_local||'€'+o.total_price):'€'+(o.total_price??o.package_price??0)+(o.billing==='yearly'?'/yr':o.billing==='monthly'?'/mo':'');
 
 // ---- auth ----
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#lerr').textContent='';
@@ -244,7 +244,6 @@ function renderDetail(first){const D=$('#detail'),draft=$('#ct')?.value||'',hadF
    <div class="sec"><h3>Order</h3><dl class="kv">
     <dt>Plan</dt><dd>${esc(PLAN[o.service_type]||o.service_type||'—')}</dd>
     ${o.service_type==='video'?`<dt>Videos</dt><dd>${o.quantity||1} · ${esc((o.platforms||[]).join(', ')||'—')}</dd>`:''}
-    ${o.discount_pct?`<dt>Offer</dt><dd style="color:var(--ok)">New Year −${o.discount_pct}% · ${o.referral_count||0} friends<br><small id="refchk" class="muted">checking…</small></dd>`:''}
     <dt>Billing</dt><dd>${o.billing==='yearly'?'Yearly (2 months free)':o.billing==='monthly'?'Monthly (12-month min.)':'—'}</dd>
     <dt>Total</dt><dd>${price(o)}${o.total_uah?' · '+Number(o.total_uah).toLocaleString('uk-UA')+' грн':''}</dd>
     <dt>Domain</dt><dd>${o.domains?.length?o.domains.map(d=>esc(d.name)+(o.domain_mode==='have'?' (owns it)':d.included?' (new, incl.)':' (+€'+(d.price_per_year||'?')+'/yr)')).join('<br>'):esc(o.domain_name||'—')}</dd>
@@ -260,7 +259,6 @@ function renderDetail(first){const D=$('#detail'),draft=$('#ct')?.value||'',hadF
   <form class="comp" id="cf"><textarea id="ct" rows="1" placeholder="Message to ${esc((o.customer_name||'customer').split(' ')[0])}…" enterkeyhint="send"></textarea><button aria-label="Send">${ICON.send}</button></form>`;
   D.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=b.dataset.s;if(v===s)return;
    try{await F.updateDoc(F.doc(db,'orders',o._id),{status:v,status_updated:new Date().toISOString()});toast('Status: '+STATUS[v])}catch(e){toast('Could not save: '+e.code)}});
-  if(o.discount_pct&&o.user_uid)F.getDocs(F.query(F.collection(db,'referrals'),F.where('by','==',o.user_uid))).then(q=>{const el=$('#refchk');if(el)el.textContent='Now: '+q.size+' friends registered: '+q.docs.map(d=>d.data().name||'?').join(', ')}).catch(()=>{});
   $('#del').onclick=()=>confirmSheet(`Delete order ${o.order_id||''} from ${o.customer_name||''}? This cannot be undone.`,async()=>{await F.deleteDoc(F.doc(db,'orders',o._id));toast('Order deleted');closeDetail()});
  }else{const c=chats.find(x=>x._id===sel.id);if(!c){closeDetail();return}const lang=qLang[c._id]||(QUICK[c.language]?c.language:'en');
   D.innerHTML=`<div class="dh"><button class="icon back" id="back" aria-label="Back">${ICON.back}</button><div class="t"><b>${esc(c.name||c.email||'Visitor')}</b><small>${esc(c.email||'No email')} · ${esc((c.language||'').toUpperCase())}</small></div></div>

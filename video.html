@@ -18,7 +18,7 @@ a{color:var(--p1)}
 header{position:sticky;top:0;z-index:10;background:rgba(251,251,254,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--text);margin-right:auto}
-.logo img{width:28px;height:28px}
+.logo img{width:46px;height:46px}
 .langs{display:flex;background:var(--soft);border-radius:99px;padding:3px}
 .langs button{border:0;background:none;border-radius:99px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:.78rem;color:var(--muted)}
 .langs button[aria-pressed=true]{background:#fff;color:var(--p1);box-shadow:0 2px 8px rgba(79,70,229,.18)}
@@ -84,13 +84,38 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px 40
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.incl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+/* Christmas look: everything below only applies while <html> has class "xmas" (removed automatically after 10 January) */
+.logo-i{position:relative;display:inline-flex}.hat{display:none}
+.xmas .hat{display:block;position:absolute;width:30px;left:16px;top:-9px;transform:rotate(18deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.snow,.lights,.orn{display:none}
+.xmas .snow{display:block;position:fixed;inset:0;z-index:15;pointer-events:none;
+ background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(3px 3px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 170px,#fff,transparent),radial-gradient(4px 4px at 300px 90px,#fff,transparent),radial-gradient(2px 2px at 60px 200px,#fff,transparent);
+ background-size:320px 240px;animation:snowfall 14s linear infinite;opacity:.95;filter:drop-shadow(0 0 1.5px rgba(79,70,229,.55)) drop-shadow(0 0 3px rgba(99,102,241,.35))}
+.xmas .snow:after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 40px 50px,#fff,transparent),radial-gradient(3px 3px at 140px 150px,#fff,transparent),radial-gradient(2px 2px at 250px 40px,#fff,transparent),radial-gradient(3px 3px at 200px 210px,#fff,transparent);background-size:280px 260px;animation:snowfall 22s linear infinite}
+@keyframes snowfall{from{background-position:0 -240px}to{background-position:40px 240px}}
+.xmas .lights{display:block;position:absolute;left:0;right:0;bottom:-12px;height:16px;pointer-events:none;
+ background:radial-gradient(circle at 50% 70%,#ef4444 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 50% 70%,#22c55e 4px,transparent 5px) 18px 0/72px 16px,radial-gradient(circle at 50% 70%,#f59e0b 4px,transparent 5px) 36px 0/72px 16px,radial-gradient(circle at 50% 70%,#3b82f6 4px,transparent 5px) 54px 0/72px 16px;animation:twinkle 1.6s steps(2) infinite}
+.xmas .lights:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-bottom:1.5px solid #64748b;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.5;background:none}
+@keyframes twinkle{50%{filter:brightness(1.6) saturate(1.4);opacity:.75}}
+header{position:sticky}
+.rocket-w{position:relative;display:grid;place-items:center}
+.xmas .orn{display:block;position:absolute;top:-10px;right:-10px;width:min(150px,40%);animation:swing 4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes swing{50%{transform:rotate(4deg)}}
+.xmas .grad{background:linear-gradient(135deg,#dc2626,#f59e0b 55%,#16a34a);-webkit-background-clip:text;background-clip:text}
+.xmas .tag i{background:#dc2626}
+.xmas .card.hot,.xmas .hot{border-color:#fca5a5}
+.xmas footer{background-image:radial-gradient(circle at 50% 0,rgba(220,38,38,.06),transparent 60%)}
+@media(max-width:800px){.xmas .orn{right:4px;top:-4px;width:110px}}
+@media(prefers-reduced-motion:reduce){.xmas .snow,.xmas .snow:after,.xmas .lights,.xmas .orn{animation:none}}
+.xmas h1 span{background:linear-gradient(135deg,#dc2626,#f59e0b 55%,#16a34a);-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <header><div class="wrap">
- <a class="logo" href="./"><img src="rocket.svg" alt="">WebBuilder</a>
+ <a class="logo" href="./"><span class="logo-i"><img src="rocket.svg" alt=""><svg class="hat" viewBox="0 0 40 32" aria-hidden="true"><path d="M5 24C9 10 18 3 29 6c-3 5-1 10 4 13L33 24z" fill="#dc2626"/><path d="M27 7c3-2 7 0 7 3" fill="none" stroke="#b91c1c" stroke-width="2"/><rect x="2" y="22" width="33" height="8" rx="4" fill="#fff"/><circle cx="35" cy="11" r="4.5" fill="#fff"/></svg></span>WebBuilder</a>
  <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ro">RO</button><button data-lang="uk">UA</button></div>
-</div></header>
+</div><div class="lights" aria-hidden="true"></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
@@ -153,6 +178,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px 40
 
 <script src="firebase-config.js"></script>
 <script>
+if(Date.now()<new Date('2027-01-10T00:00:00+02:00'))document.documentElement.classList.add('xmas');
 const $=s=>document.querySelector(s);
 const PRICE={en:{n:10,f:n=>'€'+n},ro:{n:50,f:n=>n+' lei'},uk:{n:500,f:n=>n.toLocaleString('uk-UA').replace(/\s/g,' ')+' грн'}};
 const VIDS=[['atelier-nuc-ro','Atelier Nuc','RO'],['vela-auto-ro','Vela Auto','RO'],['solar-ua','Сонячний Дім','UA'],['phoenix-solar-ua','Phoenix Solar','UA'],['fidrik-ua','Fidrik','UA']];
