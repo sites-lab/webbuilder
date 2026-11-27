@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOW — доглядова косметика</title>
+<meta name="description" content="Демо-магазин тарифу Shop від WebBuilder: косметика GLOW з кошиком, акаунтом, чатом і тестом типу шкіри.">
+<link rel="icon" href="../rocket.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff7f5;--ink:#2a1630;--muted:#86708a;--card:#fff;--accent:#2a1630;--accent-ink:#fff;--line:#f1e1e4;--r:999px;--holo:linear-gradient(120deg,#ffd6e8,#d9d4ff 35%,#c8f3ff 65%,#ffe9c9)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:16px/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:10px;z-index:20;margin:10px auto 0;max-width:1200px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 10px 0 22px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(42,22,48,.06)}
+.logo{font-weight:900;font-size:22px;letter-spacing:.18em}
+.logo span{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:saturate(2) brightness(.8)}
+.links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
+.sh-ic{width:42px!important;height:42px!important}
+.hero{margin-top:22px;border-radius:40px;background:var(--holo);background-size:200% 200%;animation:holo 10s ease infinite;padding:60px 50px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+@keyframes holo{50%{background-position:100% 100%}}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:-.04em;font-weight:800}
+.hero h1 i{font-family:Georgia,serif;font-weight:400}
+.hero p{font-size:18px;color:#5a4060;max-width:400px;margin:20px 0 28px}
+.hero .bottle{position:relative;aspect-ratio:1;max-width:440px;justify-self:center;width:100%}
+.hero .bottle div{position:absolute;inset:8%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px rgba(42,22,48,.2);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.hero .bottle b{position:absolute;background:#fff;border-radius:99px;padding:10px 16px;font-size:14px;box-shadow:0 10px 24px rgba(42,22,48,.12);white-space:nowrap}
+.hero .bottle b:nth-of-type(1){left:0;top:16%}.hero .bottle b:nth-of-type(2){right:0;bottom:18%}
+.sh-btn{padding:14px 24px}
+.marq{overflow:hidden;margin:26px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:14px;animation:sl 28s linear infinite}
+.marq span{border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px}
+@keyframes sl{to{transform:translateX(-50%)}}
+section{padding:56px 0}
+h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;line-height:1;margin-bottom:22px;font-weight:800}
+h2 i{font-family:Georgia,serif;font-weight:400}
+.sh-card{border-radius:28px!important}
+.sh-card .im{aspect-ratio:1;border-radius:22px;margin:8px 8px 0;background:var(--holo)!important}
+.quiz{border-radius:36px;background:var(--ink);color:#fff;padding:44px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.quiz p{color:#c9b5cc}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:1px solid #4a3350;background:#352039;color:#fff;border-radius:20px;padding:18px;font:inherit;font-weight:700;cursor:pointer;text-align:left;transition:.25s}
+.opts button small{display:block;color:#c9b5cc;font-weight:400;font-size:13px}
+.opts button:hover,.opts button.on{background:var(--holo);color:var(--ink);border-color:transparent}
+.opts button.on small,.opts button:hover small{color:#5a4060}
+.res{grid-column:1/-1;min-height:28px;color:#ffd6e8;font-weight:600}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.revs div{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px}
+.revs .st{letter-spacing:3px;color:#e88aa8}
+.revs p{margin:8px 0 12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 40px}
+footer a{color:var(--ink);font-weight:700}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media (max-width:860px){
+ .links{display:none}
+ .hero{grid-template-columns:1fr;padding:36px 22px;border-radius:30px}
+ .hero .bottle{max-width:320px}
+ .quiz{grid-template-columns:1fr;padding:28px 20px;border-radius:28px}
+ .revs{grid-template-columns:1fr}
+ .sh-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .sh-card .bd{padding:10px 12px 12px!important}
+ .sh-card .row{flex-direction:column;align-items:stretch!important;gap:8px}
+ section{padding:40px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <a href="#" class="logo" data-raw>GL<span>O</span>W</a>
+ <nav class="links"><a href="#shop">Каталог</a><a href="#quiz">Тест шкіри</a><a href="#reviews">Відгуки</a></nav>
+ <div class="sh-icons" id="shIcons"></div>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+ <div class="rv">
+  <h1>Шкіра, що <i>сяє</i> сама</h1>
+  <p>Чиста корейська та українська косметика. Без парабенів, не тестується на тваринах. Доставка за 1 день.</p>
+  <a href="#shop" class="sh-btn">До каталогу</a>
+ </div>
+ <div class="bottle rv"><div><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=70&auto=format&fit=crop" alt="Сироватка" onerror="this.remove()"></div><b>Vegan</b><b>−15% на перше замовлення</b></div>
+</div>
+</div>
+
+<div class="marq" aria-hidden="true"><div><span>Гіалуронова кислота</span><span>Ніацинамід</span><span>Вітамін C</span><span>Центела</span><span>Керамиди</span><span>Пептиди</span><span>Гіалуронова кислота</span><span>Ніацинамід</span><span>Вітамін C</span><span>Центела</span><span>Керамиди</span><span>Пептиди</span></div></div>
+
+<div class="wrap">
+<section id="shop">
+ <h2 class="rv">Наші <i>хіти</i></h2>
+ <div class="sh-filters rv" id="shFilters"></div>
+ <div class="sh-grid" id="shGrid"></div>
+</section>
+
+<section id="quiz">
+ <div class="quiz rv">
+  <div><h2>Який у вас <i>тип шкіри?</i></h2><p>Оберіть, і ми підкажемо, з чого почати.</p></div>
+  <div class="opts" id="opts">
+   <button data-q="0">Суха<small>стягує після вмивання</small></button>
+   <button data-q="1">Жирна<small>блищить до обіду</small></button>
+   <button data-q="2">Комбінована<small>Т-зона блищить</small></button>
+   <button data-q="3">Чутлива<small>швидко червоніє</small></button>
+   <div class="res" id="res" aria-live="polite" data-raw></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <h2 class="rv">Вони вже <i>сяють</i></h2>
+ <div class="revs">
+  <div class="rv"><span class="st">★★★★★</span><p>«Сироватка з вітаміном C творить дива, пігментація стала світлішою за місяць.»</p><b>Катерина</b></div>
+  <div class="rv"><span class="st">★★★★★</span><p>«Тест шкіри допоміг обрати крем, нарешті без висипань.»</p><b>Оксана</b></div>
+  <div class="rv"><span class="st">★★★★★</span><p>«Замовила ввечері, а вранці вже отримала. І пробники в подарунок!»</p><b>Валерія</b></div>
+ </div>
+</section>
+</div>
+
+<footer>© GLOW · Київ · Демо-магазин тарифу Shop від <a href="../">WebBuilder</a></footer>
+
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=600&q=70&auto=format&fit=crop`;
+window.PRODUCTS=[
+ {id:'g1',name:'Сироватка з вітаміном C',cat:'Сироватки',price:890,img:U('1620916566398-39f1143ab7be')},
+ {id:'g2',name:'Зволожувальний крем',cat:'Креми',price:740,img:U('1556228578-8c89e6adf883')},
+ {id:'g3',name:'Тонер з центелою',cat:'Тонери',price:560,img:U('1608248543803-ba4f8c70ae0b')},
+ {id:'g4',name:'Сироватка з ніацинамідом',cat:'Сироватки',price:690,img:U('1617897903246-719242758050')},
+ {id:'g5',name:'Нічний крем',cat:'Креми',price:980,img:U('1571781926291-c477ebfd024b')},
+ {id:'g6',name:'Набір для подорожей',cat:'Набори',price:1290,img:U('1596462502278-27bfdc403348')}];
+window.I18N={en:{"Каталог":"Shop","Тест шкіри":"Skin quiz","Відгуки":"Reviews","Шкіра, що":"Skin that","сяє":"glows","сама":"on its own",
+"Чиста корейська та українська косметика. Без парабенів, не тестується на тваринах. Доставка за 1 день.":"Clean Korean and Ukrainian skincare. No parabens, never tested on animals. Delivered in 1 day.",
+"До каталогу":"Shop now","Сироватка":"Serum","−15% на перше замовлення":"−15% on your first order","Гіалуронова кислота":"Hyaluronic acid","Ніацинамід":"Niacinamide","Вітамін C":"Vitamin C","Центела":"Centella","Керамиди":"Ceramides","Пептиди":"Peptides",
+"Наші":"Our","хіти":"bestsellers","Який у вас":"What's your","тип шкіри?":"skin type?","Оберіть, і ми підкажемо, з чого почати.":"Pick one and we'll tell you where to start.",
+"Суха":"Dry","стягує після вмивання":"feels tight after washing","Жирна":"Oily","блищить до обіду":"shiny by lunchtime","Комбінована":"Combination","Т-зона блищить":"shiny T-zone","Чутлива":"Sensitive","швидко червоніє":"gets red easily",
+"Вони вже":"They're already","сяють":"glowing","«Сироватка з вітаміном C творить дива, пігментація стала світлішою за місяць.»":"“The vitamin C serum works wonders, my dark spots faded in a month.”",
+"«Тест шкіри допоміг обрати крем, нарешті без висипань.»":"“The skin quiz helped me pick a cream, finally no breakouts.”","«Замовила ввечері, а вранці вже отримала. І пробники в подарунок!»":"“Ordered in the evening, got it the next morning. And free samples!”",
+"Катерина":"Kateryna","Оксана":"Oksana","Валерія":"Valeria","© GLOW · Київ · Демо-магазин тарифу Shop від":"© GLOW · Kyiv · Shop plan demo by",
+"Сироватка з вітаміном C":"Vitamin C serum","Зволожувальний крем":"Moisturising cream","Тонер з центелою":"Centella toner","Сироватка з ніацинамідом":"Niacinamide serum","Нічний крем":"Night cream","Набір для подорожей":"Travel kit",
+"Сироватки":"Serums","Креми":"Creams","Тонери":"Toners","Набори":"Sets","Радимо почати з:":"We suggest starting with:"},
+ro:{"Каталог":"Catalog","Тест шкіри":"Test de ten","Відгуки":"Recenzii","Шкіра, що":"Un ten care","сяє":"strălucește","сама":"de la sine",
+"Чиста корейська та українська косметика. Без парабенів, не тестується на тваринах. Доставка за 1 день.":"Cosmetice curate, coreene și ucrainene. Fără parabeni, netestate pe animale. Livrare în 1 zi.",
+"До каталогу":"Vezi catalogul","Сироватка":"Ser","−15% на перше замовлення":"−15% la prima comandă","Гіалуронова кислота":"Acid hialuronic","Ніацинамід":"Niacinamidă","Вітамін C":"Vitamina C","Центела":"Centella","Керамиди":"Ceramide","Пептиди":"Peptide",
+"Наші":"Hiturile","хіти":"noastre","Який у вас":"Ce tip de","тип шкіри?":"ten ai?","Оберіть, і ми підкажемо, з чого почати.":"Alege și îți spunem cu ce să începi.",
+"Суха":"Uscat","стягує після вмивання":"se strânge după spălare","Жирна":"Gras","блищить до обіду":"strălucește până la prânz","Комбінована":"Mixt","Т-зона блищить":"zona T strălucește","Чутлива":"Sensibil","швидко червоніє":"se înroșește ușor",
+"Вони вже":"Ele deja","сяють":"strălucesc","«Сироватка з вітаміном C творить дива, пігментація стала світлішою за місяць.»":"„Serul cu vitamina C face minuni, petele s-au estompat într-o lună.”",
+"«Тест шкіри допоміг обрати крем, нарешті без висипань.»":"„Testul de ten m-a ajutat să aleg crema, în sfârșit fără coșuri.”","«Замовила ввечері, а вранці вже отримала. І пробники в подарунок!»":"„Am comandat seara și a doua zi dimineață l-am primit. Plus mostre cadou!”",
+"Катерина":"Katerina","Оксана":"Oksana","Валерія":"Valeria","© GLOW · Київ · Демо-магазин тарифу Shop від":"© GLOW · Kiev · Magazin demo pentru pachetul Magazin de la",
+"Сироватка з вітаміном C":"Ser cu vitamina C","Зволожувальний крем":"Cremă hidratantă","Тонер з центелою":"Toner cu centella","Сироватка з ніацинамідом":"Ser cu niacinamidă","Нічний крем":"Cremă de noapte","Набір для подорожей":"Set de călătorie",
+"Сироватки":"Seruri","Креми":"Creme","Тонери":"Tonere","Набори":"Seturi","Радимо почати з:":"Îți recomandăm să începi cu:"}};
+window.TITLES={uk:'GLOW — доглядова косметика',en:'GLOW — skincare',ro:'GLOW — cosmetice de îngrijire'};
+const REC=['Зволожувальний крем','Сироватка з ніацинамідом','Тонер з центелою','Сироватка з вітаміном C'];let QI=-1;
+const showRec=()=>{if(QI<0)return;document.getElementById('res').textContent=tr('Радимо почати з:')+' '+tr(REC[QI])};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{QI=+b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',x==b));showRec()});
+document.addEventListener('langchange',showRec);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script src="shop.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

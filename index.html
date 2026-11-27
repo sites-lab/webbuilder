@@ -104,7 +104,16 @@ ul.ticks li:before{content:"";position:absolute;left:0;top:8px;width:20px;height
 .ex-top:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.18);right:-40px;top:-60px}
 .ex-top svg{width:52px;height:52px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:transform .5s var(--ease)}
 .ex:hover .ex-top svg{transform:scale(1.1) rotate(-4deg)}
-.ex a{color:var(--p1);font-weight:650;text-decoration:none}
+.ex a,.exb{color:var(--p1);font-weight:650;text-decoration:none}
+.exb{border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left}
+.exl{display:grid;gap:10px;margin-top:18px}
+.exi{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;border:1px solid var(--line,#ece9fb);text-decoration:none;color:inherit;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.exi:hover{transform:translateY(-2px);border-color:transparent;box-shadow:0 12px 28px -10px rgba(99,102,241,.45)}
+.exi-img{width:76px;height:76px;border-radius:14px;overflow:hidden;flex:none}
+.exi-img img{width:100%;height:100%;object-fit:cover;display:block}
+.exi b{display:block;font-size:1.02rem}
+.exi small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:2px}
+.exi>svg{width:20px;height:20px;flex:none;margin-left:auto;color:var(--p1)}
 
 /* steps */
 .steps{counter-reset:s}
@@ -288,6 +297,15 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
   </button>
 </div>
 
+<dialog id="exd">
+  <div class="dlg">
+    <button class="x" type="button" onclick="exd.close()" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3 id="exd-t"></h3>
+    <p class="muted" id="exd-s"></p>
+    <div class="exl" id="exd-l"></div>
+  </div>
+</dialog>
+
 <dialog id="dlg">
   <div class="dlg">
     <button class="x" type="button" onclick="dlg.close()" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -338,7 +356,14 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
 // One monthly price, everything included. Yearly = 10 × monthly (2 months free).
 const PKGS=[{id:'basic',price:19},{id:'standard',price:35,hot:1},{id:'premium',price:69}];
 const DOM_PRICE={ro:8,com:12,eu:5}; // your yearly price in € per domain ending; other endings = price on request
-const EX_LINKS=['https://example-sites.github.io/coffee-shop-example/','https://example-sites.github.io/cofeemenu/','https://telmishop.netlify.app'];
+// demo pages in /demo, one row per example card (Start, Business, Shop); images are the demos' own hero photos
+const EX_DEMOS=[[['photo','1519741497674-611481863552'],['plumber','1585704032915-c3400ca199e7'],['dentist','1606811971618-4486d14f3f99']],
+ [['business','1560066984-138dadb4c035'],['cafe','1501339847302-ac426a4a7cbb'],['build','1503387762-592deb58ef4e']],
+ [['flowers','1487070183336-b863922373d4'],['sneakers','1542291026-7eec264c27ff'],['glow','1620916566398-39f1143ab7be']]];
+let EXI=-1;
+function openEx(i){EXI=i;const t=T[L];$('#exd-t').textContent=t.ex[i][0];$('#exd-s').textContent=t['ex.pick'];
+ $('#exd-l').innerHTML=EX_DEMOS[i].map(([f,img],j)=>`<a class="exi" href="demo/${f}.html?lang=${L}" target="_blank" rel="noopener"><span class="exi-img" style="background:${EX_BG[i]}">${img?`<img src="https://images.unsplash.com/photo-${img}?w=200&q=60&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><b>${t.exd[i][j][0]}</b><small>${t.exd[i][j][1]}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`).join('');
+ if(!exd.open)exd.showModal()}
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
 const EX_ICON=[SV+'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
  SV+'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c-.6 1 .6 2 0 3M12 2.5c-.6 1 .6 2 0 3"/></svg>',
@@ -358,7 +383,11 @@ en:{
  extras:['Your own domain (.ro / .com)','Hosting & SSL','Works on phones','Changes when you ask','Support on WhatsApp'],
  'bl.label':'How do you want to pay?','bl.month':'Monthly','bl.year':'Yearly','bl.free':'2 months free',
  'ex.title':'Example websites','ex.sub':'Open them on your phone — this is what your customers will see.','ex.view':'View example →',
- ex:[['Business card site','Clean, professional page for your products or services.'],['Café website','Menu, photo gallery and map for cafés and restaurants.'],['Online shop','Catalogue, cart, checkout and payments.']],
+ ex:[['Business card site','Clean, professional page for your products or services.'],['Business website','Prices, gallery, map and booking for cafés, salons and services.'],['Online shop','Catalogue, cart, customer accounts and chat.']],
+ 'ex.pick':'Pick an example to open it:',
+ exd:[[['Photographer','Minimal black & white portfolio'],['Plumber 24/7','Big call and WhatsApp buttons'],['Dental clinic','Fresh, calm design with online booking']],
+  [['Beauty salon','Prices, team and booking'],['Café','Menu with tabs and table reservations'],['Construction company','Before/after slider and estimate form']],
+  [['Flower shop','Cart, account, chat and subscriptions'],['Sneaker store','Bold design and a launch countdown'],['Skincare shop','Skin-type quiz, cart and chat']]],
  'pr.title':'How it works','pr.sub':'Four easy steps. You only talk to us — we handle the technical part.',
  pr:[['We talk','Tell us about your business on WhatsApp, Telegram or by phone.'],['We design','We make a modern look that fits your brand.'],['We build','We build a fast website that works on every phone.'],['You go live','Your site is online. We keep it updated for you.']],
  'faq.title':'Questions',
@@ -390,7 +419,11 @@ ro:{
  extras:['Domeniul tău (.ro / .com)','Hosting și SSL','Merge pe telefon','Modificări la cerere','Suport pe WhatsApp'],
  'bl.label':'Cum vrei să plătești?','bl.month':'Lunar','bl.year':'Anual','bl.free':'2 luni gratis',
  'ex.title':'Exemple de site-uri','ex.sub':'Deschide-le pe telefon — așa le vor vedea clienții tăi.','ex.view':'Vezi exemplul →',
- ex:[['Site de prezentare','Pagină curată și profesională pentru produse sau servicii.'],['Site pentru cafenea','Meniu, galerie foto și hartă pentru cafenele și restaurante.'],['Magazin online','Catalog, coș, checkout și plăți.']],
+ ex:[['Site de prezentare','Pagină curată și profesională pentru produse sau servicii.'],['Site pentru afacere','Prețuri, galerie, hartă și programări pentru cafenele, saloane și servicii.'],['Magazin online','Catalog, coș, cont de client și chat.']],
+ 'ex.pick':'Alege un exemplu ca să-l deschizi:',
+ exd:[[['Fotograf','Portofoliu minimalist alb-negru'],['Instalator non-stop','Butoane mari de apel și WhatsApp'],['Clinică stomatologică','Design proaspăt și programări online']],
+  [['Salon de înfrumusețare','Prețuri, echipă și programări'],['Cafenea','Meniu cu taburi și rezervări'],['Firmă de construcții','Comparație înainte/după și cerere de deviz']],
+  [['Florărie','Coș, cont, chat și abonamente'],['Magazin de sneakers','Design îndrăzneț și numărătoare inversă'],['Magazin de cosmetice','Test de ten, coș și chat']]],
  'pr.title':'Cum lucrăm','pr.sub':'Patru pași simpli. Tu doar vorbești cu noi — partea tehnică e treaba noastră.',
  pr:[['Vorbim','Ne povestești despre afacere pe WhatsApp, Telegram sau la telefon.'],['Desenăm','Facem un design modern, potrivit brandului tău.'],['Construim','Facem un site rapid, care merge pe orice telefon.'],['Ești online','Site-ul e live. Noi îl ținem la zi pentru tine.']],
  'faq.title':'Întrebări',
@@ -422,7 +455,11 @@ uk:{
  extras:['Ваш домен (.ro / .com)','Хостинг і SSL','Працює на телефонах','Зміни на ваше прохання','Підтримка у WhatsApp'],
  'bl.label':'Як ви хочете платити?','bl.month':'Щомісяця','bl.year':'За рік','bl.free':'2 міс. безкоштовно',
  'ex.title':'Приклади сайтів','ex.sub':'Відкрийте їх на телефоні — саме так їх побачать ваші клієнти.','ex.view':'Переглянути →',
- ex:[['Сайт-візитка','Чиста професійна сторінка для товарів чи послуг.'],['Сайт кав’ярні','Меню, фотогалерея та карта для кафе й ресторанів.'],['Інтернет-магазин','Каталог, кошик, оформлення та оплата.']],
+ ex:[['Сайт-візитка','Чиста професійна сторінка для товарів чи послуг.'],['Сайт для бізнесу','Ціни, галерея, карта та запис для кафе, салонів і послуг.'],['Інтернет-магазин','Каталог, кошик, кабінет клієнта та чат.']],
+ 'ex.pick':'Оберіть приклад, щоб відкрити його:',
+ exd:[[['Фотограф','Мінімалістичне чорно-біле портфоліо'],['Сантехнік 24/7','Великі кнопки дзвінка та WhatsApp'],['Стоматологія','Свіжий дизайн і онлайн-запис']],
+  [['Салон краси','Ціни, команда та запис'],['Кав’ярня','Меню з вкладками та бронювання'],['Будівельна компанія','Слайдер до/після та форма кошторису']],
+  [['Квіткова крамниця','Кошик, акаунт, чат і підписка'],['Магазин кросівок','Сміливий дизайн і таймер релізу'],['Магазин косметики','Тест типу шкіри, кошик і чат']]],
  'pr.title':'Як ми працюємо','pr.sub':'Чотири прості кроки. Ви лише спілкуєтесь з нами — технічну частину беремо на себе.',
  pr:[['Розмова','Розкажіть про свій бізнес у WhatsApp, Telegram чи телефоном.'],['Дизайн','Створюємо сучасний вигляд під ваш бренд.'],['Розробка','Робимо швидкий сайт, що працює на будь-якому телефоні.'],['Запуск','Сайт онлайн. Ми підтримуємо його актуальним.']],
  'faq.title':'Питання',
@@ -495,7 +532,7 @@ function render(lang){
   const incl=`<b>${t['pk.incl']}</b><ul class="ticks">${t.extras.map(x=>`<li>${x}</li>`).join('')}</ul><p class="muted">${BILL==='year'?'':t['pk.note']}</p>`;
   $('#extras').innerHTML=incl; $('#f-incl').innerHTML=incl;
   $('#rate').textContent=isUAH()?fill(t.rate,{d:RATE_DATE,r:RATE.toFixed(2)}):'';
-  $('#exs').innerHTML=t.ex.map(([n,d],i)=>`<div class="card ex"><div class="ex-top" style="background:${EX_BG[i]}">${EX_ICON[i]}</div><h3>${n}</h3><p class="muted" style="flex:1;margin:8px 0 16px">${d}</p><a href="${EX_LINKS[i]}" target="_blank" rel="noopener">${t['ex.view']}</a></div>`).join('');
+  $('#exs').innerHTML=t.ex.map(([n,d],i)=>`<div class="card ex"><div class="ex-top" style="background:${EX_BG[i]}">${EX_ICON[i]}</div><h3>${n}</h3><p class="muted" style="flex:1;margin:8px 0 16px">${d}</p><button class="exb" type="button" data-ex="${i}">${t['ex.view']}</button></div>`).join(''); if(exd.open)openEx(EXI);
   $('#steps').innerHTML=t.pr.map(([n,d],i)=>`<div class="card"><div class="num">${i+1}</div><h3>${n}</h3><p class="muted">${d}</p></div>`).join('');
   $('#faqs').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
   // order form
@@ -567,10 +604,12 @@ document.addEventListener('click',e=>{
   const dm=e.target.closest('[data-dm]'); if(dm){DM=dm.dataset.dm;render(L);[...$('#f-doms').children].forEach(check)}
   if(e.target.id==='f-addd') addDomain().querySelector('input').focus();
   const rm=e.target.closest('.dom button'); if(rm){const row=rm.closest('#f-doms>div'); if($('#f-doms').children.length>1)row.remove(); else{row.querySelector('input').value='';row.dataset.st=''} update()}
+  const ex=e.target.closest('[data-ex]'); if(ex)openEx(+ex.dataset.ex);
   const o=e.target.closest('[data-order]'); if(o){$('#f-pkg').value=o.dataset.order;update();$('#orderForm').hidden=false;$('#done').hidden=true;$('#f-err').textContent='';dlg.showModal()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleFab(false)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // tap outside closes
+exd.addEventListener('click',e=>{if(e.target===exd)exd.close()});
 $('#orderForm').addEventListener('change',update);
 $('#f-doms').addEventListener('input',e=>{const d=e.target.closest('#f-doms>div'); d.dataset.st=''; update(); clearTimeout(d._t); d._t=setTimeout(()=>check(d),600)});
 
