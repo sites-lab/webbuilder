@@ -59,7 +59,13 @@ summary::-webkit-details-marker{display:none}
 .ord{margin:0;border:0;padding:0}.ord>summary{color:var(--text);align-items:center;flex-wrap:nowrap}
 .ord>summary:after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s;flex:none}
 .ord[open]>summary:after{transform:rotate(-135deg);margin:4px 4px 0 0}.ord>summary>div{flex:1}
-.o-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn-del{background:#fee2e2;color:#dc2626;border:0}
+.o-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#auth:not([hidden]){min-height:calc(100dvh - 170px);display:grid;align-content:center} /* sign-in card sits in the middle of the screen */
+.o-line{color:var(--muted);font-size:.85rem;margin:8px 0 0;overflow-wrap:anywhere}
+.ord .steps{margin:14px 0 4px}
+.pay-d{margin-top:12px}.pay-d>summary,.chat>summary{display:flex;align-items:center;gap:8px}
+.pay-d>summary:before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M3 10h18M7 15h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M3 10h18M7 15h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.pay-d .pay{margin-top:10px}.btn-del{background:#fee2e2;color:#dc2626;border:0}
 .ed{display:grid;gap:10px;margin-top:14px}.ed label{display:grid;gap:4px;font-size:.85rem;font-weight:650}.ed input,.ed textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%}
 .msgs{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:320px;overflow:auto}
 .m{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.92rem;background:var(--soft);align-self:flex-start;white-space:pre-wrap;word-break:break-word}
@@ -118,6 +124,8 @@ header{position:sticky}
 @media(prefers-reduced-motion:reduce){.xmas .snow,.xmas .snow:after,.xmas .lights,.xmas .orn{animation:none}}
 </style>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js">
+<link rel="stylesheet" href="theme.css">
+<script>try{if(localStorage.getItem('wb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 <div class="snow" aria-hidden="true"></div>
@@ -175,6 +183,7 @@ header{position:sticky}
 <script>// signed-out visitors see the sign-in form at once, before Firebase loads (hint saved on the last visit)
 try{if(localStorage.getItem('wb-in')!=='1'){document.getElementById('loading').hidden=true;document.getElementById('auth').hidden=false}}catch(e){}</script>
 <script src="firebase-config.js"></script>
+<script src="menu.js" defer></script>
 <script src="pay.js"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
@@ -194,7 +203,7 @@ const T={
   e:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please check the email.','auth/too-many-requests':'Too many tries. Wait a minute and try again.',x:'Something went wrong. Please try again.'},
   chT:'Chat with us',chS:'Ask anything. We usually reply within minutes.',chHi:'Hi {n}! Write here anytime: questions, changes for your site, photos you want to add.',chErr:'Could not send. Please try again.',
   
-  edit:'Edit',del:'Delete order',save:'Save',cancel:'Cancel',notes:'Notes',delQ:'Delete this order? This cannot be undone.',locked:'We are already working on this order. To change it, write to us in the chat.',
+  payH:'How to pay',edit:'Edit',del:'Delete order',save:'Save',cancel:'Cancel',notes:'Notes',delQ:'Delete this order? This cannot be undone.',locked:'We are already working on this order. To change it, write to us in the chat.',
   plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Video ads'}},
  ro:{out:'Ieși',name:'Numele tău',phone:'Telefon',pass:'Parolă',forgot:'Ai uitat parola?',new:'Site nou',
   inT:'Intră în cont',inS:'Urmărește comanda și vorbește cu noi.',inB:'Intră',toUp:'Creează cont',
@@ -206,7 +215,7 @@ const T={
   e:{'auth/invalid-credential':'Email sau parolă greșite.','auth/wrong-password':'Email sau parolă greșite.','auth/user-not-found':'Nu există cont cu acest email.','auth/email-already-in-use':'Acest email are deja cont. Intră în cont.','auth/weak-password':'Parola trebuie să aibă minim 6 caractere.','auth/invalid-email':'Verifică emailul.','auth/too-many-requests':'Prea multe încercări. Așteaptă un minut.',x:'Ceva n-a mers. Încearcă din nou.'},
   chT:'Scrie-ne',chS:'Întreabă orice. De obicei răspundem în câteva minute.',chHi:'Salut {n}! Scrie-ne oricând: întrebări, modificări pentru site, poze pe care vrei să le adaugi.',chErr:'Nu s-a trimis. Încearcă din nou.',
   
-  edit:'Modifică',del:'Șterge comanda',save:'Salvează',cancel:'Anulează',notes:'Detalii',delQ:'Ștergi comanda? Nu se poate anula.',locked:'Lucrăm deja la această comandă. Pentru modificări, scrie-ne în chat.',
+  payH:'Cum plătești',edit:'Modifică',del:'Șterge comanda',save:'Salvează',cancel:'Anulează',notes:'Detalii',delQ:'Ștergi comanda? Nu se poate anula.',locked:'Lucrăm deja la această comandă. Pentru modificări, scrie-ne în chat.',
   plans:{basic:'Start',standard:'Business',premium:'Magazin',video:'Clipuri video'}},
  uk:{out:'Вийти',name:'Ваше ім’я',phone:'Телефон',pass:'Пароль',forgot:'Забули пароль?',new:'Новий сайт',
   inT:'Вхід у кабінет',inS:'Стежте за статусом замовлення та пишіть нам.',inB:'Увійти',toUp:'Створити кабінет',
@@ -218,11 +227,11 @@ const T={
   e:{'auth/invalid-credential':'Неправильний email або пароль.','auth/wrong-password':'Неправильний email або пароль.','auth/user-not-found':'Кабінету з цим email немає.','auth/email-already-in-use':'На цей email вже є кабінет. Увійдіть.','auth/weak-password':'Пароль мінімум 6 символів.','auth/invalid-email':'Перевірте email.','auth/too-many-requests':'Забагато спроб. Зачекайте хвилину.',x:'Щось пішло не так. Спробуйте ще раз.'},
   chT:'Чат з нами',chS:'Запитуйте що завгодно. Зазвичай відповідаємо за кілька хвилин.',chHi:'Вітаємо, {n}! Пишіть сюди будь-коли: питання, зміни для сайту, фото, які хочете додати.',chErr:'Не вдалося надіслати. Спробуйте ще раз.',
   
-  edit:'Змінити',del:'Видалити замовлення',save:'Зберегти',cancel:'Скасувати',notes:'Деталі',delQ:'Видалити це замовлення? Цю дію не можна скасувати.',locked:'Ми вже працюємо над цим замовленням. Щоб змінити його, напишіть нам у чат.',
+  payH:'Як оплатити',edit:'Змінити',del:'Видалити замовлення',save:'Зберегти',cancel:'Скасувати',notes:'Деталі',delQ:'Видалити це замовлення? Цю дію не можна скасувати.',locked:'Ми вже працюємо над цим замовленням. Щоб змінити його, напишіть нам у чат.',
   plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Рекламні відео'}}
 };
 const STEP={pending:0,accepted:1,paid:1,in_progress:2,completed:3};const BAD=['cancelled','rejected','declined'];
-let L='en',mode='in',orders=[],unsub=[],openChats=new Set(),openOrd=new Set(),editing=null;
+let L='en',mode=location.hash==='#up'?'up':'in',orders=[],unsub=[],openChats=new Set(),openOrd=new Set(),openPay=new Set(),editing=null;
 try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('preferred-language')||''}catch(e){}
 if(!T[L])L=/^ro/.test(navigator.language)?'ro':/^(uk|ru)/.test(navigator.language)?'uk':'en';
 const t=()=>T[L],fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -302,18 +311,17 @@ function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();renderC
   const price=o.total_uah&&L==='uk'?Number(o.total_uah).toLocaleString('uk-UA')+' грн':'€'+(o.total_price??o.package_price??'');
   const msgs=o.messages||[];
   return `<article class="card" data-id="${o._id}">
-   <details class="ord" ${openOrd.has(o._id)?'open':''}><summary class="o-head"><div><div class="o-id">${esc(x.plans[o.service_type]||o.service_type||'—')}</div><div class="o-sub">${when(o.timestamp)}</div></div><span class="pill ${s==='completed'?'done':bad?'bad':''}">${esc(x.stx[s]||s)}</span></summary>
-   <div class="o-sub" style="margin-top:10px">${esc(o.order_id||o._id)}</div>
+   <details class="ord" ${openOrd.has(o._id)?'open':''}><summary class="o-head"><div><div class="o-id">${esc(x.plans[o.service_type]||o.service_type||'—')}</div><div class="o-sub">${when(o.timestamp)} · ${esc(o.service_type==='video'?o.total_local||'':price)}${o.billing==='yearly'?x.py:o.billing==='monthly'?x.pm:''}</div></div><span class="pill ${s==='completed'?'done':bad?'bad':''}">${esc(x.stx[s]||s)}</span></summary>
    ${bad?'':`<div class="steps">${x.st.map((n,i)=>`<div class="st ${i<=k?'on':''}"><i></i>${n}</div>`).join('')}</div>`}
-   <div class="info"><div><b>${x.plan}</b>${esc(x.plans[o.service_type]||o.service_type||'—')}</div><div><b>${x.bill}</b>${o.billing==='yearly'?x.yearly:o.billing==='monthly'?x.monthly:'—'}</div>
-    <div><b>${x.total}</b>${o.service_type==='video'?esc(o.total_local||''):esc(price)}${o.billing==='yearly'?x.py:o.billing==='monthly'?x.pm:''}</div><div><b>${x.dom}</b>${esc(o.domain_name||'—')}</div>${o.additional_notes?`<div style="grid-column:1/-1"><b>${x.notes}</b>${esc(o.additional_notes)}</div>`:''}</div>
-   ${(s==='pending'||s==='accepted')&&!o.paid?payBox(o.order_id||o._id,o.service_type==='video'?o.total_local:price):''}
+   <p class="o-line">${esc(o.order_id||o._id)} · ${o.billing==='yearly'?x.yearly:o.billing==='monthly'?x.monthly:esc(x.plans.video)}${o.domain_name?' · '+esc(o.domain_name):''}</p>${o.additional_notes?`<p class="o-line">${esc(o.additional_notes)}</p>`:''}
+   ${(s==='pending'||s==='accepted')&&!o.paid?`<details class="pay-d" ${openPay.has(o._id)?'open':''}><summary>${x.payH}</summary>${payBox(o.order_id||o._id)}</details>`:''}
    ${editing===o._id?`<form class="ed"><label>${x.name}<input name="customer_name" value="${esc(o.customer_name)}" maxlength="100" required></label><label>${x.phone}<input name="customer_phone" type="tel" value="${esc(o.customer_phone)}" maxlength="30"></label>${o.service_type==='video'?'':`<label>${x.dom}<input name="domain_name" value="${esc(o.domain_name)}" maxlength="100"></label>`}<label>${x.notes}<textarea name="additional_notes" rows="3" maxlength="1500">${esc(o.additional_notes)}</textarea></label><div class="o-act"><button class="btn btn-main btn-sm">${x.save}</button><button type="button" class="btn btn-line btn-sm ed-x">${x.cancel}</button></div></form>`
     :s==='pending'?`<div class="o-act"><button type="button" class="btn btn-line btn-sm ed-go">${x.edit}</button><button type="button" class="btn btn-sm btn-del">${x.del}</button></div>`:bad?'':`<p class="muted" style="font-size:.85rem;margin-top:12px">${x.locked}</p>`}
    <details class="chat" ${openChats.has(o._id)?'open':''}><summary>${x.chat} (${msgs.length})</summary>
     <div class="msgs">${msgs.length?msgs.map(m=>`<div class="m ${m.from==='admin'?'':'me'}">${esc(m.text)}<small>${m.from==='admin'?x.team:x.you} · ${when(m.timestamp)}</small></div>`).join(''):`<p class="muted" style="font-size:.9rem">${x.noMsg}</p>`}</div>
     <form class="send"><input placeholder="${x.write}" aria-label="${x.write}" maxlength="1000"><button class="btn btn-main btn-sm">${x.send}</button></form>
    </details></details></article>`}).join('');
+ document.querySelectorAll('#orders details.pay-d').forEach(d=>{const id=d.closest('[data-id]').dataset.id;d.ontoggle=()=>d.open?openPay.add(id):openPay.delete(id)});
  document.querySelectorAll('#orders details.ord').forEach(d=>{const id=d.closest('[data-id]').dataset.id;d.ontoggle=()=>d.open?openOrd.add(id):openOrd.delete(id)});
  document.querySelectorAll('#orders details.chat').forEach(d=>{const id=d.closest('[data-id]').dataset.id;
   d.ontoggle=()=>{d.open?openChats.add(id):openChats.delete(id);const m=d.querySelector('.msgs');m.scrollTop=m.scrollHeight};if(d.open){const m=d.querySelector('.msgs');m.scrollTop=m.scrollHeight}});
@@ -337,6 +345,7 @@ $('#orders').addEventListener('submit',async e=>{const f=e.target;if(!f.classLis
  catch(err){console.warn(err);b.disabled=false;alertLine(f,t().e.x)}});
 function alertLine(f,msg){let p=f.nextElementSibling;if(!p||!p.classList.contains('err')){p=document.createElement('p');p.className='err';f.after(p)}p.textContent=msg}
 
+addEventListener('wb-name',e=>{profile={...profile,displayName:e.detail};renderPanel()}); // name changed in the header menu
 setLang(L);
 </script>
 </body>

@@ -1,0 +1,6 @@
+# Deploy the Cloudflare Worker (telegram alerts + order emails): npx wrangler deploy
+# Secrets TG_BOT, TG_CHAT, BREVO_KEY live only in Cloudflare (npx wrangler secret put NAME).
+name = "webbuilder-tg"
+main = "telegram-worker.js"
+compatibility_date = "2025-01-01"
+keep_vars = true

@@ -258,7 +258,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p1);box-sha
 .err{color:var(--red);font-size:.9rem;min-height:1.2em;margin-bottom:8px}
 #f-send{width:100%}
 .done-ico{width:72px;height:72px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;margin:0 auto 14px;animation:pop .5s var(--ease)}
-#done{text-align:center}#done .box{text-align:left}
+#done{text-align:center}.d-mail{color:var(--green);font-weight:650;font-size:.88rem;margin-top:6px}.d-mail:empty{display:none}#done .box{text-align:left}
 
 /* floating contact button */
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
@@ -313,6 +313,8 @@ section.chat{padding:0}.chat-err:empty{display:none}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="theme.css">
+<script>try{if(localStorage.getItem('wb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -521,8 +523,8 @@ section.chat{padding:0}.chat-err:empty{display:none}
       <div class="done-ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3 data-t="dn.title"></h3>
       <p class="muted" data-t="dn.text"></p>
-      <div class="box"><b data-t="dn.id"></b> <span id="d-id"></span><br><b data-t="dn.dep"></b> <span id="d-dep"></span></div>
       <p class="muted" data-t="dn.bank"></p>
+      <p class="d-mail" id="d-mail" role="status"></p>
       <div id="d-pay"></div>
       <a class="btn btn-line" style="width:100%" id="d-acct" href="account.html" data-t="ac.track"></a>
       <p class="hint" id="d-note"></p>
@@ -586,7 +588,7 @@ en:{
  'dm.checking':'Checking…','dm.inc':'Available — included in your plan','dm.price':'Available — {p}/year','dm.ask':'price on request','dm.taken':'Taken — try another name','dm.unknown':'We will check this one for you','dm.bad':'Write it like: mybusiness.ro','dm.own':'We connect it for free',
  'dm.fix':'One of the domains is taken or wrong. Change it or remove it.',
  'sm.plan':'Plan','sm.doms':'Extra domains','sm.now':'Pay now',
- 'dn.title':'Done!','dn.text':'We will call you within 24 hours to talk about your website.','dn.id':'Order ID:','dn.dep':'Pay now:','dn.bank':'You pay after our call, by bank transfer. Use the order ID as the payment reference.'
+ 'dn.title':'Done!','dn.text':'We will call you within 24 hours to talk about your website.','dn.id':'Order ID:','dn.dep':'Pay now:','dn.bank':'You pay after our call. Choose how to pay:','dn.mail':'We also sent all of this to {e}.'
 },
 ro:{
  'nav.packages':'Prețuri','nav.examples':'Exemple','nav.process':'Cum lucrăm','nav.faq':'Întrebări','nav.contact':'Contact',
@@ -623,7 +625,7 @@ ro:{
  'dm.checking':'Se verifică…','dm.inc':'Disponibil — inclus în plan','dm.price':'Disponibil — {p}/an','dm.ask':'preț la cerere','dm.taken':'Ocupat — încearcă alt nume','dm.unknown':'Îl verificăm noi pentru tine','dm.bad':'Scrie așa: afacereamea.ro','dm.own':'Îl conectăm gratuit',
  'dm.fix':'Unul dintre domenii este ocupat sau greșit. Schimbă-l sau șterge-l.',
  'sm.plan':'Plan','sm.doms':'Domenii extra','sm.now':'Plătești acum',
- 'dn.title':'Gata!','dn.text':'Te sunăm în 24 de ore să vorbim despre site-ul tău.','dn.id':'ID comandă:','dn.dep':'De plată:','dn.bank':'Plătești după discuția noastră, prin transfer bancar. Folosește ID-ul comenzii ca referință.'
+ 'dn.title':'Gata!','dn.text':'Te sunăm în 24 de ore să vorbim despre site-ul tău.','dn.id':'ID comandă:','dn.dep':'De plată:','dn.bank':'Plătești după discuția noastră. Alege cum plătești:','dn.mail':'Ți-am trimis totul și pe email, la {e}.'
 },
 uk:{
  'nav.packages':'Ціни','nav.examples':'Приклади','nav.process':'Як ми працюємо','nav.faq':'Питання','nav.contact':'Контакти',
@@ -660,7 +662,7 @@ uk:{
  'dm.checking':'Перевіряємо…','dm.inc':'Вільний — входить у план','dm.price':'Вільний — {p}/рік','dm.ask':'ціна за запитом','dm.taken':'Зайнятий — спробуйте іншу назву','dm.unknown':'Ми перевіримо його для вас','dm.bad':'Пишіть так: mybusiness.com','dm.own':'Підключимо безкоштовно',
  'dm.fix':'Один із доменів зайнятий або написаний неправильно. Змініть або видаліть його.',
  'sm.plan':'План','sm.doms':'Додаткові домени','sm.now':'До сплати зараз',
- 'dn.title':'Готово!','dn.text':'Ми зателефонуємо вам протягом 24 годин, щоб обговорити сайт.','dn.id':'Номер замовлення:','dn.dep':'До сплати:','dn.bank':'Оплата після нашої розмови, банківським переказом. Вкажіть номер замовлення як призначення платежу.',
+ 'dn.title':'Готово!','dn.text':'Ми зателефонуємо вам протягом 24 годин, щоб обговорити сайт.','dn.id':'Номер замовлення:','dn.dep':'До сплати:','dn.bank':'Оплата після нашої розмови. Оберіть спосіб оплати:','dn.mail':'Ми також надіслали все це на {e}.',
  'rate':'Ціни в гривнях за офіційним курсом НБУ на {d}: 1 € = {r} грн, округлено вгору до 50 грн.'
 }};
 
@@ -855,8 +857,11 @@ async function ensureAccount(email,pass,name,phone){const {auth,au,db,fs}=await 
   catch(e){if(e.code!=='auth/email-already-in-use')throw e}
   try{const c=await au.signInWithEmailAndPassword(auth,email,pass);return {uid:c.user.uid,made:'old'}}catch(e){return {uid:'',made:'exists'}}}
 async function saveOrder(order){const {db,fs}=await fb();
-  await fs.addDoc(fs.collection(db,'orders'),{...order,timestamp:fs.serverTimestamp(),status:'pending'});
+  return (await fs.addDoc(fs.collection(db,'orders'),{...order,timestamp:fs.serverTimestamp(),status:'pending'})).id;
 }
+// confirmation email with the payment details (sent by the Cloudflare worker; it reads the order with the customer's own token)
+async function mailOrder(doc){try{const {auth}=await fb(),u=auth.currentUser;if(!u||!doc)return false;
+  return (await fetch(TG_WORKER+'/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({doc,token:await u.getIdToken()})})).ok}catch(e){return false}}
 
 $('#orderForm').addEventListener('submit',async e=>{
   e.preventDefault(); const t=T[L], f=e.target;
@@ -875,12 +880,13 @@ $('#orderForm').addEventListener('submit',async e=>{
   if(isUAH()) Object.assign(order,{total_uah:planShown(pkg)+extras.reduce((a,e)=>a+uah(e),0),eur_uah_rate:RATE,rate_date:RATE_DATE});
   const shown=$('#f-total').textContent;
   const btn=$('#f-send'); btn.disabled=true; btn.textContent=t['or.sending']; $('#f-err').textContent='';
-  let acct={uid:'',made:''};
-  try{ acct=await ensureAccount(email,pass,name,phone); if(acct.uid) order.user_uid=acct.uid; await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
+  let acct={uid:'',made:''},doc='';
+  try{ acct=await ensureAccount(email,pass,name,phone); if(acct.uid) order.user_uid=acct.uid; doc=await saveOrder(order) }catch(err){ console.error(err); $('#f-err').textContent=t['or.fail']; btn.disabled=false; btn.textContent=t['or.send']; return }
   notifyTelegram(order,shown); // a failed alert never blocks the order, it's already saved
   if(acct.uid) fb().then(({db,fs})=>fs.setDoc(fs.doc(db,'users',acct.uid),{displayName:name,phone,email:email.toLowerCase(),updatedAt:fs.serverTimestamp()},{merge:true})).catch(()=>{});
   btn.disabled=false; btn.textContent=t['or.send']; f.reset(); $('#f-doms').innerHTML=''; addDomain(); update();
-  $('#d-id').textContent=order.order_id;$('#d-pay').innerHTML=payBox(order.order_id); $('#d-dep').textContent=shown;
+  $('#d-pay').innerHTML=payBox(order.order_id,shown);$('#d-mail').textContent='';
+  mailOrder(doc).then(ok=>{if(ok)$('#d-mail').textContent=fill(t['dn.mail'],{e:order.customer_email})});
   $('#d-note').textContent=acct.made==='new'?t['ac.new']:acct.made==='exists'?t['ac.exists']:''; showSignedIn().catch(()=>{});
   f.hidden=true; $('#done').hidden=false;
 });
@@ -957,5 +963,6 @@ render(start);
 loadRate().then(()=>{if(L==='uk')render(L)});
 </script>
 <script src="firebase-config.js" defer></script>
+<script src="menu.js" defer></script>
 </body>
 </html>
