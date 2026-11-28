@@ -81,17 +81,29 @@ summary::-webkit-details-marker{display:none}
 .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--p1);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
-.sc{margin-top:22px;padding:0;overflow:hidden;scroll-margin-top:80px}
-.sc-h{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--grad);color:#fff}
-.sc-h b{display:block}.sc-h small{opacity:.85;font-size:.82rem}
-.sc-av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;position:relative}
-.sc-av img{width:24px;height:24px}.sc-av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #8b5cf6}
-.sc-m{display:flex;flex-direction:column;gap:8px;padding:16px;max-height:min(420px,55vh);min-height:160px;overflow-y:auto;background:#fafaff;overscroll-behavior:contain}
-.sc-m .m{animation:bin .3s var(--ease)}@keyframes bin{from{opacity:0;transform:translateY(8px)}}
-.sc-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
-.sc-f textarea{flex:1;resize:none;border-radius:22px;min-height:46px;max-height:130px;padding:11px 16px;line-height:1.35}
-.sc-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
-.sc-send:disabled{opacity:.5}
+.sc{margin-top:22px;padding:0;overflow:hidden;scroll-margin-top:80px;border-radius:24px}
+.sc-h{display:flex;gap:12px;align-items:center;padding:14px 14px 14px 16px;background:var(--grad);color:#fff}
+.sc-ht{flex:1;min-width:0}.sc-h b{display:block;font-size:1rem}.sc-h small{opacity:.85;font-size:.8rem;line-height:1.3;display:block}
+.sc-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;position:relative}
+.sc-av img{width:26px;height:26px}.sc-av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #8b5cf6}
+.sc-ic{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff;transition:background .2s,transform .2s}
+.sc-ic:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.sc-m{display:flex;flex-direction:column;gap:6px;padding:16px 14px;height:min(440px,58vh);overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(circle at 1px 1px,rgba(99,102,241,.09) 1px,transparent 0) 0 0/18px 18px,var(--soft)}
+.sc-m .m{position:relative;max-width:82%;padding:9px 13px 7px;border-radius:18px 18px 18px 6px;font-size:.94rem;line-height:1.4;background:var(--card);
+  border:1px solid var(--line);box-shadow:0 2px 6px -3px rgba(30,27,75,.12);animation:bin .3s var(--ease)}
+.sc-m .m.me{border-radius:18px 18px 6px 18px;border:0;background:var(--grad);color:#fff;box-shadow:0 4px 12px -6px rgba(99,102,241,.6)}
+.sc-m .m small{display:block;text-align:right;font-size:.68rem;opacity:.6;margin-top:3px}
+.sc-m .m.hi{max-width:90%}
+@keyframes bin{from{opacity:0;transform:translateY(8px)}}
+.sc-q{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;background:var(--card)}.sc-q:empty{display:none}
+.sc-q button{border:1.5px solid var(--line);background:var(--card);color:var(--p1);border-radius:99px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:650;cursor:pointer;transition:background .2s}
+.sc-q button:hover{background:var(--soft)}
+.sc-f{display:flex;gap:8px;padding:10px 12px 12px;align-items:flex-end;background:var(--card)}
+.sc-f textarea{flex:1;resize:none;border-radius:24px;min-height:46px;max-height:130px;padding:12px 18px;line-height:1.35;background:var(--soft);border-color:transparent}
+.sc-f textarea:focus{outline:none;border-color:var(--p1);background:var(--card)}
+.sc-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer;transition:transform .2s,opacity .2s;box-shadow:0 6px 14px -6px rgba(99,102,241,.7)}
+.sc-send:active{transform:scale(.92)}.sc-send:disabled{opacity:.4;box-shadow:none}
 #sc-err:empty{display:none}#sc-err{padding:0 16px 10px}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(99,102,241,.7);cursor:pointer;z-index:9;transition:transform .2s var(--ease)}
 .fab:active{transform:scale(.92)}
@@ -166,15 +178,13 @@ header{position:sticky}
   </div>
   <div class="orders" id="orders"></div>
   <section class="card sc" id="sc">
-   <div class="sc-h"><div class="sc-av"><img src="rocket.svg" alt=""></div><div><b data-t="chT"></b><small data-t="chS"></small></div></div>
+   <div class="sc-h"><div class="sc-av"><img src="rocket.svg" alt=""></div><div class="sc-ht"><b data-t="chT"></b><small data-t="chS"></small></div>
+    <a class="sc-ic" href="https://t.me/+380755855057" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.4-1.6zM8.6 14.2l9.6-6c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-5z"/></svg></a><a class="sc-ic" href="https://wa.me/40729552767" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.4z"/></svg></a></div>
    <div class="sc-m" id="sc-m" aria-live="polite"></div>
+   <div class="sc-q" id="sc-q"></div>
    <form class="sc-f" id="sc-f"><textarea id="sc-t" rows="1" maxlength="1500"></textarea><button class="sc-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button></form>
    <p class="err" id="sc-err"></p>
   </section>
-  <div class="contact">
-   <a class="btn tg" href="https://t.me/+380755855057" target="_blank" rel="noopener">Telegram</a>
-   <a class="btn wa" href="https://wa.me/40729552767" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
  </section>
 </main>
 
@@ -201,7 +211,7 @@ const T={
   st:['Received','Confirmed','In work','Live'],stx:{pending:'Received',accepted:'Confirmed',paid:'Paid',in_progress:'In work',completed:'Live',cancelled:'Cancelled',rejected:'Cancelled',declined:'Declined'},
   plan:'Plan',bill:'Billing',total:'Total',dom:'Domain',monthly:'Monthly',yearly:'Yearly',pm:' / month',py:' / year',chat:'Messages',write:'Write a message…',send:'Send',noMsg:'No messages yet. Ask us anything here.',you:'You',team:'WebBuilder',
   e:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please check the email.','auth/too-many-requests':'Too many tries. Wait a minute and try again.',x:'Something went wrong. Please try again.'},
-  chT:'Chat with us',chS:'Ask anything. We usually reply within minutes.',chHi:'Hi {n}! Write here anytime: questions, changes for your site, photos you want to add.',chErr:'Could not send. Please try again.',
+  qk:['How much does it cost?','When will my site be ready?','I want to change something','Can I pay by card?'],chT:'Chat with us',chS:'Ask anything. We usually reply within minutes.',chHi:'Hi {n}! Write here anytime: questions, changes for your site, photos you want to add.',chErr:'Could not send. Please try again.',
   
   payH:'How to pay',edit:'Edit',del:'Delete order',save:'Save',cancel:'Cancel',notes:'Notes',delQ:'Delete this order? This cannot be undone.',locked:'We are already working on this order. To change it, write to us in the chat.',
   plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Video ads'}},
@@ -213,7 +223,7 @@ const T={
   st:['Primită','Confirmată','În lucru','Online'],stx:{pending:'Primită',accepted:'Confirmată',paid:'Plătită',in_progress:'În lucru',completed:'Online',cancelled:'Anulată',rejected:'Anulată',declined:'Refuzată'},
   plan:'Pachet',bill:'Plată',total:'Total',dom:'Domeniu',monthly:'Lunar',yearly:'Anual',pm:' / lună',py:' / an',chat:'Mesaje',write:'Scrie un mesaj…',send:'Trimite',noMsg:'Încă nu sunt mesaje. Întreabă-ne orice aici.',you:'Tu',team:'WebBuilder',
   e:{'auth/invalid-credential':'Email sau parolă greșite.','auth/wrong-password':'Email sau parolă greșite.','auth/user-not-found':'Nu există cont cu acest email.','auth/email-already-in-use':'Acest email are deja cont. Intră în cont.','auth/weak-password':'Parola trebuie să aibă minim 6 caractere.','auth/invalid-email':'Verifică emailul.','auth/too-many-requests':'Prea multe încercări. Așteaptă un minut.',x:'Ceva n-a mers. Încearcă din nou.'},
-  chT:'Scrie-ne',chS:'Întreabă orice. De obicei răspundem în câteva minute.',chHi:'Salut {n}! Scrie-ne oricând: întrebări, modificări pentru site, poze pe care vrei să le adaugi.',chErr:'Nu s-a trimis. Încearcă din nou.',
+  qk:['Cât costă?','Când e gata site-ul?','Vreau să schimb ceva','Pot plăti cu cardul?'],chT:'Scrie-ne',chS:'Întreabă orice. De obicei răspundem în câteva minute.',chHi:'Salut {n}! Scrie-ne oricând: întrebări, modificări pentru site, poze pe care vrei să le adaugi.',chErr:'Nu s-a trimis. Încearcă din nou.',
   
   payH:'Cum plătești',edit:'Modifică',del:'Șterge comanda',save:'Salvează',cancel:'Anulează',notes:'Detalii',delQ:'Ștergi comanda? Nu se poate anula.',locked:'Lucrăm deja la această comandă. Pentru modificări, scrie-ne în chat.',
   plans:{basic:'Start',standard:'Business',premium:'Magazin',video:'Clipuri video'}},
@@ -225,7 +235,7 @@ const T={
   st:['Отримано','Підтверджено','У роботі','Онлайн'],stx:{pending:'Отримано',accepted:'Підтверджено',paid:'Оплачено',in_progress:'У роботі',completed:'Онлайн',cancelled:'Скасовано',rejected:'Скасовано',declined:'Відхилено'},
   plan:'Тариф',bill:'Оплата',total:'Сума',dom:'Домен',monthly:'Щомісяця',yearly:'Щороку',pm:' / міс',py:' / рік',chat:'Повідомлення',write:'Напишіть повідомлення…',send:'Надіслати',noMsg:'Повідомлень ще немає. Запитуйте тут що завгодно.',you:'Ви',team:'WebBuilder',
   e:{'auth/invalid-credential':'Неправильний email або пароль.','auth/wrong-password':'Неправильний email або пароль.','auth/user-not-found':'Кабінету з цим email немає.','auth/email-already-in-use':'На цей email вже є кабінет. Увійдіть.','auth/weak-password':'Пароль мінімум 6 символів.','auth/invalid-email':'Перевірте email.','auth/too-many-requests':'Забагато спроб. Зачекайте хвилину.',x:'Щось пішло не так. Спробуйте ще раз.'},
-  chT:'Чат з нами',chS:'Запитуйте що завгодно. Зазвичай відповідаємо за кілька хвилин.',chHi:'Вітаємо, {n}! Пишіть сюди будь-коли: питання, зміни для сайту, фото, які хочете додати.',chErr:'Не вдалося надіслати. Спробуйте ще раз.',
+  qk:['Скільки це коштує?','Коли буде готовий сайт?','Хочу щось змінити','Можна оплатити карткою?'],chT:'Чат з нами',chS:'Запитуйте що завгодно. Зазвичай відповідаємо за кілька хвилин.',chHi:'Вітаємо, {n}! Пишіть сюди будь-коли: питання, зміни для сайту, фото, які хочете додати.',chErr:'Не вдалося надіслати. Спробуйте ще раз.',
   
   payH:'Як оплатити',edit:'Змінити',del:'Видалити замовлення',save:'Зберегти',cancel:'Скасувати',notes:'Деталі',delQ:'Видалити це замовлення? Цю дію не можна скасувати.',locked:'Ми вже працюємо над цим замовленням. Щоб змінити його, напишіть нам у чат.',
   plans:{basic:'Start',standard:'Business',premium:'Shop',video:'Рекламні відео'}}
@@ -286,22 +296,24 @@ const hm=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString({en:'en
 function chatStart(u){unsub.push(F.onSnapshot(F.doc(db,'chats',u.uid),s=>{chatMsgs=(s.exists()&&s.data().messages)||[];renderChat();markRead()},e=>console.warn(e)))}
 function chatName(){const u=auth.currentUser;return profile.displayName||orders[0]?.customer_name||u.email.split('@')[0]}
 function renderChat(){const u=auth.currentUser;if(!u)return;const x=t(),m=$('#sc-m'),end=m.scrollHeight-m.scrollTop-m.clientHeight<60;
- m.innerHTML=`<div class="m">${esc(fill(x.chHi,{n:chatName().split(' ')[0]}))}</div>`+chatMsgs.map(c=>`<div class="m ${c.from==='admin'?'':'me'}">${esc(c.text)}<small>${c.from==='admin'?x.team:x.you} · ${hm(c.timestamp)}</small></div>`).join('');
- if(end||!chatSeen)m.scrollTop=m.scrollHeight;$('#sc-t').placeholder=x.write;
+ m.innerHTML=`<div class="m hi">${esc(fill(x.chHi,{n:chatName().split(' ')[0]}))}</div>`+chatMsgs.map(c=>`<div class="m ${c.from==='admin'?'':'me'}">${esc(c.text)}<small>${c.from==='admin'?x.team:x.you} · ${hm(c.timestamp)}</small></div>`).join('');
+ $('#sc-q').innerHTML=chatMsgs.length?'':x.qk.map(q=>`<button type="button">${esc(q)}</button>`).join(''); // quick questions until the first message
+ if(end||!chatSeen)m.scrollTop=m.scrollHeight;$('#sc-t').placeholder=x.write;$('.sc-send').disabled=!$('#sc-t').value.trim();
  const n=chatMsgs.filter(c=>c.from==='admin'&&!c.readByUser).length;$('#fab-n').hidden=!n;$('#fab-n').textContent=n}
 // replies count as read once the chat box is on screen
 let scVisible=false;new IntersectionObserver(es=>{scVisible=es[0].isIntersecting;$('#fab').classList.toggle('away',scVisible);if(scVisible){chatSeen=true;markRead()}},{threshold:.15}).observe($('#sc'));
 function markRead(){const u=auth.currentUser;if(!u||!scVisible||!chatMsgs.some(c=>c.from==='admin'&&!c.readByUser))return;
  F.setDoc(F.doc(db,'chats',u.uid),{messages:chatMsgs.map(c=>c.from==='admin'?{...c,readByUser:true}:c)},{merge:true}).catch(()=>{})}
 $('#fab').onclick=()=>{$('#sc').scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>$('#sc-t').focus({preventScroll:true}),400)};
-const ta=$('#sc-t'),grow=()=>{ta.style.height='';ta.style.height=Math.min(ta.scrollHeight,130)+'px'};ta.oninput=grow;
+const ta=$('#sc-t'),grow=()=>{ta.style.height='';ta.style.height=Math.min(ta.scrollHeight,130)+'px'};ta.oninput=()=>{grow();$('.sc-send').disabled=!ta.value.trim()};
+$('#sc-q').onclick=e=>{const b=e.target.closest('button');if(b){ta.value=b.textContent;ta.oninput();ta.focus()}};
 ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#sc-f').requestSubmit()}};
 $('#sc-f').onsubmit=async e=>{e.preventDefault();const u=auth.currentUser,v=ta.value.trim();if(!u||!v)return;const b=$('.sc-send');b.disabled=true;$('#sc-err').textContent='';
  const name=chatName(),first=!chatMsgs.length,msg={from:'client',text:v,timestamp:new Date().toISOString(),author:name};ta.value='';grow();
  try{await F.setDoc(F.doc(db,'chats',u.uid),{messages:F.arrayUnion(msg),uid:u.uid,email:u.email,name,lastMessage:v,lastUpdated:msg.timestamp,hasUnreadAdmin:true,language:L,page:'account'},{merge:true});
   fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:(first?'💬 <b>New chat</b>':'💬 <b>Chat</b>')+' · '+esc(name)+' ('+L+', account)\n\n'+esc(v),buttons:[[{text:'Reply in admin',url:'https://webbuilder.ro/admin.html#chats'}]]})}).catch(()=>{});
  }catch(err){console.warn(err);ta.value=v;grow();$('#sc-err').textContent=t().chErr}
- b.disabled=false}
+ b.disabled=!ta.value.trim()}
 
 function renderPanel(){const u=auth.currentUser;if(!u)return;const x=t();renderChat();
  const name=profile.displayName||orders[0]?.customer_name||u.email.split('@')[0];
