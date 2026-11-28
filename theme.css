@@ -39,11 +39,10 @@ header .langs,header #acct,header #out{display:none!important}
   box-shadow:0 30px 70px -20px rgba(30,27,75,.45);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;
   transition:opacity .22s,transform .3s var(--ease,ease)}
 .um.on,.um-bd.on{opacity:1}.um.on{transform:none}
-@media(max-width:600px){
-  .um{top:auto;bottom:0;left:0;right:0;width:auto;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));
-    max-height:88dvh;transform:translateY(100%);border-bottom:0}
-  .um:before{content:"";display:block;width:40px;height:4px;border-radius:9px;background:var(--line);margin:2px auto 12px}
-  .um.on{transform:none}}
+@media(max-width:600px){ /* phones: a card in the middle of the screen */
+  .um{top:50%;left:16px;right:16px;margin-inline:auto;width:auto;max-width:360px;max-height:calc(100dvh - 48px);border-radius:24px;padding:16px;
+    transform:translateY(-46%) scale(.96);transform-origin:center}
+  .um.on{transform:translateY(-50%)}}
 .um-me{display:flex;gap:12px;align-items:center;padding:6px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .um-av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:1.15rem}
 .um-me b{display:block;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}.um-me small{color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
