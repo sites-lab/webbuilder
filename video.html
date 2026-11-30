@@ -13,7 +13,7 @@
 <link rel="icon" href="rocket.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--p1:#6366f1;--p2:#a855f7;--grad:linear-gradient(135deg,var(--p1),var(--p2));--text:#1e1b4b;--muted:#6b6890;--line:#e7e5f7;--soft:#f3f1ff;--bg:#fbfbfe;--ok:#16a34a;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--p1:#6366f1;--p2:#a855f7;--grad:linear-gradient(135deg,var(--p1),var(--p2));--text:#1e1b4b;--muted:#6b6890;--line:#e7e5f7;--soft:#f3f1ff;--bg:#fbfbfe;--ok:#16a34a;--card:#fff;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(1000px 500px at 50% -10%,#eef2ff,transparent 70%),var(--bg);overflow-x:clip}
@@ -46,10 +46,16 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 section{padding:46px 0}
 h2{font-size:clamp(1.6rem,4.5vw,2.3rem);letter-spacing:-.02em;text-align:center}
 .sub{text-align:center;color:var(--muted);margin:8px auto 30px;max-width:540px}
-.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none}
+.reel{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - min(120px,34vw)) 20px;scrollbar-width:none}
+.reel>.ph{transition:transform .45s var(--ease),opacity .45s;transform:scale(.88);opacity:.5}.reel>.ph.cur{transform:none;opacity:1}
+.rc{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.rc-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--p1);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -12px rgba(30,27,75,.4);transition:opacity .2s,transform .2s}
+.rc-b:active{transform:scale(.92)}.rc-b:disabled{opacity:.3;cursor:default}.rc-b svg{width:20px;height:20px}
+.dots{display:flex;gap:6px}.dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:width .3s var(--ease),background .3s}
+.dots button[aria-current=true]{width:26px;background:var(--grad)}
 .reel::-webkit-scrollbar{display:none}
 .ph{flex:0 0 min(240px,68vw);scroll-snap-align:center}
-.ph .scr{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#111;border:7px solid #1e1b4b;box-shadow:0 26px 50px -22px rgba(30,27,75,.6)}
+.ph{text-decoration:none;color:inherit}.ph .scr{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#111;border:7px solid #1e1b4b;box-shadow:0 26px 50px -22px rgba(30,27,75,.6)}
 .ph video{width:100%;height:100%;object-fit:cover;display:block}
 .ph .play{position:absolute;inset:0;border:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55));cursor:pointer;display:grid;place-items:center}
 .ph .play i{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--p1);box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .2s}
@@ -82,10 +88,31 @@ input:focus,textarea:focus{outline:0;border-color:var(--p1);box-shadow:0 0 0 4px
 .total b{font-size:1.5rem}
 .err{color:#dc2626;font-size:.9rem;min-height:1.2em}
 .done{max-width:520px;margin:0 auto;text-align:center}
+#order{padding:24px 0}#sites{padding-top:10px}
+.ocard{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:760px;margin:0 auto;padding:22px 24px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(30,27,75,.4)}
+.ocard h2{text-align:left;font-size:1.5rem}.ocard p{color:var(--muted);margin-top:4px;font-size:.95rem}
+.ocard-r{display:flex;align-items:center;gap:16px;flex:none}.oprice{font-weight:800;font-size:1.35rem;white-space:nowrap}.oprice small{color:var(--muted);font-size:.85rem;font-weight:600;margin-left:4px}
+@media(max-width:600px){.ocard{flex-direction:column;text-align:center;padding:22px 18px;gap:14px}.ocard h2{text-align:center}.ocard-r{flex-direction:column;width:100%;gap:10px}.ocard-r .btn{width:100%}}
+.od{border:0;padding:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 32px);border-radius:26px;background:var(--card);color:var(--text);box-shadow:0 40px 80px -20px rgba(30,27,75,.45);overscroll-behavior:contain}
+.od[open]{animation:odin .35s var(--ease)}@keyframes odin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.od::backdrop{background:rgba(30,27,75,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.od-in{position:relative;padding:24px 20px calc(22px + env(safe-area-inset-bottom))}
+.od h3{font-size:1.4rem;padding-right:44px}.od .sub{text-align:left;margin:4px 0 16px}
+.od-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+@media(max-width:600px){.od{margin:auto 0 0;width:100%;max-width:100%;border-radius:26px 26px 0 0;max-height:92dvh}}
 .done .ok{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
 .done .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .wa{background:linear-gradient(135deg,#2fe07a,#1fb85c);color:#fff}.tg{background:linear-gradient(135deg,#37aee2,#1e96c8);color:#fff}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 16px 40px}
+.hd-l{padding:8px 14px;border-radius:99px;font-weight:700;font-size:.88rem;text-decoration:none;background:var(--soft);color:var(--p1)}
+header .wrap nav~.um-btn{margin-left:0}
+.sites{padding:34px 0 30px;border-radius:30px;background:linear-gradient(160deg,#eef2ff,#faf5ff);border:1px solid var(--line)}
+.sites h2,.sites .sub{padding:0 18px}.sites .cta{margin-top:22px;padding:0 18px}
+.stag{display:table;margin:0 auto 10px;padding:5px 14px;border-radius:99px;background:var(--card);color:var(--p1);font-weight:700;font-size:.82rem}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph .go{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--p1);font-weight:700;font-size:.8rem;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+html[data-theme=dark] .sites{background:linear-gradient(160deg,#17152a,#1d1432)}
+@media(max-width:760px){.sites{border-radius:24px;margin-inline:-6px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.incl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
@@ -122,6 +149,7 @@ header{position:sticky}
 <div class="snow" aria-hidden="true"></div>
 <header><div class="wrap">
  <a class="logo" href="./"><span class="logo-i"><img src="rocket.svg" alt=""><svg class="hat" viewBox="0 0 40 32" aria-hidden="true"><path d="M5 24C9 10 18 3 29 6c-3 5-1 10 4 13L33 24z" fill="#dc2626"/><path d="M27 7c3-2 7 0 7 3" fill="none" stroke="#b91c1c" stroke-width="2"/><rect x="2" y="22" width="33" height="8" rx="4" fill="#fff"/><circle cx="35" cy="11" r="4.5" fill="#fff"/></svg></span>WebBuilder</a>
+ <nav><a class="hd-l" href="./" data-t="hd"></a></nav>
  <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ro">RO</button><button data-lang="uk">UA</button></div>
 </div><div class="lights" aria-hidden="true"></div></header>
 
@@ -143,12 +171,42 @@ header{position:sticky}
 
 <section id="examples"><div class="wrap">
  <h2 class="rv" data-t="exT"></h2><p class="sub rv" data-t="exS"></p>
- <div class="reel rv" id="reel"></div>
+ <div class="rv"><div class="reel" id="reel"></div></div>
 </div></section>
 
 <section id="order"><div class="wrap">
- <h2 class="rv" data-t="orT"></h2><p class="sub rv" data-t="orS"></p>
- <form id="f" class="rv" novalidate>
+ <div class="ocard rv">
+  <div><h2 data-t="orT"></h2><p data-t="orS"></p></div>
+  <div class="ocard-r"><div class="oprice" id="oprice"></div><button class="btn btn-main" type="button" data-order data-t="order"></button></div>
+ </div>
+</div></section>
+
+<section id="sites"><div class="wrap">
+ <div class="sites rv">
+  <span class="stag" data-t="hd"></span>
+  <h2 data-t="wsT"></h2><p class="sub" data-t="wsS"></p>
+  <div class="reel" id="sreel"></div>
+  <div class="cta"><a class="btn btn-main" href="./#packages" data-t="wsP"></a><button class="btn btn-line" type="button" onclick="wbChat()" data-t="wsC"></button></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="rv" data-t="howT"></h2><p class="sub rv" data-t="howS"></p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="rv" data-t="inT"></h2><p class="sub rv" data-t="inS"></p>
+ <div class="incl rv" id="incl"></div>
+</div></section>
+
+
+</main>
+<dialog class="od" id="od" aria-labelledby="od-t">
+ <div class="od-in">
+  <button type="button" class="od-x" aria-label="Close">&times;</button>
+  <h3 id="od-t" data-t="orT"></h3><p class="sub" data-t="orS"></p>
+ <form id="f" novalidate>
   <label for="f-name" data-t="name"></label><input id="f-name" autocomplete="name" maxlength="100" required>
   <label for="f-phone" data-t="phone"></label><input id="f-phone" type="tel" autocomplete="tel" maxlength="30" required>
   <label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" maxlength="120">
@@ -171,43 +229,43 @@ header{position:sticky}
   <h2 data-t="dT"></h2><p class="muted" style="margin-top:8px" id="dTxt"></p>
   <div class="row"><a class="btn wa" id="d-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/+380755855057" target="_blank" rel="noopener">Telegram</a></div>
  </div>
-</div></section>
-
-<section><div class="wrap">
- <h2 class="rv" data-t="howT"></h2><p class="sub rv" data-t="howS"></p>
- <div class="steps" id="steps"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2 class="rv" data-t="inT"></h2><p class="sub rv" data-t="inS"></p>
- <div class="incl rv" id="incl"></div>
-</div></section>
-
-</main>
+ </div>
+</dialog>
+<aside class="vtoast" data-key="wb-stoast" hidden>
+ <a class="vtoast-a" href="./"><img id="st-img" alt="" width="54" height="72" loading="lazy"><span><b data-t="stT"></b><small data-t="stS"></small><em data-t="stGo"></em></span></a>
+ <button type="button" class="vtoast-x" aria-label="Close">&times;</button>
+</aside>
 <footer><a href="./" data-t="back"></a> · WebBuilder · <a href="mailto:webbuilder.pro18@gmail.com">webbuilder.pro18@gmail.com</a></footer>
 
 <script src="firebase-config.js"></script>
 <script src="menu.js" defer></script>
+<script src="widgets.js" defer></script>
 <script>
 if(Date.now()<new Date('2027-01-10T00:00:00+02:00'))document.documentElement.classList.add('xmas');
 const $=s=>document.querySelector(s);
 const PRICE={en:{n:10,f:n=>'€'+n},ro:{n:50,f:n=>n+' lei'},uk:{n:500,f:n=>n.toLocaleString('uk-UA').replace(/\s/g,' ')+' грн'}};
-const VIDS=[['atelier-nuc-ro','Atelier Nuc','RO'],['vela-auto-ro','Vela Auto','RO'],['solar-ua','Сонячний Дім','UA'],['phoenix-solar-ua','Phoenix Solar','UA'],['fidrik-ua','Fidrik','UA']];
+const VIDS=[['atelier-nuc-ro','Atelier Nuc','RO'],['vela-auto-ro','Vela Auto','RO'],['solar-ua','Сонячний Дім','UA'],['phoenix-solar-ua','Phoenix Solar','UA'],['fidrik-ua','Fidrik','UA'],['transport-eu'],['biscuit-factory'],['tee-studio']]; // no name = animated demo, caption comes from kinds
 const T={
  en:{tag:'TikTok · Reels · Shorts',h1:'Short ad videos that <span>bring customers</span>',sub:'A 45–60 second vertical video about your business, with voiceover, music and subtitles. Ready to post.',per:'per video',deal:'Christmas offer: 10 videos for {p}',order:'Order a video',see:'See examples',
-  exT:'Examples',exS:'Tap to play. Real videos we made, in Romanian and Ukrainian.',kinds:['Furniture workshop','Cars from the USA','Solar power station','Solar panels','Car import'],
+  exT:'Examples',exS:'Tap to play. Videos we made: with voiceover in Romanian and Ukrainian, or animated with music only.',kinds:['Furniture workshop','Cars from the USA','Solar power station','Solar panels','Car import','Transport across Europe','Biscuit factory','Custom T-shirts'],anim:'Animated, music only',
+  hd:'Websites',wsT:'We also make websites',wsS:'A modern website for your business: one monthly price, domain and hosting included, ready in 3⁠–⁠10 days.',wsP:'See prices',wsC:'Ask a question',open:'Open the site',kindS:['Online shop','Business website'],sites:['Sneaker shop','Skincare shop','Flower shop','Coffee shop','Beauty salon','Dental clinic'],
+  stT:'We also make websites',stS:'Online shops and business sites, with domain and hosting included.',stGo:'See the websites →',prev:'Previous',next:'Next',
   howT:'How it works',howS:'You send a few details, we do the rest.',st:[['Tell us about your business','What you sell, your logo, phone and a few photos if you have them.'],['We write and voice it','Script, professional voice in your language, music, subtitles and your logo.'],['You get the video in 2–3 days','Vertical 9:16 in full HD, ready for TikTok, Reels, Shorts and Facebook. One round of changes included.']],
   inT:'Included in every video',inS:'No hidden costs.',inc:['Script written for you','Voiceover in RO, UA, RU or EN','Music and subtitles','Your logo, phone and address','Full HD 9:16 format','One round of changes'],
   orT:'Order a video',orS:'We reply within a few hours on WhatsApp or Telegram.',name:'Your name',phone:'Phone (WhatsApp / Telegram)',where:'Where will you post it?',how:'How many videos?',about:'About your business (what you sell, city, website or Instagram)',tot:'Total',send:'Send order',sending:'Sending…',
   req:'Please write your name and phone.',fail:'Could not send. Please write to us on WhatsApp.',dT:'Thank you!',dTxt:'We got your order {id}. We will write to you shortly to ask for your logo and details.',back:'← Websites'},
  ro:{tag:'TikTok · Reels · Shorts',h1:'Clipuri scurte de reclamă care <span>aduc clienți</span>',sub:'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata de postat.',per:'pe video',deal:'Ofertă de Crăciun: 10 clipuri la {p}',order:'Comandă un video',see:'Vezi exemple',
-  exT:'Exemple',exS:'Apasă ca să pornești. Clipuri reale făcute de noi, în română și ucraineană.',kinds:['Atelier de mobilă','Mașini din SUA','Stație solară','Panouri solare','Import auto'],
+  exT:'Exemple',exS:'Apasă ca să pornești. Clipuri făcute de noi: cu voce în română și ucraineană, sau animate, doar cu muzică.',kinds:['Atelier de mobilă','Mașini din SUA','Stație solară','Panouri solare','Import auto','Transport în Europa','Fabrică de biscuiți','Tricouri personalizate'],anim:'Animație, doar muzică',
+  hd:'Site-uri',wsT:'Facem și site-uri',wsS:'Un site modern pentru afacerea ta: un preț lunar, domeniu și hosting incluse, gata în 3⁠–⁠10 zile.',wsP:'Vezi prețurile',wsC:'Pune o întrebare',open:'Deschide site-ul',kindS:['Magazin online','Site pentru afacere'],sites:['Magazin de sneakers','Magazin de cosmetice','Florărie','Cafenea','Salon de înfrumusețare','Clinică stomatologică'],
+  stT:'Facem și site-uri',stS:'Magazine online și site-uri pentru afaceri, cu domeniu și hosting incluse.',stGo:'Vezi site-urile →',prev:'Înapoi',next:'Înainte',
   howT:'Cum lucrăm',howS:'Ne trimiți câteva detalii, noi facem restul.',st:[['Ne spui despre afacere','Ce vinzi, logo-ul, telefonul și câteva poze, dacă ai.'],['Scriem textul și îl înregistrăm','Scenariu, voce profesionistă în limba ta, muzică, subtitrări și logo-ul tău.'],['Primești clipul în 2–3 zile','Vertical 9:16, full HD, gata pentru TikTok, Reels, Shorts și Facebook. O rundă de modificări inclusă.']],
   inT:'Inclus în fiecare video',inS:'Fără costuri ascunse.',inc:['Scenariu scris de noi','Voce în RO, UA, RU sau EN','Muzică și subtitrări','Logo-ul, telefonul și adresa ta','Format full HD 9:16','O rundă de modificări'],
   orT:'Comandă un video',orS:'Îți răspundem în câteva ore pe WhatsApp sau Telegram.',name:'Numele tău',phone:'Telefon (WhatsApp / Telegram)',where:'Unde îl vei posta?',how:'Câte clipuri?',about:'Despre afacerea ta (ce vinzi, orașul, site sau Instagram)',tot:'Total',send:'Trimite comanda',sending:'Se trimite…',
   req:'Scrie numele și telefonul.',fail:'Nu s-a trimis. Scrie-ne pe WhatsApp.',dT:'Mulțumim!',dTxt:'Am primit comanda {id}. Îți scriem în curând pentru logo și detalii.',back:'← Site-uri'},
  uk:{tag:'TikTok · Reels · Shorts',h1:'Короткі рекламні відео, що <span>приводять клієнтів</span>',sub:'Вертикальне відео на 45–60 секунд про ваш бізнес, з озвученням, музикою та субтитрами. Готове до публікації.',per:'за відео',deal:'Різдвяна знижка: 10 відео за {p}',order:'Замовити відео',see:'Дивитися приклади',
-  exT:'Приклади',exS:'Натисніть, щоб увімкнути. Справжні відео, які ми зробили, румунською та українською.',kinds:['Майстерня меблів','Авто зі США','Сонячна станція','Сонячні панелі','Імпорт авто'],
+  exT:'Приклади',exS:'Натисніть, щоб увімкнути. Відео, які ми зробили: з озвученням румунською та українською або анімовані, лише з музикою.',kinds:['Майстерня меблів','Авто зі США','Сонячна станція','Сонячні панелі','Імпорт авто','Перевезення по Європі','Фабрика печива','Футболки з принтом'],anim:'Анімація, лише музика',
+  hd:'Сайти',wsT:'Ми також робимо сайти',wsS:'Сучасний сайт для вашого бізнесу: одна щомісячна ціна, домен і хостинг включено, готовий за 3⁠–⁠10 днів.',wsP:'Дивитися ціни',wsC:'Поставити питання',open:'Відкрити сайт',kindS:['Інтернет-магазин','Сайт для бізнесу'],sites:['Магазин кросівок','Магазин косметики','Квіткова крамниця','Кав’ярня','Салон краси','Стоматологія'],
+  stT:'Ми також робимо сайти',stS:'Інтернет-магазини та сайти для бізнесу, домен і хостинг включено.',stGo:'Дивитися сайти →',prev:'Назад',next:'Далі',
   howT:'Як ми працюємо',howS:'Ви надсилаєте кілька деталей, решту робимо ми.',st:[['Розкажіть про бізнес','Що ви продаєте, логотип, телефон і кілька фото, якщо є.'],['Пишемо текст і озвучуємо','Сценарій, професійний голос вашою мовою, музика, субтитри та ваш логотип.'],['Відео за 2–3 дні','Вертикальне 9:16 у Full HD, готове для TikTok, Reels, Shorts і Facebook. Одне коло правок включено.']],
   inT:'У кожне відео входить',inS:'Без прихованих платежів.',inc:['Сценарій пишемо ми','Озвучення UA, RO, RU або EN','Музика та субтитри','Ваш логотип, телефон і адреса','Формат Full HD 9:16','Одне коло правок'],
   orT:'Замовити відео',orS:'Відповімо протягом кількох годин у WhatsApp або Telegram.',name:'Ваше ім’я',phone:'Телефон (WhatsApp / Telegram)',where:'Де будете публікувати?',how:'Скільки відео?',about:'Про ваш бізнес (що продаєте, місто, сайт або Instagram)',tot:'Разом',send:'Надіслати замовлення',sending:'Надсилаємо…',
@@ -227,14 +285,40 @@ function render(){const t=T[L],p=PRICE[L];document.documentElement.lang=L;try{lo
  $('#h1').innerHTML=t.h1;$('#price').innerHTML=`<b>${p.f(p.n)}</b><small>${t.per}</small>`;$('#deal').textContent=t.deal.replace('{p}',p.f(p.n*8));
  $('#steps').innerHTML=t.st.map(([a,b],i)=>`<div class="card rv in"><div class="num">${i+1}</div><h3>${a}</h3><p>${b}</p></div>`).join('');
  $('#incl').innerHTML=t.inc.map(x=>`<div>${x}</div>`).join('');
- document.querySelectorAll('.ph .cap small').forEach((s,i)=>s.textContent=t.kinds[i]);
+ document.querySelectorAll('#reel .cap').forEach((c,i)=>{if(VIDS[i][1])c.lastChild.textContent=t.kinds[i];else{c.firstChild.textContent=t.kinds[i];c.lastChild.textContent=t.anim}});
+ $('#sreel').innerHTML=SITES.map((f,i)=>`<a class="ph" href="demo/${f}.html?lang=${L}" target="_blank" rel="noopener"><div class="scr"><img src="shots/${f}-${L}.jpg" alt="${esc(t.sites[i])}" loading="lazy"><span class="go">${t.open} ↗</span></div><div class="cap"><b>${t.sites[i]}</b><small>${t.kindS[i<3?0:1]}</small></div></a>`).join('');
+ $('#oprice').innerHTML=`${p.f(p.n)}<small>${t.per}</small>`;sctl?.(); $('#st-img').src=`shots/sneakers-${L}.jpg`;
+ document.querySelectorAll('.rc-b').forEach(b=>b.setAttribute('aria-label',t[b.dataset.d<0?'prev':'next']));
  document.title=t.order+' — WebBuilder';total()}
+const SITES=['sneakers','glow','flowers','cafe','business','dentist'];
+// carousel: the card in the middle is in focus; arrows and dots underneath. Returns a function that re-reads the cards.
+const ARR=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+function carousel(el){const rc=document.createElement('div');rc.className='rc';
+ rc.innerHTML=`<button type="button" class="rc-b" data-d="-1">${ARR('M15 5l-7 7 7 7')}</button><div class="dots"></div><button type="button" class="rc-b" data-d="1">${ARR('M9 5l7 7-7 7')}</button>`;
+ el.after(rc);const dots=rc.querySelector('.dots');let cur=-1;
+ const items=()=>[...el.children],go=i=>{const it=items()[Math.max(0,Math.min(items().length-1,i))];if(it)el.scrollTo({left:it.offsetLeft-(el.clientWidth-it.offsetWidth)/2,behavior:'smooth'})};
+ const mark=()=>{const c=el.scrollLeft+el.clientWidth/2,its=items();let best=0,d=1e9;its.forEach((it,i)=>{const m=Math.abs(it.offsetLeft+it.offsetWidth/2-c);if(m<d){d=m;best=i}});
+  if(dots.children.length!==its.length)dots.innerHTML=its.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
+  its.forEach((it,i)=>{it.classList.toggle('cur',i===best);if(i!==best)it.querySelector('video')?.pause()});
+  [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===best));cur=best;
+  rc.firstChild.disabled=best===0;rc.lastChild.disabled=best===its.length-1};
+ let raf=0;el.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
+ dots.onclick=e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))};
+ rc.onclick=e=>{const b=e.target.closest('[data-d]');if(b)go(cur+ +b.dataset.d)};
+ el.goTo=go;return mark}
+let sctl=null;
 // videos load only when tapped (posters first), one plays at a time
-$('#reel').innerHTML=VIDS.map(([f,n,l])=>`<div class="ph"><div class="scr"><video preload="none" playsinline controls poster="video/${f}.jpg" src="video/${f}.mp4"></video><button class="play" aria-label="Play ${esc(n)}"><i>${PLAY}</i></button></div><div class="cap"><b>${esc(n)}<span class="lng">${l}</span></b><small></small></div></div>`).join('');
-document.querySelectorAll('.ph').forEach(ph=>{const v=ph.querySelector('video');
- ph.querySelector('.play').onclick=()=>{document.querySelectorAll('.ph video').forEach(o=>{if(o!==v){o.pause()}});v.play();ph.classList.add('on')};
+$('#reel').innerHTML=VIDS.map(([f,n,l])=>`<div class="ph"><div class="scr"><video preload="none" playsinline controls poster="video/${f}.jpg" src="video/${f}.mp4"></video><button class="play" aria-label="Play ${esc(n||f)}"><i>${PLAY}</i></button></div><div class="cap"><b>${n?esc(n)+`<span class="lng">${l}</span>`:''}</b><small></small></div></div>`).join('');
+document.querySelectorAll('#reel .ph').forEach((ph,i)=>{const v=ph.querySelector('video');
+ ph.querySelector('.play').onclick=()=>{$('#reel').goTo(i);document.querySelectorAll('.ph video').forEach(o=>{if(o!==v){o.pause()}});v.play();ph.classList.add('on')};
  v.onplay=()=>{document.querySelectorAll('.ph video').forEach(o=>{if(o!==v)o.pause()});ph.classList.add('on')}});
+carousel($('#reel'))();sctl=carousel($('#sreel'));
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=b.dataset.lang;render()});
+// the order form lives in a pop-up: the hero link, the order card button and #order in the URL open it
+const od=$('#od');
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#order"],[data-order]')){e.preventDefault();if(!od.open)od.showModal()}});
+od.addEventListener('click',e=>{if(e.target===od||e.target.closest('.od-x'))od.close()});
+if(location.hash==='#order')od.showModal();
 $('#minus').onclick=()=>{Q=Math.max(1,Q-1);total()};$('#plus').onclick=()=>{Q=Math.min(30,Q+1);total()};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
@@ -243,7 +327,7 @@ render();
 // Firebase only when needed: prefill for signed-in customers, save the order
 let FB=null;
 function fb(){return FB||(FB=(async()=>{if(typeof FIREBASE_CONFIG==='undefined')throw new Error('config');const base='https://www.gstatic.com/firebasejs/10.7.1/';
- const [app,fs,au]=await Promise.all(['firebase-app.js','firebase-firestore.js','firebase-auth.js'].map(f=>import(base+f)));const a=app.initializeApp(FIREBASE_CONFIG),auth=au.getAuth(a);await auth.authStateReady();return {fs,db:fs.getFirestore(a),auth}})().catch(e=>{FB=null;throw e}))}
+ const [app,fs,au]=await Promise.all(['firebase-app.js','firebase-firestore.js','firebase-auth.js'].map(f=>import(base+f)));const a=app.getApps()[0]||app.initializeApp(FIREBASE_CONFIG),auth=au.getAuth(a);await auth.authStateReady();return {fs,db:fs.getFirestore(a),auth}})().catch(e=>{FB=null;throw e}))}
 fb().then(async({auth,db,fs})=>{const u=auth.currentUser;if(!u)return;if(!$('#f-email').value)$('#f-email').value=u.email;
  try{const p=await fs.getDoc(fs.doc(db,'users',u.uid)),d=p.exists()?p.data():{};if(!$('#f-name').value&&d.displayName)$('#f-name').value=d.displayName;if(!$('#f-phone').value&&d.phone)$('#f-phone').value=d.phone}catch(e){}}).catch(()=>{});
 const TG_WORKER='https://webbuilder-tg.boghack18.workers.dev';
@@ -259,7 +343,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();const t=T[L],p=PRICE[L],name=$('#f
   fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:['🎬 <b>New video order '+order.order_id+'</b>','👤 '+h(name),'📞 '+h(phone),email?'✉️ '+h(email):'','🎞 '+Q+' × video · '+h(order.total_local),'📱 '+h(plats.join(', ')||'—'),order.additional_notes?'📝 '+h(order.additional_notes):'','🗣 '+L].filter(Boolean).join('\n'),
    buttons:[[{text:'WhatsApp',url:'https://wa.me/'+dg},{text:'Telegram',url:'https://t.me/+'+dg}],[{text:'Open admin',url:'https://webbuilder.ro/admin.html'}]]})}).catch(()=>{});
   $('#f').hidden=true;$('#done').hidden=false;$('#dTxt').textContent=t.dTxt.replace('{id}',order.order_id);
-  $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);$('#done').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#d-wa').href='https://wa.me/40729552767?text='+encodeURIComponent(order.order_id);$('#od').scrollTop=0;
  }catch(err){console.warn(err);$('#err').textContent=t.fail}
  btn.disabled=false;btn.textContent=t.send};
 </script>

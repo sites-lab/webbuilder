@@ -93,11 +93,11 @@ function authHTML(){const x=t(),M={in:[x.in,x.in,x.up],up:[x.up,x.up,x.have],res
   ${amode==='reset'?'':`<label>${x.pw}<input name="p" type="password" minlength="6" autocomplete="${amode==='up'?'new-password':'current-password'}" required></label>`}
   <p class="au-err" role="alert"></p><button class="au-go">${M[1]}</button>
   <div class="au-links">${amode==='in'?`<button type="button" data-am="reset">${x.forgot}</button>`:'<span></span>'}<button type="button" data-am="${amode==='in'?'up':'in'}">${M[2]}</button></div></form>`}
-function openAuth(mode){amode=mode||'in';
+function openAuth(mode,em){amode=mode||'in';
  if(!ad){ad=document.createElement('dialog');ad.className='au-d';document.body.appendChild(ad);
   ad.addEventListener('click',e=>{if(e.target===ad||e.target.closest('[data-ax]'))ad.close();const b=e.target.closest('[data-am]');if(b){const em=ad.querySelector('[name=e]').value;amode=b.dataset.am;paintAuth();ad.querySelector('[name=e]').value=em}});
   ad.addEventListener('submit',authSubmit)}
- paintAuth();ad.showModal();fb().catch(()=>{})}
+ paintAuth();if(em)ad.querySelector('[name=e]').value=em;ad.showModal();fb().catch(()=>{})}
 function paintAuth(){ad.innerHTML=authHTML();setTimeout(()=>ad.querySelector('input')?.focus(),50)}
 async function authSubmit(e){e.preventDefault();const f=e.target,x=t(),er=f.querySelector('.au-err'),go=f.querySelector('.au-go');
  const em=f.e.value.trim(),pw=f.p?.value||'',nm=f.n?.value.trim()||'';er.className='au-err';er.textContent='';
