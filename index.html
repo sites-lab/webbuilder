@@ -124,11 +124,12 @@ ul.ticks li:before{content:"";position:absolute;left:0;top:8px;width:20px;height
 .logo-i{position:relative;display:inline-flex}.hat{display:none}
 .xmas .hat{display:block;position:absolute;width:30px;left:16px;top:-9px;transform:rotate(18deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
 .snow,.lights,.orn{display:none}
-.xmas .snow{display:block;position:fixed;inset:0;z-index:15;pointer-events:none;
- background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(3px 3px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 170px,#fff,transparent),radial-gradient(4px 4px at 300px 90px,#fff,transparent),radial-gradient(2px 2px at 60px 200px,#fff,transparent);
- background-size:320px 240px;animation:snowfall 14s linear infinite;opacity:.95;filter:drop-shadow(0 0 1.5px rgba(79,70,229,.55)) drop-shadow(0 0 3px rgba(99,102,241,.35))}
-.xmas .snow:after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 40px 50px,#fff,transparent),radial-gradient(3px 3px at 140px 150px,#fff,transparent),radial-gradient(2px 2px at 250px 40px,#fff,transparent),radial-gradient(3px 3px at 200px 210px,#fff,transparent);background-size:280px 260px;animation:snowfall 22s linear infinite}
-@keyframes snowfall{from{background-position:0 -240px}to{background-position:40px 240px}}
+.xmas .snow{display:block;position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden;opacity:.95}
+/* the layers move with transform (cheap); the old background-position + drop-shadow filter repainted the whole screen every frame */
+.xmas .snow:before,.xmas .snow:after{content:"";position:absolute;left:0;right:0;top:-260px;bottom:0;will-change:transform}
+.xmas .snow:before{background-image:radial-gradient(circle at 20px 30px,#fff 1.5px,rgba(99,102,241,.35) 2.5px,transparent 4.0px),radial-gradient(circle at 90px 120px,#fff 1.0px,rgba(99,102,241,.35) 2.0px,transparent 3.5px),radial-gradient(circle at 160px 60px,#fff 1.5px,rgba(99,102,241,.35) 2.5px,transparent 4.0px),radial-gradient(circle at 230px 170px,#fff 1.0px,rgba(99,102,241,.35) 2.0px,transparent 3.5px),radial-gradient(circle at 300px 90px,#fff 2.0px,rgba(99,102,241,.35) 3.0px,transparent 4.5px),radial-gradient(circle at 60px 200px,#fff 1.0px,rgba(99,102,241,.35) 2.0px,transparent 3.5px);background-size:320px 240px;animation:snowfall 14s linear infinite}
+.xmas .snow:after{background-image:radial-gradient(circle at 40px 50px,#fff 1.0px,rgba(99,102,241,.35) 2.0px,transparent 3.5px),radial-gradient(circle at 140px 150px,#fff 1.5px,rgba(99,102,241,.35) 2.5px,transparent 4.0px),radial-gradient(circle at 250px 40px,#fff 1.0px,rgba(99,102,241,.35) 2.0px,transparent 3.5px),radial-gradient(circle at 200px 210px,#fff 1.5px,rgba(99,102,241,.35) 2.5px,transparent 4.0px);background-size:280px 260px;animation:snowfall2 22s linear infinite}
+@keyframes snowfall{to{transform:translateY(240px)}}@keyframes snowfall2{to{transform:translateY(260px)}}
 .xmas .lights{display:block;position:absolute;left:0;right:0;bottom:-12px;height:16px;pointer-events:none;
  background:radial-gradient(circle at 50% 70%,#ef4444 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 50% 70%,#22c55e 4px,transparent 5px) 18px 0/72px 16px,radial-gradient(circle at 50% 70%,#f59e0b 4px,transparent 5px) 36px 0/72px 16px,radial-gradient(circle at 50% 70%,#3b82f6 4px,transparent 5px) 54px 0/72px 16px;animation:twinkle 1.6s steps(2) infinite}
 .xmas .lights:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-bottom:1.5px solid #64748b;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.5;background:none}
@@ -142,7 +143,7 @@ header{position:sticky}
 .xmas .card.hot,.xmas .hot{border-color:#fca5a5}
 .xmas footer{background-image:radial-gradient(circle at 50% 0,rgba(220,38,38,.06),transparent 60%)}
 @media(max-width:800px){.xmas .orn{right:4px;top:-4px;width:110px}}
-@media(prefers-reduced-motion:reduce){.xmas .snow,.xmas .snow:after,.xmas .lights,.xmas .orn{animation:none}}
+@media(prefers-reduced-motion:reduce){.xmas .snow:before,.xmas .snow:after,.xmas .lights,.xmas .orn{animation:none}}
 
 /* New Year offer */
 .ny{padding:10px 0 50px}

@@ -96,9 +96,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);if(is
 let unsub=null,msgs=[],user=null,cName='',cPhone='';
 const isOpen=()=>chatEl.classList.contains('open');
 const time=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString({ro:'ro-RO',uk:'uk-UA'}[H.lang]||'en-GB',{hour:'2-digit',minute:'2-digit'})};
+let shown=0; // messages already on screen: only newer ones get the slide-in animation
 function render(){const x=t(),m=$('#chat-m'),out=!user;
- m.innerHTML=`<div class="bub">${esc(x.hello)}</div>`+msgs.map(v=>`<div class="bub ${v.from==='admin'?'':'me'}">${esc(v.text)}<small>${v.from==='admin'?'WebBuilder':x.you} · ${time(v.timestamp)}</small></div>`).join('');
- m.scrollTop=m.scrollHeight;
+ m.innerHTML=`<div class="bub">${esc(x.hello)}</div>`+msgs.map((v,i)=>`<div class="bub ${v.from==='admin'?'':'me'}${shown&&i>=shown?' new':''}">${esc(v.text)}<small>${v.from==='admin'?'WebBuilder':x.you} · ${time(v.timestamp)}</small></div>`).join('');
+ shown=msgs.length;m.scrollTop=m.scrollHeight;
  $('#chat-quick').innerHTML=out||msgs.length?'':x.q.map(q=>`<button type="button">${esc(q)}</button>`).join('');
  $('#chat-auth').hidden=!out;$('#chat-f').hidden=out;$('#chat-o').hidden=out}
 function badge(){const n=msgs.filter(v=>v.from==='admin'&&!v.readByUser).length,b=$('#fab-btn');let el=b.querySelector('.fab-badge');
