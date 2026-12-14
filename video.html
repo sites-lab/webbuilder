@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Short ad videos — WebBuilder</title>
-<meta name="description" content="Short vertical ad videos for TikTok, Instagram Reels and YouTube Shorts. Voice, music and subtitles. €10 per video.">
+<meta name="description" content="Short vertical ad videos for TikTok, Instagram Reels and YouTube Shorts. Voice, music and subtitles. €10 per 2D video.">
 <link rel="canonical" href="https://webbuilder.ro/video">
 <meta property="og:type" content="website"><meta property="og:url" content="https://webbuilder.ro/video">
 <meta property="og:title" content="Short ad videos for TikTok, Reels and Shorts – WebBuilder">
@@ -65,6 +65,9 @@ h2{font-size:clamp(1.6rem,4.5vw,2.3rem);letter-spacing:-.02em;text-align:center}
 .ph .cap{margin-top:12px;text-align:center}
 .ph .cap b{display:block}.ph .cap small{color:var(--muted)}
 .ph .lng{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--p1);margin-left:6px}
+.c3{padding:10px 0}.c3 a{display:flex;align-items:center;gap:20px;max-width:760px;margin:0 auto;padding:14px 22px 14px 14px;border-radius:18px;background:#140e0d;color:#f8efe4;text-decoration:none}
+.c3 img{width:120px;height:92px;object-fit:cover;object-position:50% 52%;border-radius:10px;flex:none}.c3 span{flex:1;min-width:0}.c3 b{display:block;font-size:1.3rem}.c3 em{font-style:normal;color:#c3b1a4}.c3 i{font-style:normal;font-weight:700;background:#d9222f;color:#fff;border-radius:8px;padding:11px 18px;white-space:nowrap}
+@media(max-width:600px){.c3 a{flex-wrap:wrap}.c3 i{width:100%;text-align:center}.c3 img{width:92px}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 30px -20px rgba(30,27,75,.3)}
 .num{width:42px;height:42px;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
@@ -170,6 +173,8 @@ header{position:sticky}
  </div>
 </div></section>
 
+<section class="c3"><div class="wrap"><a href="cadrova.html"><img src="video/cadrova-hero.jpg" alt="" loading="lazy"><span><b>Cadrova Studio</b><em data-t="c3"></em></span><i data-t="c3go"></i></a></div></section>
+
 <section id="examples"><div class="wrap">
  <h2 class="rv" data-t="exT"></h2><p class="sub rv" data-t="exS"></p>
  <div class="rv"><div class="reel" id="reel"></div></div>
@@ -247,29 +252,29 @@ const $=s=>document.querySelector(s);
 const PRICE={en:{n:10,f:n=>'€'+n},ro:{n:50,f:n=>n+' lei'},uk:{n:500,f:n=>n.toLocaleString('uk-UA').replace(/\s/g,' ')+' грн'}};
 const VIDS=[['atelier-nuc-ro','Atelier Nuc','RO'],['vela-auto-ro','Vela Auto','RO'],['solar-ua','Сонячний Дім','UA'],['phoenix-solar-ua','Phoenix Solar','UA'],['fidrik-ua','Fidrik','UA'],['transport-eu'],['biscuit-factory'],['tee-studio']]; // no name = animated demo, caption comes from kinds
 const T={
- en:{tag:'TikTok · Reels · Shorts',h1:'Short ad videos that <span>bring customers</span>',sub:'A 45–60 second vertical video about your business, with voiceover, music and subtitles. Ready to post.',per:'per video',deal:'Christmas offer: 10 videos for {p}',order:'Order a video',see:'See examples',
-  exT:'Examples',exS:'Tap to play. Videos we made: with voiceover in Romanian and Ukrainian, or animated with music only.',kinds:['Furniture workshop','Cars from the USA','Solar power station','Solar panels','Car import','Transport across Europe','Biscuit factory','Custom T-shirts'],anim:'Animated, music only',
+ en:{tag:'TikTok · Reels · Shorts',h1:'Short ad videos that <span>bring customers</span>',sub:'A 45–60 second vertical video about your business, with voiceover, music and subtitles. Ready to post.',c3:'3D video ads for car businesses, from 200 lei.',c3go:'See 3D videos',per:'per 2D video',deal:'Christmas offer: 10 2D videos for {p}',order:'Order a 2D video',see:'See examples',
+  exT:'2D examples',exS:'Tap to play. Videos we made: with voiceover in Romanian and Ukrainian, or animated with music only.',kinds:['Furniture workshop','Cars from the USA','Solar power station','Solar panels','Car import','Transport across Europe','Biscuit factory','Custom T-shirts'],anim:'Animated, music only',
   hd:'Websites',wsT:'We also make websites',wsS:'A modern website for your business: one monthly price, domain and hosting included, ready in 3⁠–⁠10 days.',wsP:'See prices',wsC:'Ask a question',open:'Open the site',kindS:['Online shop','Business website'],sites:['Sneaker shop','Skincare shop','Flower shop','Coffee shop','Beauty salon','Dental clinic'],
   stT:'We also make websites',stS:'Online shops and business sites, with domain and hosting included.',stGo:'See the websites →',prev:'Previous',next:'Next',
   howT:'How it works',howS:'You send a few details, we do the rest.',st:[['Tell us about your business','What you sell, your logo, phone and a few photos if you have them.'],['We write and voice it','Script, professional voice in your language, music, subtitles and your logo.'],['You get the video in 2–3 days','Vertical 9:16 in full HD, ready for TikTok, Reels, Shorts and Facebook. One round of changes included.']],
   inT:'Included in every video',inS:'No hidden costs.',inc:['Script written for you','Voiceover in RO, UA, RU or EN','Music and subtitles','Your logo, phone and address','Full HD 9:16 format','One round of changes'],
-  orT:'Order a video',orS:'We reply within a few hours on WhatsApp or Telegram.',name:'Your name',phone:'Phone (WhatsApp / Telegram)',where:'Where will you post it?',how:'How many videos?',about:'About your business (what you sell, city, website or Instagram)',tot:'Total',send:'Send order',sending:'Sending…',
+  orT:'Order a 2D video',orS:'We reply within a few hours on WhatsApp or Telegram.',name:'Your name',phone:'Phone (WhatsApp / Telegram)',where:'Where will you post it?',how:'How many videos?',about:'About your business (what you sell, city, website or Instagram)',tot:'Total',send:'Send order',sending:'Sending…',
   req:'Please write your name and phone.',fail:'Could not send. Please write to us on WhatsApp.',dT:'Thank you!',dTxt:'We got your order {id}. We will write to you shortly to ask for your logo and details.',back:'← Websites'},
- ro:{tag:'TikTok · Reels · Shorts',h1:'Clipuri scurte de reclamă care <span>aduc clienți</span>',sub:'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata de postat.',per:'pe video',deal:'Ofertă de Crăciun: 10 clipuri la {p}',order:'Comandă un video',see:'Vezi exemple',
-  exT:'Exemple',exS:'Apasă ca să pornești. Clipuri făcute de noi: cu voce în română și ucraineană, sau animate, doar cu muzică.',kinds:['Atelier de mobilă','Mașini din SUA','Stație solară','Panouri solare','Import auto','Transport în Europa','Fabrică de biscuiți','Tricouri personalizate'],anim:'Animație, doar muzică',
+ ro:{tag:'TikTok · Reels · Shorts',h1:'Clipuri scurte de reclamă care <span>aduc clienți</span>',sub:'Un video vertical de 45–60 de secunde despre afacerea ta, cu voce, muzică și subtitrări. Gata de postat.',c3:'Reclame video 3D pentru firme auto, de la 200 lei.',c3go:'Vezi videourile 3D',per:'pe video 2D',deal:'Ofertă de Crăciun: 10 clipuri 2D la {p}',order:'Comandă un video 2D',see:'Vezi exemple',
+  exT:'Exemple 2D',exS:'Apasă ca să pornești. Clipuri făcute de noi: cu voce în română și ucraineană, sau animate, doar cu muzică.',kinds:['Atelier de mobilă','Mașini din SUA','Stație solară','Panouri solare','Import auto','Transport în Europa','Fabrică de biscuiți','Tricouri personalizate'],anim:'Animație, doar muzică',
   hd:'Site-uri',wsT:'Facem și site-uri',wsS:'Un site modern pentru afacerea ta: un preț lunar, domeniu și hosting incluse, gata în 3⁠–⁠10 zile.',wsP:'Vezi prețurile',wsC:'Pune o întrebare',open:'Deschide site-ul',kindS:['Magazin online','Site pentru afacere'],sites:['Magazin de sneakers','Magazin de cosmetice','Florărie','Cafenea','Salon de înfrumusețare','Clinică stomatologică'],
   stT:'Facem și site-uri',stS:'Magazine online și site-uri pentru afaceri, cu domeniu și hosting incluse.',stGo:'Vezi site-urile →',prev:'Înapoi',next:'Înainte',
   howT:'Cum lucrăm',howS:'Ne trimiți câteva detalii, noi facem restul.',st:[['Ne spui despre afacere','Ce vinzi, logo-ul, telefonul și câteva poze, dacă ai.'],['Scriem textul și îl înregistrăm','Scenariu, voce profesionistă în limba ta, muzică, subtitrări și logo-ul tău.'],['Primești clipul în 2–3 zile','Vertical 9:16, full HD, gata pentru TikTok, Reels, Shorts și Facebook. O rundă de modificări inclusă.']],
   inT:'Inclus în fiecare video',inS:'Fără costuri ascunse.',inc:['Scenariu scris de noi','Voce în RO, UA, RU sau EN','Muzică și subtitrări','Logo-ul, telefonul și adresa ta','Format full HD 9:16','O rundă de modificări'],
-  orT:'Comandă un video',orS:'Îți răspundem în câteva ore pe WhatsApp sau Telegram.',name:'Numele tău',phone:'Telefon (WhatsApp / Telegram)',where:'Unde îl vei posta?',how:'Câte clipuri?',about:'Despre afacerea ta (ce vinzi, orașul, site sau Instagram)',tot:'Total',send:'Trimite comanda',sending:'Se trimite…',
+  orT:'Comandă un video 2D',orS:'Îți răspundem în câteva ore pe WhatsApp sau Telegram.',name:'Numele tău',phone:'Telefon (WhatsApp / Telegram)',where:'Unde îl vei posta?',how:'Câte clipuri?',about:'Despre afacerea ta (ce vinzi, orașul, site sau Instagram)',tot:'Total',send:'Trimite comanda',sending:'Se trimite…',
   req:'Scrie numele și telefonul.',fail:'Nu s-a trimis. Scrie-ne pe WhatsApp.',dT:'Mulțumim!',dTxt:'Am primit comanda {id}. Îți scriem în curând pentru logo și detalii.',back:'← Site-uri'},
- uk:{tag:'TikTok · Reels · Shorts',h1:'Короткі рекламні відео, що <span>приводять клієнтів</span>',sub:'Вертикальне відео на 45–60 секунд про ваш бізнес, з озвученням, музикою та субтитрами. Готове до публікації.',per:'за відео',deal:'Різдвяна знижка: 10 відео за {p}',order:'Замовити відео',see:'Дивитися приклади',
-  exT:'Приклади',exS:'Натисніть, щоб увімкнути. Відео, які ми зробили: з озвученням румунською та українською або анімовані, лише з музикою.',kinds:['Майстерня меблів','Авто зі США','Сонячна станція','Сонячні панелі','Імпорт авто','Перевезення по Європі','Фабрика печива','Футболки з принтом'],anim:'Анімація, лише музика',
+ uk:{tag:'TikTok · Reels · Shorts',h1:'Короткі рекламні відео, що <span>приводять клієнтів</span>',sub:'Вертикальне відео на 45–60 секунд про ваш бізнес, з озвученням, музикою та субтитрами. Готове до публікації.',c3:'Рекламні 3D-відео для автобізнесу, від 200 леїв.',c3go:'Дивитися 3D-відео',per:'за 2D-відео',deal:'Різдвяна знижка: 10 2D-відео за {p}',order:'Замовити 2D-відео',see:'Дивитися приклади',
+  exT:'Приклади 2D',exS:'Натисніть, щоб увімкнути. Відео, які ми зробили: з озвученням румунською та українською або анімовані, лише з музикою.',kinds:['Майстерня меблів','Авто зі США','Сонячна станція','Сонячні панелі','Імпорт авто','Перевезення по Європі','Фабрика печива','Футболки з принтом'],anim:'Анімація, лише музика',
   hd:'Сайти',wsT:'Ми також робимо сайти',wsS:'Сучасний сайт для вашого бізнесу: одна щомісячна ціна, домен і хостинг включено, готовий за 3⁠–⁠10 днів.',wsP:'Дивитися ціни',wsC:'Поставити питання',open:'Відкрити сайт',kindS:['Інтернет-магазин','Сайт для бізнесу'],sites:['Магазин кросівок','Магазин косметики','Квіткова крамниця','Кав’ярня','Салон краси','Стоматологія'],
   stT:'Ми також робимо сайти',stS:'Інтернет-магазини та сайти для бізнесу, домен і хостинг включено.',stGo:'Дивитися сайти →',prev:'Назад',next:'Далі',
   howT:'Як ми працюємо',howS:'Ви надсилаєте кілька деталей, решту робимо ми.',st:[['Розкажіть про бізнес','Що ви продаєте, логотип, телефон і кілька фото, якщо є.'],['Пишемо текст і озвучуємо','Сценарій, професійний голос вашою мовою, музика, субтитри та ваш логотип.'],['Відео за 2–3 дні','Вертикальне 9:16 у Full HD, готове для TikTok, Reels, Shorts і Facebook. Одне коло правок включено.']],
   inT:'У кожне відео входить',inS:'Без прихованих платежів.',inc:['Сценарій пишемо ми','Озвучення UA, RO, RU або EN','Музика та субтитри','Ваш логотип, телефон і адреса','Формат Full HD 9:16','Одне коло правок'],
-  orT:'Замовити відео',orS:'Відповімо протягом кількох годин у WhatsApp або Telegram.',name:'Ваше ім’я',phone:'Телефон (WhatsApp / Telegram)',where:'Де будете публікувати?',how:'Скільки відео?',about:'Про ваш бізнес (що продаєте, місто, сайт або Instagram)',tot:'Разом',send:'Надіслати замовлення',sending:'Надсилаємо…',
+  orT:'Замовити 2D-відео',orS:'Відповімо протягом кількох годин у WhatsApp або Telegram.',name:'Ваше ім’я',phone:'Телефон (WhatsApp / Telegram)',where:'Де будете публікувати?',how:'Скільки відео?',about:'Про ваш бізнес (що продаєте, місто, сайт або Instagram)',tot:'Разом',send:'Надіслати замовлення',sending:'Надсилаємо…',
   req:'Вкажіть ім’я та телефон.',fail:'Не вдалося надіслати. Напишіть нам у WhatsApp.',dT:'Дякуємо!',dTxt:'Ми отримали замовлення {id}. Скоро напишемо, щоб попросити логотип і деталі.',back:'← Сайти'}};
 let L='en',Q=1;
 try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('preferred-language')||''}catch(e){}
@@ -300,7 +305,7 @@ function carousel(el){const rc=document.createElement('div');rc.className='rc';
  const items=()=>[...el.children],go=i=>{const it=items()[Math.max(0,Math.min(items().length-1,i))];if(it)el.scrollTo({left:it.offsetLeft-(el.clientWidth-it.offsetWidth)/2,behavior:'smooth'})};
  const mark=()=>{const c=el.scrollLeft+el.clientWidth/2,its=items();let best=0,d=1e9;its.forEach((it,i)=>{const m=Math.abs(it.offsetLeft+it.offsetWidth/2-c);if(m<d){d=m;best=i}});
   if(dots.children.length!==its.length)dots.innerHTML=its.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
-  its.forEach((it,i)=>{it.classList.toggle('cur',i===best);if(i!==best)it.querySelector('video')?.pause()});
+  its.forEach((it,i)=>{it.classList.toggle('cur',i===best);if(i===cur&&i!==best)it.querySelector('video')?.pause()});
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===best));cur=best;
   rc.firstChild.disabled=best===0;rc.lastChild.disabled=best===its.length-1};
  let raf=0;el.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
